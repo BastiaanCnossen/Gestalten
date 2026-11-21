@@ -32,7 +32,7 @@
 	% \addcontentsline{toc}{chapter}{Acknowledgments}
 	% \addtocontents{toc}{\vskip 15pt}
 
-	All mathematical material in these notes is taken from \citet{Scholze_Gestalten}, which is joint work with Stefanich. These notes are based on notes taken live during the talks, and we thank all participants of the seminar for their contributions. We also thank Peter Scholze for explaining the arguments in \Cref{chap:Compact_Objects} to us. 
+	These notes grew out of the Regensburg seminar on the lectures of \citet{Scholze_Gestalten}, which present his joint work with Germ\'an Stefanich. Our account of the motivic Gestalt in \Cref{chap:SH} also draws on the thesis of \citet{Aoki_PhD_Thesis}. The sources for the six-functor formalism are given in \Cref{chap:Six_Functor_Formalisms}. We thank all participants for their contributions and Peter Scholze for explaining the arguments in \Cref{chap:Compact_Objects} to us.
 	
 	\begingroup
 	\let\clearpage\relax
@@ -49,6 +49,7 @@
 			\item The material in \Cref{chap:Cartier_Duality}.
 		\end{itemize}
 		\item The background material on six-functor formalisms in \Cref{chap:Six_Functor_Formalisms} was originally added by Claude Opus, taken primarily from \cite{Heyer_Mann,CLL_Span2,CLL_Span}. It has subsequently been edited.
+		\item Codex helped draft and revise several proofs, including those of hyperdescent in \Cref{chap:Descent_QCoh}, the countable Giraud theorem in \Cref{chap:Gestalten}, descendability for the Cantor cover in \Cref{chap:Examples}, and the results on Cartier duality in \Cref{chap:Cartier_Duality,chap:Cartier_Duality_Proof}. It also helped check the arguments and add references to the other Animarium works.
 		\item The content of \Cref{chap:Compact_Objects} was mostly written by Codex, though with significant prompting and manual editing.
 	\end{itemize}
 	\endgroup
@@ -67,7 +68,7 @@
 
     \emph{Talk given by Sil.}
 
-	\section{Preliminaries}
+	\section{Preliminaries}\label[section]{sec:Preliminaries}
 
 	Concepts we should know:
 	\begin{enumerate}
@@ -79,21 +80,21 @@
 		\item[(3)] \emph{Presentable categories}: A category $C$ which is $\kappa$-presentable for some $\kappa$.
 	\end{enumerate}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Presentations_Of_Presentable_Categories}
 		$C$ is presentable iff it ``admits a presentation:'' There is a small category $S$ such that $C \simeq \lra{S}[R^{-1}]$, where $\lra{S} = \PSh(S) = \Fun(S\catop,\An)$ is the free cocompletion of $S$, where $R$ is a (small) set of morphisms in $\lra{S}$, and where $\lra{S}[R^{-1}] \subseteq \lra{S}$ is the full subcategory spanned by those $X \in \lra{S}$ such that $\Hom_{\lra{S}}(f,X)\colon \Hom_{\lra{S}}(B,X) \to \Hom_{\lra{S}}(A,X)$ is an isomorphism for every morphism $f\colon A \to B$ in $R$.
 
 		Similarly, $C$ is $\kappa$-presentable if we can choose $S$ and $R$ above such that $R$ consists of maps between $\kappa$-compact objects.
 	\end{remark}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Free_Constructions_And_Right_Adjoints}
 		The description of $\lra{S}[R^{-1}]$ as a full subcategory of $\lra{S}$ is an instance of the principle that ``free constructions in $\PrL$ correspond to cofree constructions in $\Cat$, via passing to right adjoints.'' Indeed, the localization functor $\lra{S} \to \lra{S}[R^{-1}]$ is a morphism in $\PrL$, hence preserves colimits and admits a right adjoint; this right adjoint is automatically fully faithful and identifies $\lra{S}[R^{-1}]$ with the subcategory described above. See \cite[Proposition 5.5.4.20]{lurie2009HTT}.
 	\end{remark}
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:Categories_Of_Presentable_Categories}
 		We denote by $\PrL$ the category of presentable categories and cocontinuous functors. We let $\PrL_{\kappa} \subseteq \PrL$ denote the (non-full) subcategory of $\kappa$-presentable categories and those cocontinuous functors which preserve $\kappa$-compact objects.
 	\end{definition}
 
-	\begin{example}
+	\begin{example}\label[example]{ex:Examples_Of_Compact_Generation}
 		The categories $\An$, $\Sp$, and $D(R)$ are all in $\PrL_{\aleph_0}$. If $X$ is a second-countable locally compact Hausdorff space, then $\Shv(X) \in \PrL_{\aleph_1}$. Categories of almost modules arising from standard countably presented almost setups are also $\aleph_1$-presentable. Without such countability hypotheses, these last two examples are presentable but need not be $\aleph_1$-presentable.
 	\end{example}
 
@@ -117,16 +118,18 @@
 		$\kappa = \aleph_0$) intervenes.
 	\end{proof}
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:Categories_With_Small_Colimits_Of_Bounded_Cardinality}
 		Let $\Rex_{\kappa}$ be the category of essentially small categories with $\kappa$-small colimits and functors preserving them. In the case $\kappa = \aleph_0$, we additionally require the categories to be idempotent complete.
 	\end{definition}
 
-	\begin{proposition}
+	\begin{proposition}\label[proposition]{prop:Recovery_From_Compact_Objects}
 		Let $C$ be a $\kappa$-presentable category. Then the subcategory $C^{\kappa} \subseteq C$ is essentially small, and the inclusion $C^{\kappa} \hookrightarrow C$ uniquely extends to an equivalence $\Ind_{\kappa}(C^{\kappa}) \iso C$. Moreover, the assignments $C \mapsto C^{\kappa}$ and $D \mapsto \Ind_{\kappa}(D)$ define an equivalence
 		\[
 			\Rex_{\kappa} \rightleftarrows \PrL_{\kappa}.
 		\]
 	\end{proposition}
+
+	For the equivalence, see \libref{111P}, taking the indexing shapes to be the $\kappa$-small categories. The idempotent completeness condition there is automatic when $\kappa$ is uncountable, since a retract can be constructed by a sequential colimit. With this choice of localizing subuniverse, \libref{111N} gives the following theorem.
 
 	\begin{theorem}
 		\label[theorem]{thm:PrL_Kappa_Presentable}
@@ -138,7 +141,7 @@
 		\[
 			\lra{-}^{\kappa}\colon \Cat \rightleftarrows \Rex_{\kappa}\colon \fgt.
 		\]
-		We will first show that this adjunction is monadic. By the Barr--Beck theorem, we need to show:
+		We will first show that this adjunction is monadic. By the Barr--Beck theorem (\libref{0155}), we need to show:
 		\begin{itemize}
 			\item The functor $\fgt$ is conservative. This is clear.
 			\item The category $\Rex_{\kappa}$ admits $\fgt$-split simplicial colimits, and $\fgt\colon \Rex_{\kappa} \to \Cat$ preserves these. Here we say that a functor $C_{\bullet}\colon \simp\catop \to \Rex_{\kappa}$ is \emph{$\fgt$-split} if its image $\fgt(C_{\bullet})\colon \simp\catop \to \Cat$ admits a splitting.
@@ -156,16 +159,9 @@
 		We now know that $\Rex_{\kappa}$ is monadic over $\Cat$. Moreover, $\Cat$ is $\aleph_0$-presentable, as it is a Bousfield localization of $\sAn = \Fun(\simp\catop,\An)$ at a small set of morphisms between compact objects. The free $\kappa$-cocompletion monad is $\kappa$-accessible, so $\Rex_{\kappa}$ admits all colimits and is generated by the objects $\lra{[n]}^{\kappa}$. These generators are $\kappa$-compact, because $[n]$ is $\kappa$-compact in $\Cat$ and a $\kappa$-small colimit in a $\kappa$-filtered colimit of $\kappa$-cocomplete categories is computed after some stage; equivalently, $\fgt\colon \Rex_{\kappa} \to \Cat$ preserves $\kappa$-filtered colimits.
 	\end{proof}
 
-	\begin{proposition}
-		The object $\PrL_{\kappa}$ of $\PrL_{\kappa}$ is $\kappa$-compact if and only if $\kappa$ is not a limit cardinal. (In particular, this applies to $\kappa = \aleph_1$.)
-	\end{proposition}
-	\begin{proof}[Sketch]
-		This is \cite[Proposition 2.11]{Scholze_Gestalten}. If $\kappa$ is an uncountable regular limit cardinal, then
-		\[
-			\PrL_{\kappa} \simeq \colim_{\substack{\lambda < \kappa \\ \lambda\ \mathrm{regular}}} \PrL_{\lambda}
-		\]
-		is a $\kappa$-filtered colimit in $\PrL_{\kappa}$, but $\PrL_{\kappa}$ is not a retract of any stage, so it is not $\kappa$-compact. If $\kappa = \lambda^+$, the data of $\kappa$-small colimits can be encoded by an initial object, pushouts, and coproducts indexed by sets of cardinality at most $\lambda$, subject to fewer than $\kappa$ compatibilities. This presents $\Rex_{\kappa} \simeq \PrL_{\kappa}$ as a $\kappa$-compact object of itself. The case $\kappa = \aleph_0$ requires a separate argument.
-	\end{proof}
+	\begin{remark}\label[remark]{rem:Compactness_Of_The_Category_Of_Countably_Presentable_Categories}
+		For $\kappa=\aleph_1$, the category $\PrL_\kappa$ is even a $\kappa$-compact object of itself \cite[Proposition~2.11]{Scholze_Gestalten}.
+	\end{remark}
 
 	\begin{lemma}\label[lemma]{lem:Fully_Faithful_On_Aleph1_Compacts}
 		Let $F\colon C \to D$ be a morphism in $\PrL_{\kappa}$, and let $G$ denote its right adjoint. Then the following are equivalent:
@@ -193,21 +189,21 @@
 		It remains to see that $(2)$ implies $(1)$. Consider the subcategory $C' \subseteq C$ consisting of those objects $X$ such that the map $\Hom_C(X,Y) \to \Hom_D(FX,FY)$ is an isomorphism for each $Y \in C$. Note that we have $C^{\kappa} \subseteq C'$: if $X$ is $\kappa$-compact, then both $\Hom_C(X,-)$ and $\Hom_D(FX,F(-))$ preserve $\kappa$-filtered colimits, and every $Y \in C$ may be written as a $\kappa$-filtered colimit of $\kappa$-compact objects. Also note that $C'$ is closed under arbitrary colimits, since both $\Hom_C(-,Y)$ and $\Hom_D(F(-),FY)$ send colimits in $X$ to limits. It follows that $C' = C$, showing that $F$ is fully faithful.
 	\end{proof}
 
-	\section{Basic properties of \texorpdfstring{$\PrL$}{Pr\textasciicircum L}}
+	\section{Basic properties of \texorpdfstring{$\PrL$}{Pr\textasciicircum L}}\label[section]{sec:Basic_Properties_Of_Pr_L}
 
-	\begin{theorem}
+	\begin{theorem}[{\cite[Corollary~5.5.2.9]{lurie2009HTT}}]\label[theorem]{thm:Adjoint_Functor_Theorem}
 		Let $F\colon C \to D$ be a functor between $C,D \in \PrL$.
 		\begin{enumerate}
-			\item Then $F$ admits a right adjoint if and only if it preserves colimits.
+			\item The functor $F$ admits a right adjoint if and only if it preserves colimits (\libref{01B9}).
 			\item Moreover, $F$ admits a left adjoint if and only if it preserves limits and it is $\kappa$-accessible for some regular cardinal $\kappa$ (i.e.\ it preserves $\kappa$-filtered colimits).
 		\end{enumerate}
 	\end{theorem}
 
-	\begin{corollary}
+	\begin{corollary}\label[corollary]{cor:Duality_Between_Left_And_Right_Adjoints}
 		There is an equivalence $(\PrL)\catop \simeq \PrR$.
 	\end{corollary}
 
-	\begin{proposition}
+	\begin{proposition}\label[proposition]{prop:Limits_Of_Left_Adjoints}
 		\begin{enumerate}
 			\item The category $\PrL$ admits small limits, which are preserved by $\fgt\colon \PrL \to \Cat$.
 			\item The category $\PrL_{\kappa}$ admits limits, preserved by the composite
@@ -222,15 +218,15 @@
 		For (1) and (3) we refer to Lurie's HTT. For (2), one needs to use that $\Rex_{\kappa} \to \Cat$ is monadic.
 	\end{proof}
 
-	\begin{proposition}
+	\begin{proposition}\label[proposition]{prop:Limits_Of_Right_Adjoints}
 		The categories $\PrR$ and $\PrR_{\kappa}$ admit small limits, and the functors $\PrR_{\kappa} \to \PrR \to \Cat$ preserve small limits.
 	\end{proposition}
 
-	\begin{corollary}
+	\begin{corollary}\label[corollary]{cor:Colimits_Of_Presentable_Categories}
 		The categories $\PrL$ and $\PrL_{\kappa}$ admit colimits (which are computed by passing to adjoints and computing the limit in $\PrR$ resp.\ $\PrR_{\kappa}$.)
 	\end{corollary}
 
-	\begin{example}
+	\begin{example}\label[example]{ex:Products_And_Coproducts_Of_Presentable_Categories}
 		Let $I$ be a set.
 		\begin{enumerate}
 			\item The product $\prod_{i \in I} C_i$ in $\PrL$ is just the product of underlying categories. But the product in $\PrL_{\kappa}$ would be $\Ind_{\kappa}(\prod_{i \in I} C_i^{\kappa})$.
@@ -239,7 +235,7 @@
 		\end{enumerate}
 	\end{example}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Biproducts_Of_Presentable_Categories}
 		Item (2) of the previous example is striking: the natural map
 		\[
 			\coprod_{i \in I} C_i \to \prod_{i \in I} C_i
@@ -249,9 +245,9 @@
 		The analogous statement in $\PrL_{\kappa}$ holds whenever $|I| < \kappa$: the coproduct $\coprod_{i \in I}^{\PrL_{\kappa}} C_i$ is always the naive product $\prod_i C_i$, whereas the product $\prod_{i \in I}^{\PrL_{\kappa}} C_i = \Ind_{\kappa}(\prod_i C_i^{\kappa})$ generally differs from it. The two agree when $|I| < \kappa$, but may also agree for larger $I$ in degenerate cases.
 	\end{remark}
 
-	\section{Tensor products in \texorpdfstring{$\PrL$}{Pr\textasciicircum L}}
+	\section{Tensor products in \texorpdfstring{$\PrL$}{Pr\textasciicircum L}}\label[section]{sec:Tensor_Products_In_Pr_L}
 
-	\begin{proposition}
+	\begin{proposition}\label[proposition]{prop:Universal_Property_Of_The_Tensor_Product}
 		Let $C,D \in \PrL$. There exists a universal presentable category $C \otimes D$ with a functor $C \times D \to C \otimes D$ which preserves colimits in both variables. If $C,D \in \PrL_{\kappa}$, then $C \otimes D \in \PrL_{\kappa}$, and the functor $C \times D \to C \otimes D$ preserves $\kappa$-compact objects.
 	\end{proposition}
 
@@ -259,7 +255,7 @@
 		We may set $\lra{S} \otimes \lra{T} = \lra{S \times T}$. Moreover, we may set $\lra{S}[R^{-1}] \otimes \lra{T}[Q^{-1}] = \lra{S \times T}[W^{-1}]$, where $W$ consists of the morphisms $f \otimes \id_t$ for $f \in R$ and $t \in T$, together with $\id_s \otimes g$ for $g \in Q$ and $s \in S$ (here $s$ and $t$ range over the representables).
 	\end{proof}
 
-	\begin{corollary}
+	\begin{corollary}\label[corollary]{cor:Symmetric_Monoidal_Structure_On_Presentable_Categories}
 		The categories $\PrL$ and $\PrL_{\kappa}$ admit symmetric monoidal structures $\Pr^{L,\otimes}$, $\Pr^{L,\otimes}_{\kappa}$.
 	\end{corollary}
 
@@ -267,7 +263,7 @@
 		We define these as suboperads of $\CAT^{\times}$.
 	\end{proof}
 
-	\begin{example}
+	\begin{example}\label[example]{ex:Tensor_Products_With_Presheaf_Categories}
 		\begin{enumerate}
 			\item For $C = \lra{S}$, we get $C \otimes D \simeq \Fun(S\catop,D)$.
 			\item For $C \in \PrL_{\kappa}$ and $D \in \PrL$, we have $C \otimes D \simeq \Fun^{\kappa\text{-}\lex}((C^{\kappa})\catop,D)$.
@@ -279,7 +275,7 @@
 		\end{enumerate}
 	\end{example}
 
-	\begin{proposition}
+	\begin{proposition}\label[proposition]{prop:Internal_Hom_Of_Presentable_Categories}
 		The symmetric monoidal category $\Pr^{L,\otimes}$ is closed monoidal, with internal hom given by
 		\[
 			[C,D] = \FunL(C,D),
@@ -298,7 +294,7 @@
 		For the second assertion, Gabriel--Ulmer duality identifies $\PrL_{\kappa}$ with $\Rex_{\kappa}$. The internal hom in $\Rex_{\kappa}$ is $\Fun^{\kappa\text{-}\rex}(C^{\kappa},D^{\kappa})$, since a functor into it is precisely a functor of two variables preserving $\kappa$-small colimits separately. Applying $\Ind_{\kappa}$ gives the displayed internal hom in $\PrL_{\kappa}$.
 	\end{proof}
 
-	\begin{proposition}
+	\begin{proposition}\label[proposition]{prop:The_Algebra_Of_Presentable_Categories}
 		We have $(\PrL_{\kappa})^{\otimes} \in \CAlg(\PrL_{\kappa})$.
 	\end{proposition}
 
@@ -314,7 +310,7 @@
 		which is $\kappa$-compact.
 	\end{proof}
 
-	\section{\texorpdfstring{$C$}{C}-linear presentable categories}
+	\section{\texorpdfstring{$C$}{C}-linear presentable categories}\label[section]{sec:C_Linear_Presentable_Categories}
 
 	Consider $C \in \CAlg(\PrL_{\kappa})$. For $A \in \CAlg(C)$, we may consider the module category $\Mod_A(C) \in \CAlg(\PrL_{\kappa})$. Moreover, the forgetful functor $\Mod_A(C) \to C$ admits a left adjoint
 	\[
@@ -322,18 +318,18 @@
 	\]
 	which defines a functor in $\CAlg(\PrL_{\kappa})$.
 
-	Given two $A$-modules $M,M'$, we obtain a \emph{relative tensor product over $A$}
+	For two $A$-modules $M,M'$, the \emph{relative tensor product over $A$} is given by the geometric realization of the two-sided bar construction (\libref{014F})
 	\[
 		M \otimes_A M' = \colim_{\simp\catop}\left(\begin{tikzcd}[ampersand replacement=\&, cramped, arrow style=tikz]
 			\dots \ar[r, shift left=3] \ar[r, shift left=1] \ar[r, shift left=-1] \ar[r, shift left=-3] \& M \otimes A \otimes A \otimes M' \ar[r, shift left=2] \ar[r] \ar[r, shift left=-2] \& M \otimes A \otimes M' \ar[r, shift left] \ar[r, shift right] \& M \otimes M'
 		\end{tikzcd}\right).
 	\]
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:Linear_Presentable_Categories}
 		Let $C \in \CAlg(\PrL_{\kappa})$. Then we may form the module category $\Mod_C(\PrL_{\kappa})$ (where we are using that $\PrL_{\kappa} \in \CAlg(\PrL_{\kappa})$). We refer to the objects of $\Mod_C(\PrL_{\kappa})$ as \emph{$C$-linear $\kappa$-presentable categories} and to its morphisms as \emph{$C$-linear functors}.
 	\end{definition}
 
-	Given $D \in \CAlg(\PrL_{\kappa})$ and $B \in \CAlg(D)$, there is always an equivalence
+	By \libref{014Q}, for $D \in \CAlg(\PrL_{\kappa})$ and $B \in \CAlg(D)$ there is an equivalence
 	\[
 		\CAlg(D)_{B/} \simeq \CAlg(\Mod_B(D)).
 	\]
@@ -355,7 +351,7 @@
 		sends an object $D \in \CAlg(\PrL_{\kappa})_{C/}$ to the endomorphism object of its monoidal unit. This functor preserves $\kappa$-filtered colimits.
 	\end{theorem}
 	\begin{proof}
-		Full faithfulness and the description of the right adjoint are \cite[Corollary 4.8.5.21 and Remark 4.8.5.12]{lurie2016HA}. The displayed functor is a morphism in $\PrL_{\kappa}$ precisely because its right adjoint preserves $\kappa$-filtered colimits; this final assertion is \cite[Theorem 3.11]{Scholze_Gestalten}.
+		Full faithfulness and the description of the right adjoint follow from \cite[Corollary 4.8.5.21 and Remark 4.8.5.12]{lurie2016HA}. To check preservation of $\kappa$-filtered colimits by $\End_{(-)}(\unit)$, test its underlying object on $c\in C^\kappa$. In a $C$-linear algebra $D$ the resulting anima is $\Hom_D(c\otimes\unit_D,\unit_D)$. Both entries are $\kappa$-compact since $C\to D$ preserves $\kappa$-compact objects. In a $\kappa$-filtered colimit of such algebras, the compact subcategory is the filtered colimit of the compact subcategories up to idempotent completion, which preserves mapping animae between stage objects. Transition functors preserve both entries, so this mapping anima is the colimit of the stagewise ones. The $c$ detect equivalences, and filtered colimits of algebras are created on underlying objects. This proves the claim about the right adjoint.
 	\end{proof}
 
 	\begin{notation}\label[notation]{nota:Module_Endomorphism_Adjunction}
@@ -368,7 +364,7 @@
 		Thus $R \in \CAlg(C)$ is sent to $\Mod_R(C)$, and the right adjoint sends $D \in \CAlg(\Mod_C(\PrL_{\kappa}))$ to $\End_D(\unit_D) \in \CAlg(C)$.
 	\end{notation}
 
-	\begin{convention}
+	\begin{convention}\label[convention]{conv:Choice_Of_Cutoff_Cardinal}
 		From now on, we fix our cutoff cardinal to be $\kappa = \aleph_1$. This choice is somewhat arbitrary: we could have worked with any uncountable regular cardinal. The reason why we need uncountability is to make sure that various countable colimits of compact objects remain compact. For example, given two modules $M$ and $M'$ over an algebra $A$, the relative tensor product $M \otimes_A M'$ defined above is computed as the geometric realization of the bar complex, hence as a \emph{countable} colimit. Moreover, while $\kappa$-compact objects in a presheaf category are generally \emph{retracts} of $\kappa$-small colimits of representables, for $\kappa$ uncountable we may absorb the retract into the colimit. 
 		
 		For these reasons, working with an uncountable cutoff cardinal $\kappa$ gives better behavior of the $\kappa$-compact objects. We will record some basic facts about $\kappa$-compact objects in \Cref{chap:Compact_Objects}.
@@ -379,7 +375,7 @@
 
 	We are now ready to define the main object of study in these notes.
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:Higher_Presentable_Categories}
 		Set
 		\[
 			0\Pr := \An, \qquad 1\Pr := \PrL_{\aleph_1}.
@@ -401,7 +397,7 @@
 		\]
 	\end{notation}
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:The_Category_Of_Stefanich_Rings}
 		We define the category of \emph{Stefanich rings} as the colimit
 		\[
 			\StRing \; := \; \colim_{1\Pr}\bigl(\CAlg(\An) \xrightarrow{\Mod^{\bbP}_1} \CAlg(1\Pr) \xrightarrow{\Mod^{\bbP}_2} \CAlg(2\Pr) \xrightarrow{\Mod^{\bbP}_3} \dots\bigr).
@@ -414,7 +410,7 @@
 
 	The first stage $\CAlg(\An)$ is redundant: the inclusion of the tail beginning with $\CAlg(1\Pr)$ is cofinal, and in the limit description the degree-zero term is uniquely determined as the endomorphism algebra of the unit in degree one. We retain it to make the degree-zero component of a Stefanich ring explicit.
 
-	\begin{notation}
+	\begin{notation}\label[notation]{nota:The_Initial_Stefanich_Ring}
 		The initial Stefanich ring is denoted by
 		\[
 			\bbP := (\ast,\An,1\Pr,2\Pr,\dots).
@@ -450,11 +446,11 @@
 		\item We show that these assignments satisfy \emph{ambidexterity} in sufficiently high degrees.
 	\end{itemize}
 
-	\section{Affine Stefanich rings}
+	\section{Affine Stefanich rings}\label[section]{sec:Affine_Stefanich_Rings}
 
 	We start by constructing the categories $n\Pr_A$.
 	
-	\begin{definition}
+	\begin{definition}\label[definition]{def:Modules_Over_A_Commutative_Ring_Spectrum}
 		Consider a commutative ring spectrum $A \in \CAlg(\Sp)$. We denote its \emph{derived category} of modules by $\D(A)$, or by
 		\[
 			0\Pr_A := \D(A) := \Mod_A(\Sp) \in \CAlg(1\Pr)
@@ -474,7 +470,7 @@
 		\]
 	\end{definition}
 
-	\begin{observation}
+	\begin{observation}\label[observation]{obs:Iterated_Module_Categories}
 		Recall from \Cref{nota:Absolute_Transition_Adjunctions} the fully faithful functor
 		\[
 			\Mod^{\bbP}_n\colon \CAlg((n-1)\Pr) \hookrightarrow \CAlg(n\Pr), \qquad R \mapsto \Mod_R((n-1)\Pr),
@@ -490,7 +486,7 @@
 		\end{equation}
 	\end{observation}
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:The_Stefanich_Ring_Of_An_Affine_Scheme}
 		Given a commutative ring spectrum $A$, we define the associated Stefanich ring
 		\[
 			\Oo(\Spec(A)) \qin \StRing \; = \; \lim_{\CAT}\bigl(\CAlg(\An) \xleftarrow{\End^{\bbP}_1} \CAlg(1\Pr) \xleftarrow{\End^{\bbP}_2} \CAlg(2\Pr) \xleftarrow{\End^{\bbP}_3} \dots\bigr)
@@ -554,7 +550,7 @@
 		where we use that $\Sp \in \CAlg(1\Pr)$ is an idempotent algebra.
 	\end{proof}
 	
-	\begin{notation}
+	\begin{notation}\label[notation]{nota:Scalar_Extension_In_Higher_Module_Categories}
 		Consider a map $f\colon A \to B$ in $\CAlg(\Sp)$. By the functoriality of the associated Stefanich ring, this results in a map of Stefanich rings
 		\[
 			\Oo(\Spec(f))\colon \Oo(\Spec(A)) \to \Oo(\Spec(B)).
@@ -569,7 +565,7 @@
 		\]
 	\end{notation}
 
-	\section{Extension and restriction of scalars}
+	\section{Extension and restriction of scalars}\label[section]{sec:Extension_And_Restriction_Of_Scalars}
 
 	In preparation for the construction of the six-functor formalism $\Spec(A) \mapsto n\Pr_A$, we recall some basic properties of extension and restriction of scalars in presentably symmetric monoidal categories.
 
@@ -654,11 +650,11 @@
 		By the previous corollary, $n\Pr_B$ is $\aleph_1$-compact as an object of $\CAlg_{n\Pr_A}(1\Pr)$. By \Cref{lem:Kappa_Compact_Algebra_Iff_Module} this is equivalent to it being $\aleph_1$-compact as an object of $\Mod_{n\Pr_A}(1\Pr)$.
 	\end{proof}
 
-	\section{Construction of the six-functor formalism}
+	\section{Construction of the six-functor formalism}\label[section]{sec:Construction_Of_The_Six_Functor_Formalism}
 
 	We will now construct the desired six-functor formalism on $\Aff_{\S}$ we are after.
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:Countably_Presented_Maps_Of_Affine_Schemes}
 		A map $\Spec(B) \to \Spec(A)$ in $\Aff_{\S}$ is called \emph{countably presented} if $B$ is countably presented as an $A$-algebra.
 	\end{definition}
 
@@ -721,7 +717,7 @@
 		is an internal right adjoint to $g^*_n$ in $(n+1)\Pr$. Moreover, the other parts of \Cref{rmk:Basic_Properties_Extension_Scalars} show that these right adjoints satisfy the required base change and projection formula conditions.
 	\end{proof}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Six_Operations_Without_Countable_Presentation}
 		If we drop the countable presentation hypotheses, we still obtain a presentable six-functor formalism:
 		\[
 			\Span(\Aff_{\S}) \to \PrL, \qquad \Spec(A) \mapsto n\Pr_A
@@ -751,7 +747,7 @@
 
 	For the present discussion the reader may take $\Cc$ to be an object of $2\Pr$, though the definition makes sense for any reasonable notion of $(\infty,2)$-category. If $F$ is a left adjoint, its right adjoint $F^R$ is unique, and the left adjoint of $F^R$ is again $F$ (with the same $\eta$ and $\epsilon$).
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Forgetful_Functors_Between_Levels}
 		In our formalism of presentable $(\infty,n)$-categories, there are forgetful functors $n\Pr \to k\Pr$ for any $k \leq n$. Indeed, the symmetric monoidal functor $\An \to 1\Pr$ (since $\An$ is the unit object) yields, by passing to modules, symmetric monoidal functors $n\Pr \to (n+1)\Pr$ inductively, whose right adjoints are the desired forgetful functors. In particular, \Cref{def:Adjoint_In_2Cat} applies to $1$-morphisms in $n\Pr$ for any $n \geq 2$.
 	\end{remark}
 
@@ -774,7 +770,7 @@
 		Moreover, when these conditions hold, there is a canonical identification $F^L \simeq F^R$.
 	\end{proposition}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Dual_Ambidexterity_Criterion}
 		There is a dual version of \Cref{prop:General_Ambidexterity}, in which the words ``right'' and ``left'' are swapped in (i) and (ii) respectively; it again yields a canonical identification $F^L \simeq F^R$. However, in any given application, $\eta$ and $\epsilon$ must be assumed to admit the \emph{same} type of adjoint for the result to apply.
 	\end{remark}
 
@@ -846,29 +842,27 @@
 		\[
 			0\Pr_A := \D(A) := \Mod_A(\Sp), \qquad (n+1)\Pr_A := \Mod_{n\Pr_A}((n+1)\Pr) \simeq \Mod_{n\Pr_A}(1\Pr).
 		\]
-		\item The assignment $\Spec(A) \mapsto n\Pr_A$ defines a six-functor formalism on $\Aff_{\S}$ valued in $1\Pr$.
+		\item The assignment $\Spec(A) \mapsto n\Pr_A$ defines a six-functor formalism valued in $1\Pr$, with arbitrary pullbacks and pushforwards along countably presented maps.
 		\item For $n \geq 1$, we have ambidexterity: if $f\colon \Spec(A) \to \Spec(B)$ is countably presented, then the right adjoint $f_{n,*}\colon n\Pr_A \to n\Pr_B$ is also a left adjoint to $f_n^*$ in a canonical way.
 	\end{itemize}
 
-	\section{Hyperdescent}
+	\section{Hyperdescent}\label[section]{sec:Hyperdescent}
 
 	The goal of this chapter is the following hyperdescent statement:
 
-	\begin{theorem}[{cf.\ \cite[Corollary 3.33, Proposition 3.45]{Mathew_Galois}}]\label[theorem]{thm:fpqc_Hyperdescent_nPr}
-		The functor $n\Pr_{(-)}^!\colon \Aff_{\S}\catop \to 1\Pr$ (defined on maps by the right adjoints $f^!$) is a hypersheaf with respect to the fpqc topology for each $n \geq 0$.
+	\begin{theorem}[{\cite[Theorem~4.8]{Scholze_Gestalten}, cf.\ \cite[Corollary~3.33 and Proposition~3.45]{Mathew_Galois}}]\label[theorem]{thm:fpqc_Hyperdescent_nPr}
+		For every $n \geq 0$, the functor $\Aff_{\S}\catop \to 1\Pr$ sending $\Spec(A)$ to $n\Pr_A$ and a morphism $f$ to extension of scalars $f_n^*$ is a hypersheaf for the fpqc topology.
 	\end{theorem}
 
-	\begin{remark}
-		For $n \geq 1$, the maps $f^!$ agree with $f^*$ by ambidexterity.
-	\end{remark}
+	At level zero, pullback along $\Spec(B)\to\Spec(A)$ is $B\otimes_A-$. The proof also uses the right adjoint $f_0^!$ to restriction of scalars, given by $\iHom_A(B,-)$. For instance, for $k\to k[t]$ over a field, the underlying $k$-module of $f_0^!M$ is $\prod_{j\geq 0}M$. This explains why the auxiliary descent statement for $f_0^!$ below takes its limit in $\PrR$.
 
 	To make sense of this statement, we recall the following two definitions:
 
-	\begin{definition}
-		Let $C$ be a site with finite limits. A \emph{hypercover} of $A \in C$ is a simplicial object $A_{\bullet} \in \Fun(\simp\catop,C)$ together with a map $A_0 \to A$ which is a cover in $C$, such that if we right Kan extend $A_{\bullet}$ to $A(-) \in \Fun(\PSh_{\fin}(\simp)\catop,C)$, the map $A(\Delta^n) \to A(\partial \Delta^n)$ is a cover in $C$.
+	\begin{definition}\label[definition]{def:Hypercovers}
+		Let $C$ be a site with finite limits. A \emph{hypercover} of $A\in C$ is a simplicial object $U_\bullet$ in $C_{/A}$ such that each matching map $U_m\to U(\partial\Delta^m)$ is a cover. Here $U(-)$ is the right Kan extension from simplices, computed in $C_{/A}$. In degrees zero and one the conditions say that $U_0\to A$ and $U_1\to U_0\times_A U_0$ are covers. For the corresponding definition in a topos, see \libref{029J}.
 	\end{definition}
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:Flatness_For_Ring_Spectra}
 		Recall the following basic definitions:
 		\begin{itemize}
 			\item For a static ring $B_0 \in \CAlg(\Ab)$ and a static $B_0$-module $M_0$, we say that $M_0$ is \emph{flat} if the functor $M_0 \otimes_{B_0} -\colon \Mod_{B_0}(\Ab) \to \Ab$ is exact. It is called \emph{faithfully flat} if, in addition, the functor $M_0 \otimes_{B_0} -$ is conservative, i.e.\ detects isomorphisms. (Equivalently it detects exact sequences.)
@@ -878,7 +872,7 @@
 		\end{itemize}
 	\end{definition}
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:The_Fpqc_Topology}
 		The \emph{fpqc topology} on $\Aff_{\S}$ is the Grothendieck topology in which a sieve over $\Spec(B)$ is declared to be a covering sieve if it contains a finite collection of morphisms $\Spec(A_i) \to \Spec(B)$ such that the induced map $\Spec(\prod_{i=1}^n A_i) \to \Spec(B)$ is faithfully flat.
 	\end{definition}
 
@@ -892,22 +886,19 @@
 		is an isomorphism.
 	\end{itemize}
 
-	The proof has three parts; the first two treat countably presented fpqc-hypercovers:
-	\begin{itemize}
-		\item We first prove the theorem for $n = 0$.
-		\item We then prove the general case by induction on $n$.
-		\item Finally, we reduce arbitrary fpqc-hypercovers to the countably presented case.
-	\end{itemize}
+	We first work with hypercovers whose terms are countably presented over the base. The auxiliary descent statement for $f_0^!$ gives ordinary pullback descent for modules and supplies the first step of the induction on $n$. We then pass to arbitrary fpqc-hypercovers by approximation.
 
-	\section{The base case \texorpdfstring{$n = 0$}{n = 0}}
+	\section{The base case \texorpdfstring{$n = 0$}{n = 0}}\label[section]{sec:The_Base_Case_N_0}
 
-	We will start by showing that the assignment $\Spec(A) \mapsto \D(A)$ satisfies fpqc-hyperdescent. Since we have $\D(\prod_i A_i) \iso \prod_i \D(A_i)$, it remains to show that for an fpqc-hypercover $\Spec(A_{\bullet}) \to \Spec(A)$ in $\Aff_{\S}$ the functor
-	\[
-		\D(A) \longrightarrow \lim_{[n] \in \simp}^! \D(A_{\bullet})
-	\]
-	is an equivalence. Here the limit on the right is taken along the functors $f^!$.
+	\begin{lemma}\label[lemma]{lem:Countably_Presented_Exceptional_Hyperdescent}
+		Let $\Spec(A_\bullet)\to\Spec(A)$ be an fpqc-hypercover with each $A_i$ countably presented over $A$. Coinduction along its structure maps induces an equivalence
+		\[
+			\D(A)\iso\lim_{[i]\in\simp}^{!}\D(A_i)
+		\]
+		in $\PrR$. Equivalently, the augmentation $\colim_{[i]\in\simp\catop,*}\D(A_i)\to\D(A)$ along restriction of scalars is an equivalence in $\PrL$.
+	\end{lemma}
 
-	Until \Cref{sec:Reduction_Countably_Presented_Hypercovers}, we assume that all terms $A_m$ are countably presented over $A$. The general case will then follow by approximation.
+	We follow the proof of \citet[Theorem~4.8]{Scholze_Gestalten}. Until \Cref{sec:Reduction_Countably_Presented_Hypercovers}, every term of the hypercover is assumed countably presented over $A$.
 
 	\subsection{Step 1: The functor is fully faithful}
 
@@ -917,15 +908,15 @@
 	\[
 		\colim_{[n] \in \simp\catop} (f_{n})_* f_n^! M \to M
 	\]
-	is an isomorphism of $A$-modules. Note that we may rewrite the left-hand side as
+	is an isomorphism of $A$-modules. For each $n$, the underlying $A$-module of $f_n^!M$ is $\iHom_A(A_n,M)$, so
 	\[
-		\colim_{[n] \in \simp\catop} (f_{n})_* f_n^! M = \colim_{[n] \in \simp\catop} (f_{n})_* \iHom_{A_n}(A_n, f_n^! M) \simeq \colim_{[n] \in \simp\catop} (f_{n})_* \iHom_{A}(A_n, M).
+		\colim_{[n]\in\simp\catop}(f_n)_* f_n^!M \simeq \colim_{[n]\in\simp\catop}\iHom_A(A_n,M).
 	\]
 	We may now filter $\simp$ by the subcategories $\simp_{\leq n}$ to rewrite this colimit in turn as
 	\[
 		\colim_{m \geq 0} \colim_{[n] \in (\simp_{\leq m})\catop} \iHom_A(A_n, M) \simeq \colim_{m \geq 0} \iHom_A(\lim_{[n] \in \simp_{\leq m}} A_\bullet, M),
 	\]
-	where we use that a colimit over $\simp_{\leq m}$ is a finite colimit and is thus preserved by the exact functor $\iHom_A(-, M)\colon \D(A) \to \D(A)$. If we similarly write $M \simeq \iHom_A(A, M) \simeq \colim_{m \geq 0} \iHom_A(A, M)$, then the comparison map is obtained by applying $\iHom_A(-, M)$ to the canonical map of pro-systems $A \to \{\lim_{\simp_{\leq m}} A_{\bullet}\}_{m \geq 0}$ in $\D(A)$. So we need to show that this map is a pro-isomorphism in $\D(A)$.
+	where we use that the $m$-th partial totalization is computed by finite limits, which $\iHom_A(-,M)\colon\D(A)\catop\to\D(A)$ takes to finite colimits by exactness. If we similarly write $M \simeq \iHom_A(A, M) \simeq \colim_{m \geq 0} \iHom_A(A, M)$, then the comparison map is obtained by applying $\iHom_A(-, M)$ to the canonical map of pro-systems $A \to \{\lim_{\simp_{\leq m}} A_{\bullet}\}_{m \geq 0}$ in $\D(A)$. So we need to show that this map is a pro-isomorphism in $\D(A)$.
 
 	We first justify the reduction to the connective case.
 
@@ -994,7 +985,7 @@
 		\[
 			A \otimes_{A^+} -\colon \D(A^+) \to \D(A)
 		\]
-		is exact and $\simp_{\leq m}$ is finite:
+		is exact and partial totalizations are constructed using finite limits. Thus
 		\[
 			A \otimes_{A^+} \lim_{[n] \in \simp_{\leq m}} A_n^+
 			\simeq
@@ -1005,7 +996,7 @@
 		The final assertion follows by applying this exact base-change functor to the pro-isomorphism for the connective hypercover.
 	\end{proof}
 
-	By \Cref{lem:Connective_Truncation_fpqc_Hypercovers}, we may assume from now on that both $A$ and all of the $A_i$ are connective.
+	Countable presentation also survives this reduction. Write the flat $A^+$-module $A_i^+$ as an $\aleph_1$-filtered colimit of countable filtered colimits $P_j$ of finite free modules, by Lazard's theorem (group the finite free terms into countable filtered subdiagrams). Each $P_j$ is flat and countably presented. Tensoring with $A$ presents $A_i$ as the colimit of the $A\otimes_{A^+}P_j$. The underlying $A$-module $A_i$ is $\aleph_1$-compact by \Cref{lem:Kappa_Compact_Algebra_Iff_Module}, so its identity factors through one of these terms. Taking connective covers exhibits $A_i^+$ as a retract of $P_j$, since flatness gives $\tau_{\geq 0}(A\otimes_{A^+}P_j)\simeq P_j$. Hence $A_i^+$ is countably presented as an $A^+$-module. We may now work over a connective base.
 
 	Now, to show that the map $A \to \{\lim_{\simp_{\leq m}} A_{\bullet}\}_{m \geq 0}$ is an isomorphism in $\Pro(\D(A))$, we may equivalently show its cofiber is zero. The cofiber is given by the pro-system $\{C_m\}_{m \geq 0}$, where we set
 	\[
@@ -1013,15 +1004,15 @@
 	\]
 	It will thus suffice to show that the map $C_{m+2} \to C_m$ is the zero map in $\D(A)$ for each $m \geq 0$. For this, recall the following definition:
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:Phantom_Maps}
 		A morphism $X \to Y$ in $\D(A)$ is called a \emph{phantom map} if for every perfect $A$-module $Z$ and every map $Z \to X$, the composite $Z \to X \to Y$ is nullhomotopic. In particular, taking $Z = A[i]$ shows that a phantom map induces the zero map $\pi_i(X) \to \pi_i(Y)$ for each $i \in \Z$.
 	\end{definition}
 
-	\begin{lemma}[{\cite[Theorem~4.2.5]{HPS1997Axiomatic}}]
-		The composite of two phantom maps is nullhomotopic.
+	\begin{lemma}\label[lemma]{lem:Composites_Of_Phantom_Maps}
+		Let $X\to Y\to Z$ be two phantom maps. If $X$ is a sequential colimit of perfect $A$-modules $P_i$, then the composite is nullhomotopic.
 	\end{lemma}
 	\begin{proof}
-		The homotopy category of $\D(A)$ is a Brown category, generated by the perfect $A$-modules, so the cited theorem applies.
+		In the telescope sequence $\bigoplus_i P_i\to\bigoplus_i P_i\to X\to\bigoplus_i P_i[1]$, the composite $\bigoplus_i P_i\to X\to Y$ is null on every summand. Hence $X\to Y$ factors through $\bigoplus_i P_i[1]$. The composite from this coproduct to $Z$ is again null on every summand, since each $P_i[1]$ is perfect.
 	\end{proof}
 
 	In light of the lemma, it remains to show that each map $C_{m+1} \to C_m$ is a phantom map. We now make the following claim:
@@ -1035,7 +1026,7 @@
 
 	We will prove this claim below, but let us first explain why it implies that $C_{m+1} \to C_m$ is phantom. For this, recall the following spectral analogue of Lazard's theorem:
 
-	\begin{theorem}[{Lazard, \cite[Theorem 7.2.2.15]{lurie2016HA}}]
+	\begin{theorem}[{Lazard, \cite[Theorem 7.2.2.15]{lurie2016HA}}]\label[theorem]{thm:Lazard_Theorem_For_Countably_Presented_Flat_Modules}
 		Let $A$ be a connective ring spectrum. Then every connective countably presented flat $A$-module $M$ is a sequential colimit of finite rank free $A$-modules:
 		\[
 			M \simeq \colim_{i \geq 0} A^{\oplus n_i}.
@@ -1044,23 +1035,13 @@
 
 	Combining this with \Cref{cl:CountablyGeneratedFlat}, we may write $C_{m+1} \simeq \colim_{i \geq 0} A^{\oplus n_i}[-m-1]$. If $Z$ is any perfect $A$-module and $Z \to C_{m+1}$ is any map, then it factors through some finite stage $Z \to A^{\oplus n_i}[-m-1]$. It therefore suffices to show that every map $A[-m-1] \to C_m$ is nullhomotopic. Such maps are classified by $\pi_{-m-1}(C_m)$, which vanishes because $C_m \simeq Q_m[-m]$ with $Q_m$ connective and flat. Thus $C_{m+1} \to C_m$ is phantom.
 
-	We now prove \Cref{cl:CountablyGeneratedFlat}. Since each $A_r$ is flat over the connective ring spectrum $A$, there is a canonical equivalence
-	\[
-		A_r \simeq A \otimes_{\pi_0 A} \pi_0 A_r.
-	\]
-	The exact functor $A \otimes_{\pi_0 A} -$ commutes with the finite limits defining the partial totalizations. It therefore suffices to compute the cofiber after replacing $A \to A_\bullet$ by the fpqc-hypercover of static rings $\pi_0 A \to \pi_0 A_\bullet$.
+	To prove \Cref{cl:CountablyGeneratedFlat}, put $Q_m=C_m[m]$. The totalization tower (whose $r$-th fiber is the $r$-fold loop of the normalized term in degree $r$) gives $C_m\in\D_{\geq -m}(A)$, so $Q_m$ is connective. Moreover, $Q_m$ is countably presented since it is obtained by finite limits, cofibers and a shift from countably presented $A$-modules (\Cref{lem:Kappa_Compact_Algebra_Iff_Module}). To check flatness we may tensor $Q_m$ with discrete $A$-modules and show that the results are discrete. For such a module $P$, flatness of each $A_r$ identifies $P\otimes_A A_r$ with $P\otimes_{\pi_0 A}\pi_0 A_r$ in degree zero. Exactness of $P\otimes_A-$ lets us compute $P\otimes_A C_m$ from the corresponding partial totalization over $\pi_0 A$.
 
-	Let $N^{\bullet}$ be the normalized cochain complex of the augmented cosimplicial $A$-module $A \to A_{\bullet}$:
+	Over $\pi_0 A$, the augmented normalized cochain complex of the hypercover with coefficients in the quasi-coherent module $P$ is exact. Indeed, the hypercover spectral sequence (\href{https://stacks.math.columbia.edu/tag/01GY}{Stacks Project, Tag~01GY}) computes the cohomology of $P$ over $\Spec(\pi_0 A)$ from its cohomology over the affine terms $\Spec(\pi_0 A_r)$. Quasi-coherent modules have vanishing higher fpqc cohomology on affines, so only the row of sections remains. Writing $N^r(P)$ for its normalized terms and $N^{-1}(P)=P$, truncation in cosimplicial degree $m$ gives
 	\[
-		A \to N^0 \to N^1 \to \dots.
+		P\otimes_A C_m \simeq \coker\bigl(N^{m-1}(P)\to N^m(P)\bigr)[-m].
 	\]
-	After the faithfully flat base change $A \to A_0$, the augmented hypercover is split, so this complex becomes contractible. Faithful flatness therefore implies that it is exact. The same argument applies after every base change in $A$.
-
-	The Dold--Kan description of partial totalizations now gives
-	\[
-		C_m \simeq \coker(N^{m-1} \to N^m)[-m],
-	\]
-		where $N^{-1}:=A$. Each $N^m$ is a direct summand of the countably presented flat $A$-module $A_m$, hence is countably presented and flat. Exactness after arbitrary base change identifies the displayed cokernel with a submodule of $N^{m+1}$ whose inclusion remains injective after arbitrary base change. Since $N^{m+1}$ is flat, the equational criterion for flatness shows that this cokernel is flat. It is countably presented because it is a cokernel of a map between countably presented modules. Base-changing this description from $\pi_0 A$ back to $A$ proves \Cref{cl:CountablyGeneratedFlat}.
+	Thus $P\otimes_A Q_m$ is discrete as required.
 
 	All in all, we have now shown that the functor $\D(A) \to \lim_{[n] \in \simp}^! \D(A_n)$ is fully faithful.
 
@@ -1068,44 +1049,45 @@
 
 	We now show the functor $\D(A) \to \lim_{[n] \in \simp}^! \D(A_n)$ is an equivalence.
 
-	\textbf{Step 2a:} We first reduce to the case where $A_{\bullet}$ is a \v{C}ech cover. To this end, consider the following commutative square:
-	\[
-		\begin{tikzcd}
-			A \rar \dar & A_i \dar \\
-			A_0 \rar & A_0 \otimes_A A_i.
-		\end{tikzcd}
-	\]
-	After base change along $A \to A_0$, the hypercover is split. Hence
-	\[
-		\D(A_0) \iso \lim^!_{[i] \in \simp} \D(A_0 \otimes_A A_i),
-	\]
-	and, more generally, $\D(A_0^{\otimes_A k}) \iso \lim^!_{[i] \in \simp} \D(A_0^{\otimes_A k} \otimes_A A_i)$ for all $k \geq 1$. So we are done if we can show that
-	\[
-		\D(A) \iso \lim^!_{[n] \in \simp} \D(A_0^{\otimes_A (n+1)}) \qquad \text{ and } \qquad \D(A_i) \iso \lim^!_{[n] \in \simp} \D(A_0^{\otimes_A (n+1)} \otimes_A A_i),
-	\]
-	which is the special case of \v{C}ech descent. Applying these two \v{C}ech-descent equivalences levelwise and then interchanging the two resulting limits identifies descent for $A \to A_{\bullet}$ with descent for the \v{C}ech nerve of $A \to A_0$.
+	We first treat the \v{C}ech nerve. We then give the argument passing from \v{C}ech descent to hyperdescent, which we will use again in the induction step.
 
-	\textbf{Step 2b:} Assume now that $A_n \cong A_0^{\otimes_A (n+1)}$ is the \v{C}ech cover of $A \to A_0$. To show that the map $\D(A) \to \lim_{[n] \in \simp}^! \D(A_n)$ is an isomorphism in $\PrR$, we may pass to left adjoints and show that
+	Assume that $A_i\simeq A_0^{\otimes_A(i+1)}$. Passing to left adjoints, we must show that
 	\[
 		\colim_{[n] \in \simp\catop} \D(A_n) \to \D(A)
 	\]
-	is an isomorphism in $\PrL$. Here the colimit is taken along the functors $(f_n)_*\colon \D(A_n) \to \D(A)$. Recall that each of these functors lives in $\Pr_{\D(A)} = \Mod_{\D(A)}(\Pr)$, and hence the colimit may be computed in $\Mod_{\D(A)}(\Pr)$. Also note that if we apply the functor $\D(A_0) \otimes_{\D(A)} -\colon \Mod_{\D(A)}(\Pr) \to \Mod_{\D(A_0)}(\Pr)$, the augmented simplicial diagram admits a splitting, since $\D(A_0) \otimes_{\D(A)} \D(A_n) \cong \D(A_{n+1})$. It follows that the map $\colim_{[n] \in \simp\catop} \D(A_n) \to \D(A)$ becomes an isomorphism after applying $\D(A_i) \otimes_{\D(A)} -$ for each $i$, and thus by passing to colimits also after applying $(\colim_i \D(A_i)) \otimes_{\D(A)} -$.
+	is an isomorphism in $\PrL$. Here the colimit is taken along restriction-of-scalars functors between the terms, with augmentation $(f_n)_*\colon\D(A_n)\to\D(A)$. Recall that each of these functors lives in $\Pr_{\D(A)} = \Mod_{\D(A)}(\Pr)$, and hence the colimit may be computed in $\Mod_{\D(A)}(\Pr)$. Also note that if we apply the functor $\D(A_0) \otimes_{\D(A)} -\colon \Mod_{\D(A)}(\Pr) \to \Mod_{\D(A_0)}(\Pr)$, the augmented simplicial diagram admits a splitting, since $\D(A_0) \otimes_{\D(A)} \D(A_n) \cong \D(A_{n+1})$. It follows that the map $\colim_{[n] \in \simp\catop} \D(A_n) \to \D(A)$ becomes an isomorphism after applying $\D(A_i) \otimes_{\D(A)} -$ for each $i$, and thus by passing to colimits also after applying $(\colim_i \D(A_i)) \otimes_{\D(A)} -$.
 
-	Set $L := \colim_* \D(A_{\bullet})$ and let $u\colon L \to \D(A)$ be the augmentation. By Step 1, the right adjoint $\D(A) \to L$ is fully faithful, so $u$ is a localization and admits a $\D(A)$-linear section. Thus $\D(A)$ is a retract of $L$ in $\PrL_{\D(A)}$. On the other hand, the splitting after base change to $A_0$ shows that $u$ becomes an isomorphism after tensoring with every $\D(A_i)$ and hence after tensoring with $L$. Therefore $u = u \otimes_{\D(A)} \D(A)$ is a retract of the isomorphism $u \otimes_{\D(A)} L$, and is itself an isomorphism. Equivalently, the composite
+	Set $L := \colim_* \D(A_{\bullet})$ and let $u\colon L \to \D(A)$ be the augmentation. By Step 1, the right adjoint $\D(A) \to L$ is fully faithful, so its counit is an isomorphism. Choose $K\in L$ mapping to $A$, for instance the image of $A$ under the right adjoint. Then $M\mapsto M\otimes_A K$ is a colimit-preserving $\D(A)$-linear section of $u$. Thus $\D(A)$ is a retract of $L$ in $\PrL_{\D(A)}$. On the other hand, the splitting after base change to $A_0$ shows that $u$ becomes an isomorphism after tensoring with every $\D(A_i)$ and hence after tensoring with $L$. Therefore $u = u \otimes_{\D(A)} \D(A)$ is a retract of the isomorphism $u \otimes_{\D(A)} L$, and is itself an isomorphism. Equivalently, the composite
 	\[
 		\D(A) \to \colim_* \D(A_{\bullet}) \to \D(A)
 	\]
 	is the identity in $\Pr_{\D(A)}$.
 
-	This finishes the proof in the countably presented case, for $n = 0$.
+	Here is the passage to general hypercovers. Write $F$ for the category-valued pullback functor under consideration. Suppose that it satisfies descent for countably presented faithfully flat \v{C}ech nerves and that $F(S)\to\lim_r F(H_r)$ is fully faithful for every countably presented fpqc hypercover of an affine $S$. Let $U_\bullet\to X$ be such a hypercover. For a finite simplicial set $K$, write $U(K)$ for the affine over $X$ specifying a compatible $K$-shaped family of simplices. Attaching simplices along their boundaries shows that for every finite inclusion $K\subset L$ the restriction $U(L)\to U(K)$ is a composite of base changes of matching covers, hence faithfully flat. The algebras involved are countably presented over the base by finite pushouts.
+
+	First suppose given $a\colon X\to U_0$. For a cartesian datum $y$ on $U_\bullet$, put $x=a^*y_0$. Over $S=U_q$ there are two $q$-simplices of $U$: the constant simplex at $a$ and the universal $q$-simplex. Denote this pair by $b$. The simplicial affine $H_\bullet$ over $S$ parametrizing paths between these simplices has terms
+	\[
+		H_r=S\times_{U(\Delta^q\times\partial\Delta^1\times\Delta^r)}
+			U(\Delta^q\times\Delta^1\times\Delta^r),
+	\]
+	where the map from $S$ uses $b$ constantly in the last variable. Its matching cover in degree $r$ is a base change of restriction from $\Delta^q\times\Delta^1\times\Delta^r$ to the union of the two end faces and $\Delta^q\times\Delta^1\times\partial\Delta^r$. Thus $H_\bullet\to S$ is another hypercover of the specified kind.
+
+	Over $H_r$, the universal path identifies the pullback of $x$ with that of $y_q$. Indeed, a cartesian datum evaluated on a $K$-family over an affine $V$ gives a diagram of equivalences in $F(V)$ indexed by the simplices of $K$, hence a map $\abs K\to F(V)^{\simeq}$. For the universal cylinder its two end restrictions are the two given data on the contractible $\Delta^q\times\Delta^r$. This comparison is natural in simplicial operators in both variables. Full faithfulness for $H_\bullet\to S$ therefore descends it to an equivalence over $U_q$. These equivalences are compatible as $q$ varies: restriction of a cylinder along a simplicial operator maps its parameter space to that for the restricted simplex, and full faithfulness identifies the corresponding spaces of comparisons. Hence $y$ is the pullback of $x$.
+
+	Finally put $T_p=U_0^{\times_X(p+1)}$. The hypercover $T_p\times_X U_\bullet\to T_p$ has a section in degree zero from the first projection to $U_0$, so its comparison is an equivalence by the preceding argument. Taking the limit over $p$, \v{C}ech descent on $X$ and on each $U_q$ identifies the comparison with $F(X)\to\lim_q F(U_q)$. This proves essential surjectivity and completes the proof of \Cref{lem:Countably_Presented_Exceptional_Hyperdescent}.
+
+	We can now deduce ordinary pullback descent at level zero. Apply $\Fun^{\mathrm L}_{\D(A)}(-,\D(A))$ to the colimit description in \Cref{lem:Countably_Presented_Exceptional_Hyperdescent}. For every commutative $A$-algebra $B$, evaluation on the free module $B$ identifies $\Fun^{\mathrm L}_{\D(A)}(\D(B),\D(A))$ with $\D(B)$: a $B$-module $N$ corresponds to $N\otimes_B-$. Under this identification, precomposition with restriction along $B\to B'$ sends $N$ to $B'\otimes_B N$. Thus the dual of the augmentation is precisely the ordinary descent equivalence $\D(A)\iso\lim_{[i]\in\simp}^{*}\D(A_i)$.
 
 	\begin{lemma}[{\cite[Lemma 4.11]{Scholze_Gestalten}}]\label[lemma]{lem:Countable_Colimits_Dualizable_Left_Adjoints}
 		Let $\Vv \in \CAlg(1\Pr)$ and let $I$ be a countable category. Suppose that $C\colon I \to \Mod_{\Vv}(1\Pr)$ takes values in dualizable $\Vv$-linear categories and that every transition functor is a left adjoint internal to $\Mod_{\Vv}(1\Pr)$. Then $\colim_I C$ is dualizable.
 	\end{lemma}
+	\begin{proof}
+		Write $D_i=C_i^\vee$. A transition $f\colon C_i\to C_j$ induces $f^\vee\colon D_j\to D_i$ by precomposition. Its left adjoint is $(f^R)^\vee$, where $f^R$ is the internal right adjoint of $f$. Put $D=\colim_i D_i$ along these left adjoints. For every $\Vv$-module $E$, the internal functor category out of $\colim_i C_i$ into $E$ is the limit of the $D_i\otimes_{\Vv} E$ along $f^\vee\otimes\id$. Passing to left adjoints computes that limit as the colimit along $(f^R)^\vee\otimes\id$, hence as $D\otimes_{\Vv} E$. The countable limit of right adjoints and colimit of their left adjoints agree on the underlying category by the adjoint description of colimits of presentable categories. Taking $E=\Vv$ identifies $D$ with the dual, and the formula for arbitrary $E$ proves dualizability.
+	\end{proof}
 
-	\section{The induction step for \texorpdfstring{$n > 0$}{n > 0}}
+	\section{The induction step for \texorpdfstring{$n > 0$}{n > 0}}\label[section]{sec:The_Induction_Step_For_N_0}
 
-	We now assume that $n > 0$, and that we have already proved the claim for $n - 1$. Observe that we again have an adjunction
+	Fix $n>0$. For $n=1$ we will use \Cref{lem:Countably_Presented_Exceptional_Hyperdescent}, and for $n\geq 2$ we assume ordinary pullback descent at level $n-1$. Observe that we again have an adjunction
 	\[
 		F_{n,\sharp}\colon \lim n\Pr_{A_{\bullet}} \rightleftarrows n\Pr_A \colon F_n^*.
 	\]
@@ -1117,7 +1099,7 @@
 	\]
 	is an isomorphism. Note that this adjunction is $n\Pr_A$-linear, so it suffices to show this claim on the monoidal unit: we need to show that the map $F_{n,\sharp} F_n^* (n-1)\Pr_A \to (n-1)\Pr_A$ is an isomorphism.
 
-	For $n = 1$, this map is $F_{n,\sharp} F_n^* \D(A) \iso \D(A)$, which is the base case we just showed.
+	For $n=1$ the counit on the unit is the augmentation $\colim_{[i]\in\simp\catop,*}\D(A_i)\to\D(A)$, an equivalence by \Cref{lem:Countably_Presented_Exceptional_Hyperdescent}.
 
 	For $n \geq 2$, the object $F_{n,\sharp}F_n^*(\unit)$ is the countable colimit of the objects $(f_i)_{n,\sharp}(\unit)$ along internal left adjoints. The affine dualizability statement \Cref{prop:Affine_Ambidexterity}, together with \Cref{lem:Countable_Colimits_Dualizable_Left_Adjoints}, shows that it is dualizable. We may therefore dualize the counit
 	\[
@@ -1129,42 +1111,36 @@
 	\]
 	which is an isomorphism by the induction hypothesis. Hence the counit is an isomorphism and $F_n^*$ is fully faithful.
 
-	For essential surjectivity, the reduction of Step 2a again reduces us to the \v{C}ech nerve of $A \to A_0$. We must show that the unit $\id \to F_n^*F_{n,\sharp}$ is an isomorphism. After base change along $A \to A_0$, the augmented \v{C}ech nerve is split, so the unit becomes an isomorphism. The pullback $n\Pr_A \to n\Pr_{A_0}$ is conservative: this follows from the full faithfulness just proved, applied to the same \v{C}ech nerve. Thus the unit was already an isomorphism over $A$.
+	For essential surjectivity we apply the hypercover argument of Step~2 to ordinary pullback in $n\Pr$. Full faithfulness was just proved, so it suffices to verify the \v{C}ech case. We can check the unit $K\to F_n^*F_{n,\sharp}K$ on the degree-zero component of the descent datum $K$. Pulling this component back from $A_0$ to $A_0\otimes_A A_0$ identifies it, by base change, with the unit for the split augmented \v{C}ech nerve over $A_0$. This pullback is conservative because the multiplication $A_0\otimes_A A_0\to A_0$ is a retraction. Evaluation in degree zero is conservative on descent data, so the original unit is an isomorphism.
 
 	This finishes the proof.
 
 	\section{Reduction to the countably presented case}
 	\label[section]{sec:Reduction_Countably_Presented_Hypercovers}
 
-	Finally, we show that the claim for $n = 0$ can be reduced to the countably presented case. We use the following lemma:
+	We now reduce ordinary pullback descent at every level $n\geq 0$ to the countably presented case.
 
-	\begin{lemma}\label[lemma]{lem:Faithfully_Flat_Approximation}
+	\begin{lemma}[{\cite[Lemma~4.10]{Scholze_Gestalten}}]\label[lemma]{lem:Faithfully_Flat_Approximation}
 		Every faithfully flat map $A \to B$ of commutative ring spectra is an $\aleph_1$-filtered colimit of countably presented such maps.
 	\end{lemma}
 
 	\begin{proof}
-		First, if $A$ is static, then so is $B$. This case is due to Waterhouse;\footnote{W.\ C.\ Waterhouse, \emph{Basically bounded functors and flat sheaves}, Pacific J.\ Math.\ \textbf{57} (1975), no.~2, 597--610.} let us quickly recall the argument. By Lazard's theorem, the flat $A$-modules are the Ind-category of the finite projective $A$-modules, so we can write the underlying module of $B$ as an $\aleph_1$-filtered colimit of countably presented flat modules $M_i$. Since each $M_i$ is countably presented, it is $\aleph_1$-compact as an $A$-module, so $\Hom_A(M_i, -)$ commutes with $\aleph_1$-filtered colimits. We will use two consequences of this: any map from a countably presented $A$-module into $B = \colim_i M_i$ factors through some $M_i$, and any two such maps that agree after composing to $B$ already agree at some stage $M_i$.
+		The static case is due to Waterhouse.\footnote{W.\ C.\ Waterhouse, \emph{Basically bounded functors and flat sheaves}, Pacific J.\ Math.\ \textbf{57} (1975), no.~2, 597--610.} We give one argument for all ring spectra. Write $B=\colim_i B_i$ over the $\aleph_1$-filtered category of countably presented $A$-algebras mapping to $B$. Their underlying modules $UB_i$ are countably presented by \Cref{lem:Kappa_Compact_Algebra_Iff_Module}, and $U$ creates filtered colimits. There is also an $\aleph_1$-filtered presentation $UB=\colim_j P_j$ by countably presented flat modules. Indeed the flat connective module $B^+$ over $A^+$ is a filtered colimit of finite free modules by Lazard's theorem. Group these into countable filtered subdiagrams and extend scalars to $A$, using $A\otimes_{A^+}B^+\simeq B$.
 
-		The tensor product $M_i \otimes_A M_i$ is again countably presented, so the composite $M_i \otimes_A M_i \to B \otimes_A B \to B$ of the canonical map with the multiplication of $B$ factors through some $M_j$, $j = j(i)$, compatibly with the maps to $B$; similarly the unit $A \to B$ factors through some $M_{i_0}$. Choosing inductively a sequence $i_0, i_1, \ldots$ with $i_{n+1} \geq j(i_n)$ yields compatible maps $M_{i_n} \otimes_A M_{i_n} \to M_{i_{n+1}}$, and the colimit $M := \colim(M_{i_0} \to M_{i_1} \to \ldots)$ acquires a multiplication
-		\[
-			M \otimes_A M = \colim_n ( M_{i_n} \otimes_A M_{i_n} ) \to \colim_n M_{i_{n+1}} = M
-		\]
-		and a unit $A \to M_{i_0} \to M$, both compatible with $M \to B$.
+		Start at any $B_i$. Compactness gives a factorization of $UB_i\to UB$ through a $P_j$, and of $P_j\to UB$ through some $UB_{i'}$. Enlarge $i'$ so that it receives $i$ and the composite $UB_i\to P_j\to UB_{i'}$ agrees with the underlying algebra transition. This last refinement uses compactness of $UB_i$ on the homotopy identifying the two maps in $UB$. Iteration gives a sequence of algebras whose underlying module diagram factors alternately through $P_{j_0},P_{j_1},\ldots$. The even and odd subsequences are final. The algebra colimit $B'$ is countably presented and its underlying module is flat, being a sequential colimit of flat modules. It is faithfully flat since the surjection $\Spec(\pi_0 B)\to\Spec(\pi_0 A)$ factors through $\Spec(\pi_0 B')$.
 
-		The commutativity, associativity, and unitality of this multiplication each amount to an equality of two maps out of a countably presented module ($M_{i_n}^{\otimes 2}$, resp.\ $M_{i_n}^{\otimes 3}$, resp.\ $M_{i_n}$) that holds after composing into the commutative $A$-algebra $B$. By the second consequence above, each such identity holds after passing to a later stage; as there are only countably many of them, they can all be arranged to hold on a single cofinal subsystem. On such a subsystem $M$ is a countably presented flat $A$-algebra equipped with a map to $B$, and these algebras form an $\aleph_1$-filtered system with colimit $B$. This writes $B$ in the desired form.
-
-		In general, write the map $A \to B$ as the $\aleph_1$-filtered colimit of all countably presented $A$-algebras $B_i$ mapping to $B$. We want to see that the set of $i$ for which $A \to B_i$ is faithfully flat is cofinal. We get a corresponding presentation of $\pi_0 B$ as the colimit of the $\pi_0 B_i$, and by the static case, for any $i$ there is some $j$ so that $\pi_0 B_i \to \pi_0 B_j$ factors through a countably presented faithfully flat $\pi_0 A$-algebra mapping to $\pi_0 B$. Taking a sequence $i_0, i_1, \ldots$ which successively incorporates these factorizations, the colimit $B_j = \colim(B_{i_0} \to B_{i_1} \to \ldots)$ is still countably presented and has the property that $\pi_0 A \to \pi_0 B_j$ is faithfully flat. For any fixed $n \in \Z$, the same approximation argument arranges that
-		\[
-			\pi_0 B_j \otimes_{\pi_0 A} \pi_n A \longrightarrow \pi_n B_j
-		\]
-		is an isomorphism. Since there are only countably many $n$, one further diagonal sequence arranges these isomorphisms simultaneously for all $n$.
+		Thus every stage maps to a countably presented faithfully flat stage over $B$. A countable diagram of stages has such a cocone by first forming its algebra colimit, which is still countably presented. The same argument under a given $B_i$ shows that its category of faithfully flat refinements is nonempty and $\aleph_1$-filtered, hence has contractible classifying anima. Finality gives the required presentation.
 	\end{proof}
 
-	As a consequence, every fpqc-hypercover is an $\aleph_1$-filtered colimit of countably presented fpqc-hypercovers. One constructs the approximation inductively in the simplicial degree, using that each matching object is a finite limit and applying \Cref{lem:Faithfully_Flat_Approximation} to the matching map; a diagonal countable refinement makes the construction compatible in all degrees.
+	We need two consequences for a varying base. If $R=\colim_i R_i$ is an $\aleph_1$-filtered colimit, a countably presented faithfully flat $R$-algebra $D$ descends to a countably presented faithfully flat algebra at some stage. Here are the details of the flatness condition. First work over $R^+=\colim_i R_i^+$. The algebra $D^+$ is countably presented by the connective-cover argument above and \Cref{lem:Kappa_Compact_Algebra_Iff_Module}. Both its underlying module and the cofiber of $R^+\to D^+$ are flat. For the cofiber, tensor with a discrete module $P$: the map $P\to P\otimes_{\pi_0R}\pi_0D$ is injective by faithful flatness, so the cofiber is discrete. Each of these two modules is countably presented and hence has a sequential finite-free presentation. Descend the algebra, the two presentations and their identifications with the underlying module and the cofiber to a common $R_i^+$. Indeed, countably presented modules and algebras are retracts of countable cell objects, and the attaching maps, retracts, and homotopies witnessing equivalences all descend in an $\aleph_1$-filtered diagram. Equivalently this follows by mapping out of the successive free cells and commuting countable limits of mapping animae with that colimit. The descended underlying module and cofiber are flat by their presentations. Tensoring their cofiber sequence with any discrete module gives an injection into its extension of scalars, proving faithful flatness at this stage. Extending scalars from $R_i^+$ to $R_i$ finishes the descent, since $R\otimes_{R^+}D^+\simeq D$.
+
+	We now approximate the whole cosimplicial algebra without having to choose degeneracies after the matching covers. Over the fixed base $A$, express $A_\bullet$ as an $\aleph_1$-filtered colimit of cosimplicial algebras $B_{i,\bullet}$ with countably presented terms by \Cref{lem:Functor_Category_Presentable}. The algebra $R_{i,q}$ of the degree-$q$ matching affine is obtained by finite colimits and remains countably presented. For fixed $q$, the arrows $R_{i,q}\to B_{i,q}$ present the matching arrow $R_q\to A_q$. This latter arrow also has a presentation by faithfully flat arrows between countably presented $A$-algebras: first approximate $A_q$ over $R_q$ by \Cref{lem:Faithfully_Flat_Approximation}, then descend each relative algebra along $R_q=\colim_i R_{i,q}$ by the preceding paragraph. In particular, any countably presented arrow mapping into $R_q\to A_q$ factors through such a flat arrow: at the relative approximation step first extend its target along the map of sources to $R_q$, and then descend the resulting factorization by compactness.
+
+	Starting at any diagram stage, factor its degree-$q$ matching arrow through a countably presented faithfully flat arrow and then back into a later diagram stage, as in the alternating construction above. Arrange this for every $q$ at each step by taking a common upper bound, including the homotopies to the original transition maps. The sequential colimit is a cosimplicial algebra with countably presented terms, and each matching arrow is a filtered colimit of faithfully flat arrows. Such a colimit is faithfully flat: the homotopy-group identities for flatness pass to the colimit, and flatness and purity of the unit on $\pi_0$ pass to filtered colimits by extension to the colimit base. The same construction above a countable diagram of initial stages proves finality as in the fixed-base proof. This gives the required $\aleph_1$-filtered presentation by countably presented hypercovers.
 
 	Now, given any hypercover $\Spec(A_{\bullet}) \to \Spec(A)$, we have
 	\[
-		\lim_{\simp}^! n\Pr_{A_\bullet} \simeq \lim^!_{\simp} \colim_r n\Pr_{A_{r,\bullet}} \simeq \colim_r \lim_{\simp}^! n\Pr_{A_{r,\bullet}} \simeq n\Pr_A,
+		\lim_{\simp}^{*} n\Pr_{A_\bullet} \simeq \lim_{\simp}^{*} \colim_r n\Pr_{A_{r,\bullet}} \simeq \colim_r \lim_{\simp}^{*} n\Pr_{A_{r,\bullet}} \simeq n\Pr_A,
 	\]
 	where we use that $A \mapsto n\Pr_A$ preserves $\aleph_1$-filtered colimits and that, in $1\Pr$, $\aleph_1$-filtered colimits commute with countable limits. This finishes the proof of the general form of the theorem.
 
@@ -1202,7 +1178,7 @@
 
 	For $n = 0$, the value $0\Pr_X = \D(X)$ is the usual derived $\infty$-category of quasicoherent sheaves on $X$, at least when $X$ is a countable colimit of affines.
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Limits_At_Fixed_Presentability_Rank}
 		In general, there is a difference between taking the limit defining $n\Pr_X$ inside $1\Pr = \PrL_{\aleph_1}$ or inside the larger category $\PrL$ of all presentable categories. Usually, $\QCoh(X)$ is defined using limits in $\PrL$. For countable colimits of affines the two limits agree.
 	\end{remark}
 
@@ -1214,7 +1190,7 @@
 		\item We conclude that the Stefanich ring functor preserves countable colimits and finite limits.
 	\end{itemize}
 
-	\section{Bi-countably presented maps}
+	\section{Bi-countably presented maps}\label[section]{sec:Bi_Countably_Presented_Maps}
 
 	We will now extend the assignment $X \mapsto n\Pr_X$ to a six-functor formalism. We may think of this as a `higher' version of the six-functor formalism on $X \mapsto \D(X)$. A first question is: what are the $!$-able maps? It turns out that at the higher categorical level, the class of $!$-able maps contains essentially \emph{all} maps. The relevant class of maps is the following:
 
@@ -1242,27 +1218,12 @@
 		\[
 			W \simeq \abs{W_{S'_{\bullet}}},
 		\]
-		and the indexing category $\simp\catop$ is countable. Hence $W$ is
-		again a countable colimit of affines countably presented over $S$.
+		and the indexing category $\simp\catop$ is countable. Hence $W$ is again a countable colimit of affines countably presented over $S$.
+		The same argument applies to a finite jointly covering family with countably presented terms, using finite coproducts of affine terms in each degree of its \v{C}ech nerve.
 
-		Second, let
-		\[
-			Z \simeq \colim_{i \in I} \Spec(B_i)
-		\]
-		be a countable affine presentation over $S$, and let
-		$T=\Spec(C) \to S$ be affine. Any finite collection of sections
-		$T \to Z_T:=Z\times_S T$ factors, after a faithfully flat countably
-		presented base change $T' \to T$, through stages of the induced
-		presentation
-		\[
-			Z_T \simeq \colim_{i \in I} \Spec(B_i\otimes_A C).
-		\]
-		Indeed, by the definition of sheafification, this factorization exists
-		after some fpqc-cover of $T$. By
-		\Cref{lem:Faithfully_Flat_Approximation}, and because the stages are
-		countably presented over $T$, this cover can be refined by a
-		faithfully flat countably presented affine cover. For finitely many
-		sections we take a common refinement.
+		For the second reduction we explain why a section of a countable affine presentation lifts to its terms on such a family. Work over an affine $T=\Spec C$, and use the small site of countably presented affine $T$-schemes, with its finite fpqc covering families. For a sheaf $F$ on this site extend its functor on rings to all $C$-algebras by $\aleph_1$-filtered colimits. This extension is an fpqc sheaf. Indeed, a single faithfully flat map of arbitrary $C$-algebras is a filtered approximation as in the preceding chapter, with $\aleph_1$-filtered indexing and countably presented sources and targets. Its \v{C}ech algebras are computed by tensor products, so extending $F$ carries its descent comparison to the colimit of the comparisons at these stages: the limit over $\simp$ commutes with this filtered colimit. For finite families combine the covering algebras into their finite product, descending its idempotent decomposition at the same time. The extension preserves the finite product condition for disjoint unions, by writing each of the finitely many rings as a filtered colimit and using the product indexing category. Thus it satisfies descent for finite covering families as well.
+
+		Now form the sheaf colimit of the countable presentation of $Z_T$ on the small site. Its extension is $Z_T$ on the big site: left Kan extension on presheaves carries the representables to the same representables, and is left adjoint to restriction. For a sheaf on the small site it is already a sheaf by the preceding argument, while restriction of big-site sheaves gives small-site sheaves. Hence the extension preserves sheaf colimits. In particular a section over $T$, an object of the small site, locally lifts to a summand of the presentation there, since the coproduct of its terms covers the sheaf colimit. Given finitely many sections, take the common finite refinement by fiber products.
 
 		We now prove the lemma. Let $T=\Spec(C) \to Z$ be an affine test
 		object. We must show that
@@ -1272,9 +1233,9 @@
 		is bi-countably presented. After base change along $T \to S$, the map
 		$Z_T \to T$ has two sections: the section $t$ induced by the given map
 		$T \to Z$, and the section $s_T$ obtained by pulling back $s$. By the
-		fpqc-local reductions above, we may pass to a faithfully flat
-		countably presented cover of $T$ and assume that both sections factor
-		through stages of a countable presentation of $Z_T$.
+		fpqc-local reductions above, we may work on each member of a finite
+		covering family with countably presented terms and assume there that
+		both sections factor through stages of the presentation.
 
 		Let $\Aff_T^{\mathrm{cp}}$ be the full subcategory of affine
 		$T$-schemes which are countably presented over $T$. It has finite
@@ -1342,7 +1303,7 @@
 		is bi-countably presented over $\Spec(A)$. Thus $s \in E$, so $E$ is closed under sections and therefore under diagonals.
 	\end{proof}
 
-	\section{A six-functor formalism for \texorpdfstring{$n\Pr$}{nPr} at \texorpdfstring{$n \geq 1$}{n >= 1}}
+	\section{A six-functor formalism for \texorpdfstring{$n\Pr$}{nPr} at \texorpdfstring{$n \geq 1$}{n >= 1}}\label[section]{sec:A_Six_Functor_Formalism_For_NPr_At_N_1}
 
 	We fix $n \geq 1$. Given a map $f\colon Y \to X$ of fpqc-stacks, we denote the resulting symmetric monoidal pullback functor by
 	\[
@@ -1350,7 +1311,7 @@
 	\]
 	and its right adjoint by $f_{n,*}$. We denote by $\otimes_{n\Pr_X}$ the tensor product of $n\Pr_X$.
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Restriction_Of_Higher_Linear_Categories}
 		Throughout this talk, we will frequently abuse notation and regard $n\Pr_Y$ as an object of $(n+1)\Pr_X$ by setting
 		\[
 			n\Pr_Y := f_{n+1,*}(\unit_Y) \qin (n+1)\Pr_X.
@@ -1520,7 +1481,7 @@
 	\end{itemize}
 	However, we cannot stay on a fixed categorical level (say $1\Pr$): the Künneth formula always uses the next categorical level on the base $X$.
 
-	\section{Dropping the bi-countable-presentation hypothesis}
+	\section{Dropping the bi-countable-presentation hypothesis}\label[section]{sec:Dropping_The_Bi_Countable_Presentation_Hypothesis}
 
 	We will now see that for some of the previous assertions we may drop the condition on the map being bi-countably presented if instead we require sufficient compactness conditions on $X$ and $Y$.
 
@@ -1536,7 +1497,7 @@
 		holds.
 	\end{proposition}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Linearity_Of_Affine_Pushforward}
 		If $X$ is affine, the conclusion says that $f_{n,*}$ is a map in $\Mod_{n\Pr_A}(\PrL)$, but \emph{not} in general in $\Mod_{n\Pr_A}(\PrL_{\aleph_1}) = \Mod_{n\Pr_A}(1\Pr)$: it fails only to preserve $\aleph_1$-compact objects.
 	\end{remark}
 
@@ -1806,7 +1767,7 @@
 		to $f_n^*$, so $G \simeq f_{n,*}$.
 	\end{proof}
 
-	\section{The structure sheaf functor}
+	\section{The structure sheaf functor}\label[section]{sec:The_Structure_Sheaf_Functor}
 
 	We can summarize what we have shown in the language of Stefanich rings:
 
@@ -1847,7 +1808,7 @@
 		which is already a Stefanich ring, namely the one corresponding to $Y \times_X Y'$. As the first few terms do not affect the Stefanich ring structure, this gives the desired result.
 	\end{proof}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Affineness_Under_Categorification}
 		A general slogan in this area is that ``everything becomes affine under sufficient categorification''. The Künneth formulas above, which hold from level $1\Pr$ onwards, justify this slogan in some form. The slogan is a bit imprecise, however: stacks like $B^n \bbG_m$ are $n$-affine (in a sense to be made precise in the next talk) but not $k$-affine for $k < n$, so in particular $\bigsqcup_k B^k \bbG_m$ is not $n$-affine for any $n$. We will later see that even the infinite-dimensional affine space $\bbA^{\infty} = \colim_n \bbA^n$ is not $n$-affine for any $n$, although all its terms are $0$-affine and the transition maps are cohomologically smooth (since complete intersections are cohomologically smooth in the quasicoherent six-functor formalism).
 	\end{remark}
 
@@ -1865,7 +1826,7 @@
 
 	We denote the objects of this category as $A = (A_0,A_1,A_2, \dots)$, where $A_n \in \CAlg(n\Pr)$ and the structure isomorphisms $A_n \simeq \End^{\bbP}_{n+1}(A_{n+1})$ are left implicit in the notation. Similarly, morphisms from $A$ to $B$ are collections of maps $f_{n-1}^*\colon A_n \to B_n$ compatible with the structural isomorphisms.
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Indexing_The_Structure_Sheaf}
 		Given an fpqc-stack $X$, the associated Stefanich ring has $A_n = (n-1)\Pr_X$. The indexing convention for $f_{n-1}^*\colon A_n \to B_n$ reflects the convention from the previous talk.
 	\end{remark}
 
@@ -1886,7 +1847,7 @@
 		Observe that we have $a_{n-1,*}((A/A)_{n-1}) = \End_{A_n}(\unit_{A_n}) = A_{n-1}$.
 	\end{notation}
 
-	\section{Internal Stefanich rings}
+	\section{Internal Stefanich rings}\label[section]{sec:Internal_Stefanich_Rings}
 
 	We will now provide a limit description of the slice category $\StRing_{A/}$ under any Stefanich ring $A$, exhibiting $A$-algebras in Stefanich rings as some form of internal Stefanich rings in $A$.
 
@@ -2099,11 +2060,11 @@
 		Finally, $L^A_m$ preserves $\aleph_1$-compact objects, so its right adjoint $U^A_m$ preserves $\aleph_1$-filtered colimits. The standard compact-generation argument of \Cref{lem:Fully_Faithful_On_Aleph1_Compacts} therefore extends the preceding calculation from dualizable objects to their $\aleph_1$-filtered colimits.
 	\end{proof}
 
-	\section{Shifting}
+	\section{Shifting}\label[section]{sec:Shifting}
 
 	We will now define the \emph{shift functor} on $\StRing$.
 
-	\begin{construction}
+	\begin{construction}\label[construction]{constr:Shift_Of_A_Stefanich_Ring}
 		The forgetful functors $\CAlg((n+1)\Pr) \to \CAlg(n\Pr)$ induce a functor
 		\[
 			\begin{tikzcd}
@@ -2441,7 +2402,7 @@
 	\]
 	is fully faithful.
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Inclusions_Between_Affine_Levels}
 		We have a factorization $\CAlg(A_{n+1}) \hookrightarrow \CAlg(A_{n+2}) \hookrightarrow \StRing_{A/}$. In particular, any $n$-affine Stefanich ring under $A$ is also $(n+1)$-affine.
 	\end{remark}
 
@@ -2540,7 +2501,7 @@
 		(5) Let $\iota\colon B \to B \otimes_A B$ be a coprojection, i.e.\ the cobase change of the structure map $f\colon A \to B$ along itself; it is $n$-affine by (3). Hence (4), applied to $A \xrightarrow{f} B \xrightarrow{\iota} B \otimes_A B$, shows that the structure map $\eta\colon A \to B \otimes_A B$ is $n$-affine. As $\nabla \circ \eta = f$, a second application of (4), now to $A \xrightarrow{\eta} B \otimes_A B \xrightarrow{\nabla} B$, shows that $\nabla$ is $n$-affine. The statement for iterated codiagonals follows by induction, since each is the codiagonal of the $n$-affine map obtained at the previous step.
 	\end{proof}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:The_Base_Point_Of_The_Double_Classifying_Gestalt}
 		The converse to part (2) is \emph{not} necessarily true. Let $k$ be a field, let
 		\[
 			f\colon * \to B^2 \bbG_m
@@ -2592,7 +2553,7 @@
 		The fully faithful functor $\CAlg(A_{m+1}) \hookrightarrow \StRing_{A/}$ defining $m$-affine Stefanich algebras is a morphism in $1\Pr$, so it carries $(B/A)_m$ to a countably presented $m$-affine truncation. If $f$ itself is $m$-affine, it agrees with this truncation and is therefore countably presented; it is then $m$-proper by \Cref{prop:Proper_Properties}(1).
 	\end{proof}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Relative_Compactness_For_Prim_Maps}
 		The lemma does not assert that an arbitrary $n$-prim map is countably presented as an object of $\StRing_{A/}$. It asserts that all of its relative algebras in the prim range, and hence all affine truncations in that range, are countably presented. Countable presentation of the map itself follows when the map is affine in one of these degrees.
 	\end{remark}
 
@@ -2600,7 +2561,7 @@
 		Let $A \in \StRing$.
 		\begin{enumerate}
 			\item If $B/A$ is $n$-affine and countably presented, then $B/A$ is $n$-prim.
-			\item The $n$-prim Stefanich $A$-algebras are closed under all countable colimits. Moreover, for every $m \geq n$, the formation of these colimits commutes with the functor
+			\item The $n$-prim Stefanich $A$-algebras are closed under countable filtered colimits. Moreover, for every $m \geq n$, the formation of these colimits commutes with the functor
 			\[
 				\StRing_{A/} \to \CAlg(A_{m+1}), \qquad B \mapsto (B/A)_m.
 			\]
@@ -2695,13 +2656,11 @@
 		\]
 		of the unit $\eta\colon \id \to g_{m+1,*}g^*_{m+1}$ of the 2-categorical adjunction $g_{m+1}^*\colon A_{m+2} \rightleftarrows C_{m+2}: g_{m+1,*}$. The vertical adjointability of this square is formal.
 
-		(2) Every countable colimit can be assembled from finite coproducts and sifted countable colimits. Finite coproducts are covered by (3) and (4): the coproduct of $B$ and $C$ in $\StRing_{A/}$ is $B \otimes_A C$, and the map $A \to B \otimes_A C$ factors as an $n$-prim map followed by a cobase change of an $n$-prim map. The levelwise assertion follows at the same time from the base-change isomorphism in (3).
-
-		It remains to consider a countable sifted category $I$ and a diagram $i \mapsto B(i)$ of $n$-prim Stefanich $A$-algebras. For $m \geq n$, set
+		(2) Let $I$ be a countable filtered category and let $i\mapsto B(i)$ be a diagram of $n$-prim Stefanich $A$-algebras. For $m\geq n$, set
 		\[
 			R_m := \colim_{i \in I}(B(i)/A)_m \qin \CAlg(A_{m+1}).
 		\]
-		Since $I$ is sifted, this colimit is also the colimit of the underlying objects of $A_{m+1}$. Apply the lemma below to the countable category $I^{\lhd}$, with value $\unit$ at its initial object and value $(B(i)/A)_{m+1}$ at $i \in I$. It follows that the unit map $u_m\colon \unit \to R_{m+1}$ admits a right adjoint and that the endomorphism $u_m^R u_m$ is the colimit of the corresponding endomorphisms for the $B(i)$. By \Cref{obs:Endomorphism_Object_Via_Right_Adjoint}, evaluation at the unit identifies this colimit with $R_m$. Consequently
+		Since $I$ is filtered, this colimit is also the colimit of the underlying objects of $A_{m+1}$. Apply the lemma below to the countable filtered category $I^{\lhd}$, with value $\unit$ at its initial object and value $(B(i)/A)_{m+1}$ at $i \in I$. It follows that the unit map $u_m\colon \unit \to R_{m+1}$ admits a right adjoint and that the endomorphism $u_m^R u_m$ is the colimit of the corresponding endomorphisms for the $B(i)$. By \Cref{obs:Endomorphism_Object_Via_Right_Adjoint}, evaluation at the unit identifies this colimit with $R_m$. Consequently
 		\[
 			R_m \iso \End^A_{m+1}(R_{m+1})
 		\]
@@ -2709,7 +2668,7 @@
 	\end{proof}
 
 	\begin{lemma}\label[lemma]{lem:Filtered_Colimit_Of_Adjoints}
-		Let $I$ be a countable category with an initial object $0$, let $\bbC \in 2\Pr$, and consider a functor $X\colon I \to \bbC$. Assume that each $F_i\colon X_0 \to X_i$ has a right adjoint $F_i^R$. Then the functor $F\colon X_0 \to \colim_I X$ admits a right adjoint $F^R\colon \colim_{i \in I} X_i \to X_0$, and we have
+		Let $I$ be a countable filtered category with an initial object $0$, let $\bbC \in 2\Pr$, and consider a functor $X\colon I \to \bbC$. Assume that each $F_i\colon X_0 \to X_i$ has a right adjoint $F_i^R$. Then the functor $F\colon X_0 \to \colim_I X$ admits a right adjoint $F^R\colon \colim_{i \in I} X_i \to X_0$, and we have
 		\[
 			F^R F = \colim_{i \in I} F_i^R F_i \qin \bbC(X_0, X_0).
 		\]
@@ -2717,16 +2676,18 @@
 	\end{lemma}
 	\begin{proof}
 		We argue by the (enriched) Yoneda lemma. For each object $Y \in \bbC$, the represented functor
+		For $i\to j$ denote the transition by $u_{ij}$. On $X_i$ define
 		\[
-			\bbC(-, Y)\colon \bbC^{\catop} \to 1\Pr
+			R_i=\colim_{(i\to j)\in I_{i/}} F_j^R u_{ij}.
 		\]
-		sends a $1$-morphism that is a left adjoint in $\bbC$ to a right adjoint functor of categories. Conversely, a $1$-morphism $G$ of $\bbC$ is a left adjoint as soon as $\bbC(-, Y)(G)$ admits a right adjoint for every $Y$, and these right adjoints are compatible with the maps $\bbC(-, Y) \to \bbC(-, Y')$ induced by morphisms $Y \to Y'$ (the Beck--Chevalley condition); as usual, it suffices to test this on $Y = X_0$ and $Y = \colim X$. We may therefore assume $\bbC = 1\Pr$.
+		The transition to stage $k$ is induced by the mate $F_j^R\to F_k^R u_{jk}$ of $u_{jk}F_j\simeq F_k$. For $i\to i'$ the functor $I_{i'/}\to I_{i/}$ is final by filteredness: its comparison categories are categories of common extensions of finite diagrams, which are filtered and nonempty. Thus $R_{i'}u_{ii'}\simeq R_i$. These maps define $R\colon\colim X\to X_0$ by the colimit property, also for the enriched hom categories (tensoring with a presentable category preserves colimits).
 
-		In $1\Pr$ this is the standard comparison between the colimit presentation $\colim_{i \in I} X_i$ in $\PrL$ and the limit presentation $\lim_{i \in I^{\catop}} X_i$ formed along the right adjoints. Writing $\iota_i\colon X_i \to \colim_I X$ for the structure maps, each $\iota_i$ admits a right adjoint $\iota_i^R$; since $0 \in I$ is initial we have $F = \iota_0$, and hence a right adjoint $F^R := \iota_0^R$. Under the limit presentation $F^R$ is computed by the partial right adjoints, and the Beck--Chevalley condition required above holds by construction. Tracing through this description, the composite $F^R F$ is computed as the colimit
+		Write $\iota_i$ for the colimit inclusions. At $i=0$ the formula gives $RF=\colim_j F_j^R F_j$ and the units give $\id\to RF$. On $X_i$ define the counit $FR_i\to\iota_i$ by the compatible maps
 		\[
-			F^R F = \colim_{i \in I} F_i^R F_i \qin \bbC(X_0, X_0),
+			F F_j^R u_{ij}\simeq\iota_j F_j F_j^R u_{ij}
+			\longrightarrow\iota_j u_{ij}\simeq\iota_i .
 		\]
-		and the unit $\id \to F^R F$ is the inclusion of the initial index $i = 0$, for which $F_0 = \id_{X_0}$. Alternatively, one writes down the unit and counit of the adjunction explicitly and checks the triangle identities directly.
+		Compatibility is the defining mate identity. The first triangle for $F$ reduces at any stage to the triangle for $F_j$. For the second, restrict to $X_i$ and precompose with each colimit term $F_j^R u_{ij}\to R_i$. One may use the unit at stage $j$, and the composite there is the other triangle for $F_j$ whiskered by $u_{ij}$. Thus $F\dashv R$.
 	\end{proof}
 
 	\begin{lemma}[Prim projection formula]
@@ -2815,7 +2776,7 @@
 
 		(1) If $B$ is $n$-affine and countably presented over $A$, then so is every iterated codiagonal of $f\colon A \to B$, by the stability just mentioned and the fact that countable presentability is preserved under cobase change. Hence each iterated codiagonal is $n$-prim by \Cref{prop:Prim_Properties}(1), so $f$ is $n$-proper.
 
-		(2) It suffices to treat sifted colimits and finite coproducts separately. For a sifted colimit, every iterated codiagonal of the colimit map is itself a sifted colimit of cobase changes of the corresponding iterated codiagonals of the diagram, so \Cref{prop:Prim_Properties}(2) and (3) apply degreewise. Finite coproducts reduce to stability under cobase change and composition, which are parts (3) and (4) below.
+		(2) For a countable filtered diagram, each iterated codiagonal of its colimit is obtained by taking the filtered colimit of the stagewise codiagonals: their sources are pushouts, which commute with colimits along the diagonal of a filtered index category. To apply \Cref{prop:Prim_Properties}(2) with fixed base, extend the stagewise algebras to the colimit of their bases first. Their colimit is the same by the universal property, and cobase change preserves primness by (3) of that proposition. For a pushout $B\otimes_D C$ of proper $A$-algebras, $D\to C$ is proper by cancellation in (4) below. Base change to $B$ and composition with $A\to B$ give properness of the pushout. The initial algebra is $A$. Pushouts, the initial object and countable filtered colimits suffice: express a countable diagram as the union of its finite simplicial subsets and build the corresponding finite colimits by successively attaching simplices.
 
 		(3) The formation of iterated codiagonals commutes with cobase change. Hence, if all codiagonals of $f$ are $n$-prim, then \Cref{prop:Prim_Properties}(3) shows that all codiagonals of the cobase change $f'$ are $n$-prim as well, i.e.\ $f'$ is $n$-proper.
 
@@ -3065,7 +3026,7 @@
 		using the projection formula for the left adjoint $g_{n,\sharp}$. By the definition of the base-change and projection maps as mates, this composite is the canonical Künneth map in the statement.
 	\end{proof}
 
-	\section{Étale maps}
+	\section{Étale maps}\label[section]{sec:Etale_Maps}
 
 	\begin{definition}\label[definition]{def:N_Etale}
 		We say that $f\colon A \to B$ is \emph{$n$-\'etale} if $f$ and all its codiagonals are $n$-suave.
@@ -3145,7 +3106,7 @@
 		Setting $M = \unit$ gives $\Hom_C(\varphi_{\sharp} N, \unit) \simeq \varphi_{*}(N^{\vee})$, so the displayed natural equivalence becomes $\Hom_C(\varphi_{\sharp} N, M) \simeq \Hom_C(\varphi_{\sharp} N, \unit) \otimes M$. Hence $\varphi_{\sharp} N$ is dualizable, with dual $\varphi_{*}(N^{\vee})$. Applying this conclusion to $N^{\vee}$ shows that $\varphi_{\sharp}(N^{\vee})$ is dualizable with dual $\varphi_{*}(N)$, so $\varphi_{*}(N)$ is dualizable as well.
 	\end{proof}
 
-	\begin{corollary}
+	\begin{corollary}\label[corollary]{cor:Maps_That_Are_Both_Suave_And_Prim}
 		Let $n \geq 0$ and assume that $f\colon A \to B$ is a map of Stefanich rings which is both $n$-suave and $n$-prim. Then the suave dualizing object $(B/A)^!_m$ is dualizable in $A_{m+1}$ for all $m \geq n$, with dual $(B/A)_m$.
 	\end{corollary}
 	\begin{proof}
@@ -3157,7 +3118,7 @@
 
 	\emph{Talk given by Giovanni.}
 
-	In the previous talk we introduced suave and étale maps of Stefanich rings. The goal of this talk is to assemble the $n$-étale maps over a fixed Stefanich ring $A$ into a category and to show that its opposite is a \emph{countably toposic category}, in the sense made precise below. Passing to opposites throughout, this exhibits the category of \emph{Gestalten}, the opposite of $\StRing$, as a setting in which the étale maps play the role of the open immersions in a topos.
+	In the previous talk we introduced suave and étale maps of Stefanich rings. The goal of this talk is to assemble the $n$-étale maps over a fixed Stefanich ring $A$ into a category and to show that its opposite is a \emph{countably toposic category}, in the sense made precise below. Passing to opposites throughout, this exhibits the category of \emph{Gestalten}, the opposite of $\StRing$, as a setting in which the étale objects over each base form the compact part of a topos. Open immersions appear among the étale maps as described in the next talk.
 
 	Throughout we freely use the relative objects $(B/A)_m$ and $(B/A)^!_m$ attached to a map $f\colon A \to B$ of Stefanich rings, together with the relative maps $(f/A)^*_m$, $(f/A)_{m,\sharp}$, $(f/A)_{m,!}$, etc., from \Cref{chap:Properties_Of_Maps}.
 
@@ -3172,7 +3133,7 @@
 
 	We now turn to the behaviour of suave algebras under \emph{limits}. The classical theory offers a cautionary example.
 
-	\begin{example}
+	\begin{example}\label[example]{ex:Countable_Limits_Of_Static_Etale_Algebras}
 		Static étale algebras are not closed under countable limits. For instance, if $k$ is a field, then every finite product $k^m$ is étale over $k$, but the limit $\lim(\cdots \to k^3 \to k^2 \to k) \simeq \prod_{\N} k$ is not étale over $k$, since it is not of finite presentation (it is not even noetherian).
 	\end{example}
 
@@ -3236,7 +3197,7 @@
 		Thus both $C$-algebras have the same dualizing objects in every degree. Since for suave algebras $\bigl((B/A)^!_m\bigr)^{\vee} \simeq (B/A)_m$ (see the discussion after \Cref{def:N_Suave}), they also have the same relative levels, showing that the canonical map is an equivalence.
 	\end{proof}
 
-	\section{Countably toposic categories}
+	\section{Countably toposic categories}\label[section]{sec:Countably_Toposic_Categories}
 
 	Recall the definition of a topos:
 
@@ -3264,19 +3225,21 @@
 		\end{enumerate}
 	\end{theorem}
 
+	The equivalence of (1) and (3) is proved in \libref{0219}. For (2), the inclusion of the compact generators preserves finite limits under the stated hypothesis, so its colimit-preserving extension is left exact by \libref{021A} when $\Xx$ satisfies the Giraud axioms.
+
 	We are interested in the following `countable analogue' of the definition of a topos:
 
 	\begin{definition}\label[definition]{def:Countably_Toposic}
 		A small category $\Yy$ with finite limits and countable colimits is a \emph{countably toposic category} if the presentable category $\Ind_{\aleph_1}(\Yy)$ is a topos.
 	\end{definition}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Terminology_For_Countably_Toposic_Categories}
 		Scholze uses ``countably topos'', and Giovanni used ``countable topos'' during his talk; we avoid both, the former being grammatically awkward and the latter misleading, since the category in question is not countable and not a topos.
 	\end{remark}
 
 	Since $\Yy$ has countable colimits, the unit $\Yy \to \Ind_{\aleph_1}(\Yy)$ identifies $\Yy$ with the full subcategory $\Ind_{\aleph_1}(\Yy)^{\aleph_1}$ of $\aleph_1$-compact objects. We deduce the following characterization.
 
-	\begin{proposition}\label[proposition]{prop:Countably_Toposic_Characterization}
+	\begin{proposition}[{\cite[Proposition~7.3]{Scholze_Gestalten}}]\label[proposition]{prop:Countably_Toposic_Characterization}
 		Let $\Yy$ be a small category with finite limits and countable colimits. The following are equivalent.
 		\begin{enumerate}
 			\item $\Yy$ is a countably toposic category.
@@ -3286,24 +3249,38 @@
 		\end{enumerate}
 	\end{proposition}
 	\begin{proof}
-		$(1) \Rightarrow (2)$: If $\Yy$ is countably toposic then $\Ind_{\aleph_1}(\Yy)$ is a topos. Using $\Yy \simeq \Ind_{\aleph_1}(\Yy)^{\aleph_1}$ together with the finite limits of $\Yy$, we may apply \Cref{thm:Topos_Characterization}(2) with $\kappa = \aleph_1$: the colimit-preserving functor $\PSh(\Yy) \to \Ind_{\aleph_1}(\Yy)$ preserves finite limits. Restricting to $\aleph_1$-compact objects, which are closed under finite limits in both source and target by \Cref{prop:Kappa_Compact_Presheaves_Finite_Limits} and \Cref{thm:Topos_Characterization}(2), yields (2).
+		$(1)\Rightarrow(2)$: The inclusion $\Yy\hookrightarrow\Ind_{\aleph_1}(\Yy)$ preserves finite limits, since it is represented by Yoneda inside $\PSh(\Yy)$. Thus, if the Ind-category is a topos, \libref{021A} makes the colimit-preserving extension $\PSh(\Yy)\to\Ind_{\aleph_1}(\Yy)$ left exact. It sends countable colimits of representables to objects of $\Yy$, which is closed under countable colimits in its Ind-completion. By \Cref{prop:Kappa_Compact_Presheaves_Finite_Limits}, its restriction to the countably presented presheaves still preserves finite limits.
 
 		$(2) \Rightarrow (3)$: Take $C = \Yy$. The functor $\PSh(\Yy)^{\aleph_1} \to \Yy$ preserves countable colimits and finite limits, and it is a localization: its fully faithful right adjoint is induced by the Yoneda embedding $\Yy \hookrightarrow \PSh(\Yy)^{\aleph_1}$.
 
 		$(3) \Rightarrow (4)$: Let $L\colon \PSh(C)^{\aleph_1} \to \Yy$ be a left exact localization as in (3). First, $\PSh(C)^{\aleph_1}$ satisfies the countable Giraud axioms: indeed $\PSh(C) \simeq \Ind_{\aleph_1}(\PSh(C)^{\aleph_1})$ is a presheaf topos, hence satisfies the Giraud axioms, and these restrict to the $\aleph_1$-compact objects. Here countable colimits of $\aleph_1$-compact objects remain $\aleph_1$-compact, and the latter are closed under finite limits by \Cref{prop:Kappa_Compact_Presheaves_Finite_Limits}. It then suffices to know that the countable Giraud axioms are stable under left exact localizations, which is \Cref{lem:Countable_Giraud_Localization} below.
 
-		$(4) \Rightarrow (1)$: Since $\Ind_{\aleph_1}(\Yy)$ is presentable, by \Cref{thm:Topos_Characterization} it is enough to verify the Giraud axioms for $\Ind_{\aleph_1}(\Yy)$. Every small colimit in $\Ind_{\aleph_1}(\Yy)$ is an $\aleph_1$-filtered colimit of countable colimits of objects of $\Yy$, while finite limits commute with $\aleph_1$-filtered colimits. Thus universality of colimits and disjointness of coproducts propagate from $\Yy$ to $\Ind_{\aleph_1}(\Yy)$. For effectivity, since $\simp\catop$ is countable, the canonical functor
+		$(4)\Rightarrow(2)$: Put $P=\PSh(\Yy)^{\aleph_1}$, and let $L\colon P\to\Yy$ be the countable-colimit-preserving extension of the identity. Thus $L(yT)\simeq T$. By \Cref{prop:Kappa_Compact_Presheaves_Finite_Limits}, finite limits in $P$ are computed in presheaves. Countable colimits are computed there as well. In particular they are universal in $P$, and by assumption they are universal in $\Yy$. We give the countable version of the argument of \libref{021A}.
+
+		The terminal presheaf is represented by the terminal object of $\Yy$. To prove preservation of pullbacks, call $V\in P$ good if $L$ preserves all pullbacks over $V$. By universality of countable colimits on both sides, it suffices to test the two objects over $V$ on representables: each object has a countable presentation by representables, also as an object over $V$, and we may take the colimit in each variable separately.
+
+		Every countable coproduct $U=\coprod_i yT_i$ is good. A map from a representable to $U$ factors through a summand by Yoneda. For maps landing in the same summand the pullback is computed in $\Yy$ by a pullback over $T_i$. For distinct summands it is initial. These descriptions hold after applying $L$ because coproducts in $\Yy$ are universal and disjoint. In particular the summand inclusions are monomorphisms: pulling the coproduct back along one inclusion gives the coproduct of its self-intersection and initial objects, hence identifies its self-intersection with the summand.
+
+		Now take any $V\in P$. From a countable colimit presentation choose its countable coproduct of vertices $U$ with the induced map $p\colon U\to V$. This map is pointwise surjective on $\pi_0$, since every component of a colimit of animae contains the image of a vertex. Its \v{C}ech nerve $U_\bullet$ therefore realizes to $V$ in presheaves. All its terms belong to $P$ by \Cref{prop:Kappa_Compact_Presheaves_Finite_Limits}. Applying $L$ gives a groupoid object: the Segal and invertibility identities express its terms as iterated pullbacks over $U$, and $U$ is good. Its realization is $LV$. By effectivity in $\Yy$, $LU_\bullet$ is the \v{C}ech nerve of $Lp$. In particular $L(U\times_V U)\simeq LU\times_{LV}LU$, and pullback along $Lp$ is conservative. Indeed, a map over $LV$ that becomes an isomorphism over $LU$ becomes one over every term of this nerve, and universality identifies its realization with the original map.
+
+		For any $W\to V$ with a lift to $U$, the identity $W\times_V U\simeq W\times_U(U\times_V U)$ and goodness of $U$ now give
 		\[
-			\Ind_{\aleph_1}\bigl(\Fun(\simp\catop, \Yy)\bigr) \longrightarrow \Fun(\simp\catop, \Ind_{\aleph_1}(\Yy))
+			L(W\times_V U)\iso LW\times_{LV}LU.
 		\]
-		is an equivalence. The full subcategory of groupoid objects is defined by finite-limit conditions, so it is likewise generated under $\aleph_1$-filtered colimits by the groupoid objects in $\Yy$. Geometric realization commutes with these filtered colimits, as do the finite limits forming the Čech nerve. Effectivity in $\Yy$ therefore implies effectivity in $\Ind_{\aleph_1}(\Yy)$.
+		Given representables $Y,Z$ over $V$, both maps lift to $U$ by pointwise surjectivity and Yoneda. Their pullback $W=Y\times_V Z$ also lifts, via $Y$. Apply the displayed identification to $Y,Z,W$. Over $LU$ the map $LW\to LY\times_{LV}LZ$ becomes the pullback comparison over the good object $U$, hence is an isomorphism. Conservativity proves that $V$ is good.
+
+		$(2)\Rightarrow(1)$: Apply $\Ind_{\aleph_1}$ to the adjunction $L\dashv y$ of (2), obtaining a localization
+		\[
+			\PSh(\Yy)\simeq\Ind_{\aleph_1}(P)\rightleftarrows\Ind_{\aleph_1}(\Yy).
+		\]
+		The right adjoint is fully faithful because the original counit is an isomorphism. The left adjoint preserves the terminal object and pullbacks. Indeed, a span of shape $X\to V\leftarrow Z$ in $\Ind_{\aleph_1}(P)$ is an $\aleph_1$-filtered colimit of such diagrams in $P$ by \Cref{lem:Functor_Category_Presentable}, and $\aleph_1$-filtered colimits commute with finite limits in both Ind-categories. For the latter assertion, realize the Ind-categories as presheaves taking countable colimits to limits: finite limits and $\aleph_1$-filtered colimits are computed pointwise there. On $P$ left exactness is (2). The localization is accessible, so $\Ind_{\aleph_1}(\Yy)$ is a topos.
 	\end{proof}
 
 	\begin{lemma}\label[lemma]{lem:Countable_Giraud_Localization}
 		The countable Giraud axioms are stable under left exact localizations.
 	\end{lemma}
 	\begin{proof}
-		Let $L\colon \Xx \rightleftarrows \Yy \noloc \iota$ be a left exact localization, with $\Xx$ satisfying the countable Giraud axioms. Finite limits in $\Yy$ are computed in $\Xx$ through the fully faithful right adjoint $\iota$, while colimits in $\Yy$ are obtained by applying $L$ to the corresponding colimits in $\Xx$. Universality of countable colimits and disjointness of coproducts then transport from $\Xx$ to $\Yy$ exactly as in the localization step of the proof of \Cref{thm:Topos_Characterization}, using that $L$ is left exact and colimit-preserving and that $\iota$ is left exact and fully faithful. Effectivity of groupoid objects is preserved because $L$ carries groupoid objects to groupoid objects and commutes with the formation of Čech nerves and geometric realizations, while $\iota$ reflects equivalences.
+Write $\iota$ for the right adjoint. For a countable diagram $(X_i)$ in $\Yy$, put $S=\colim_i\iota X_i$ in $\Xx$, so that $LS=\colim_i X_i$. Given $T\to LS$, pull $\iota T\to\iota LS$ back along the unit $S\to\iota LS$ to obtain $S'\to S$. Left exactness gives $LS'\simeq T$ and $L(\iota X_i\times_S S')\simeq X_i\times_{LS}T$. By universality in $\Xx$, the objects $\iota X_i\times_S S'$ have colimit $S'$. Applying $L$ proves universality in $\Yy$. The intersection of two distinct summands is obtained by applying $L$ to the corresponding intersection in $\Xx$, hence is initial. Finally, given a groupoid $G_\bullet$ in $\Yy$, $\iota G_\bullet$ is a groupoid in $\Xx$ because $\iota$ preserves limits. Its terms are the \v{C}ech nerve of $\iota G_0\to\abs{\iota G_\bullet}$. Applying $L$ gives the \v{C}ech nerve of $G_0\to\abs{G_\bullet}$, proving effectivity.
 	\end{proof}
 
 	\section{The category of étale algebras as a topos}
@@ -3314,7 +3291,7 @@
 	\begin{remark}\label[remark]{rmk:Etale_Small_Finite_Colimits}
 		Let $A \in \StRing$ and $n \geq 0$.
 		\begin{enumerate}
-			\item $\StRing^{n\text{-}\et}_{A/}$ has finite colimits: the identity $A = A$ is $n$-\'etale, giving an initial object, and $n$-\'etale maps are stable under cobase change (\Cref{prop:Etale_Properties}(1)), giving pushouts.
+			\item $\StRing^{n\text{-}\et}_{A/}$ has finite colimits: the identity $A = A$ is $n$-\'etale, giving an initial object, and for a span $B\leftarrow D\to C$ of $n$-\'etale $A$-algebras, $D\to C$ is $n$-\'etale by cancellation. Its cobase change to $B$ and composition with $A\to B$ give the pushout in the same subcategory (\Cref{prop:Etale_Properties}).
 			\item $\StRing^{n\text{-}\et}_{A/}$ is essentially small. Indeed, if $A \to B$ is $n$-\'etale then it is $(n+1)$-proper (\Cref{prop:Ambidexterity_Stefanich_Rings}), and for $m \geq n+1$ ambidexterity identifies $(B/A)_m \simeq (B/A)^!_m$ as a dualizable object of $A_{m+1}$ (\Cref{prop:Ambidexterity_Stefanich_Rings} and \Cref{lem:Linear_Adjoint_Preserves_Dualizable}). Since the unit of $A_{m+1}$ is $\aleph_1$-compact, the dualizable objects are $\aleph_1$-compact and hence form an essentially small subcategory (cf.\ \Cref{chap:Compact_Objects}); as a Stefanich algebra under $A$ is determined by the sequence $((B/A)_m)_{m \geq n+1}$ via the identification $\StRing_{A/} \simeq \lim(\CAlg(A_1) \leftarrow \CAlg(A_2) \leftarrow \cdots)$, the $n$-\'etale $A$-algebras form an essentially small category.
 		\end{enumerate}
 		Consequently $C := (\StRing^{n\text{-}\et}_{A/})\catop$ is a small category with finite limits.
@@ -3348,7 +3325,7 @@
 		\[
 			\PSh(C)^{\aleph_1} \to (\StRing^{n\text{-}\et}_{A/})\catop = C
 		\]
-		which preserves finite limits and countable colimits and is a localization with fully faithful right adjoint the Yoneda embedding. By the equivalence $(2) \Leftrightarrow (1)$ of \Cref{prop:Countably_Toposic_Characterization}, $C$ is a countably toposic category.
+		which preserves finite limits. Denote it by $L$. For $V\in\PSh(C)^{\aleph_1}$ and $T\in C$, the defining limit in $\StRing_{A/}$ gives $\Hom_C(LV,T)\simeq\Hom_{\PSh(C)}(V,yT)$ by Yoneda. Thus $L$ is left adjoint to the fully faithful Yoneda embedding. In particular $C$ admits countable colimits: for a countable diagram $T_i$ its colimit is $L(\colim_i yT_i)$ by adjunction. Now $L$ preserves countable colimits and condition (2) of \Cref{prop:Countably_Toposic_Characterization} applies.
 	\end{proof}
 
 	\begin{corollary}\label[corollary]{cor:Etale_Countable_Limits}
@@ -3437,7 +3414,7 @@
 		both by the representable case (the second applied to $S \to X'$ and $Y' \to X'$); under these identifications $\varphi$ becomes the identity of $\Oo(S \times_X Y)$. Since $\Oo$ is a sheaf, equivalences of $\Oo(X')$-algebras may be detected after base change to representables over $X'$, so $\varphi$ is an equivalence. This proves the Künneth formula, and with it the theorem.
 	\end{proof}
 
-	\section{Gestalten}
+	\section{Gestalten}\label[section]{sec:Gestalten}
 
 	\begin{definition}\label[definition]{def:Gestalten}
 		The category of \emph{Gestalten} is the opposite category $\Gest := \StRing\catop$. For $A \in \StRing$ we write $\Gest(A) \in \Gest$ for the corresponding Gestalt.
@@ -3469,7 +3446,7 @@
 	\]
 	so that $\Gest_X(A) \to X$ is the $n$-affine Gestalt over $X$ corresponding to $A \in \CAlg(\Oo(X)_{n+1})$.
 
-	\section{Injections of Gestalten}
+	\section{Injections of Gestalten}\label[section]{sec:Injections_Of_Gestalten}
 
 	\begin{definition}\label[definition]{def:Injective_Gestalten}
 		A map $f\colon Y \to X$ of Gestalten is \emph{injective} if its diagonal $\Delta_f\colon Y \to Y \times_X Y$ is an isomorphism. Equivalently, the Čech nerve of $f$ is constant.
@@ -3615,7 +3592,7 @@
 		A map of Gestalten is an \emph{open immersion} if it is a $0$-étale injection. By \Cref{prop:Suave_Etale_Idempotent_Coalgebras}, open immersions $U \hookrightarrow X$ are classified by idempotent coalgebras in $\Oo(X)_1$.
 	\end{definition}
 
-	\section{Complements}
+	\section{Complements}\label[section]{sec:Complements}
 
 	\begin{definition}\label[definition]{def:Complement_Gestalten}
 		Let $f\colon Y \to X$ be a map of Gestalten. Its \emph{complement} is the subpresheaf $X \setminus Y$ of $\Hom_{\Gest}(-,X)$ given by
@@ -3625,7 +3602,7 @@
 		If this presheaf is representable by some $Z \to X$, we call $Z$ the complement of $Y$ in $X$.
 	\end{definition}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Representability_Of_Complements}
 		In general $X \setminus Y$ need not be representable. If $f$ lies in $\Gest^{n\text{-ét}}$ for some $n$, then it might follow from abstract topos-theoretic arguments that $X \setminus Y$ is representable.
 	\end{remark}
 
@@ -3648,11 +3625,11 @@
 		Applying $g_n^*$ to the cofiber sequence $C \to \unit \to A$ yields a complementary pair $g_n^*(C), g_n^*(A)$ in $\Oo(S)_{n+1}$, again with $g_n^*(A) = \cofib(g_n^*(C) \to \unit)$ and $g_n^*(C) \otimes g_n^*(A) = 0$. For such a pair one member vanishes precisely when the other is the unit: if $g_n^*(C) = 0$ then $g_n^*(A) = \cofib(0 \to \unit) = \unit$, and if $g_n^*(A) = \unit$ then $g_n^*(C) = g_n^*(C) \otimes g_n^*(A) = g_n^*(C \otimes A) = 0$. Hence $g$ factors through $\Gest_X(A)$ if and only if $S \times_X U = \emptyset$; that is, $\Gest_X(A)$ represents the complement $X \setminus U$.
 	\end{proof}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Complement_Of_A_Proper_Injection}
 		If instead one is given an $n$-proper injection $i\colon Z \hookrightarrow X$, one regards $i$ as $(n+1)$-étale by ambidexterity (\Cref{prop:Ambidexterity_Stefanich_Rings}) and applies \Cref{prop:Complement_Construction} one level higher to obtain its complement.
 	\end{remark}
 
-	\begin{warning}
+	\begin{warning}\label[warning]{warn:Complements_Without_Stability}
 		The passage $C \mapsto A = \cofib(C \to \unit)$ is not reversible when $\Oo(X)_{n+1}$ is not stable\footnote{Note that stability can only happen for $n = 0$.}: it may happen that $A = 0$ even though $C \to \unit$ is not an isomorphism. So an open immersion can have empty closed complement without being everything.
 	\end{warning}
 
@@ -3660,8 +3637,8 @@
 		If $\Oo(X)_1$ is pointed, then the complement of an open immersion into $X$ is a closed immersion. In particular, this holds for Gestalten over $\Gest(\An_*)$. The converse holds for Gestalten over $\Spec(\S)$. \qed
 	\end{corollary}
 
-	\begin{corollary}
-		Consider a 1-presentable stable category $E \in 1\Pr_{\st}$. Then there are (order-preserving or order-reversing) bijections between the following four posets:
+	\begin{corollary}\label[corollary]{cor:Idempotents_In_A_Stable_Monoidal_Category}
+		Consider a presentably symmetric monoidal stable category $E\in\CAlg(1\Pr_{\st})$. Then there are (order-preserving or order-reversing) bijections between the following four posets:
 		\begin{enumerate}
 			\item Closed immersions $Z \hookrightarrow \Gest_{\S}(E)$;
 			\item Idempotent algebras $A$ in $E$;
@@ -3700,7 +3677,7 @@
 		is an isomorphism.
 	\end{definition}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Etale_Surjections_In_The_Slice}
 		Assume that $g$ is $n$-étale, so that it is a morphism in the countably toposic category $\Gest^{n\text{-ét}}_{/X}$ of \Cref{thm:Etale_Countably_Toposic}. Then $g$ is surjective precisely when it is a cover in the sense of topos theory.
 	\end{remark}
 
@@ -3843,7 +3820,7 @@
 		where the first map is the right adjoint, on underlying categories, of the second. This can be checked by conservativity after base change along $f$, where this bar resolution is split. The colimit takes values in the image of $f_{n-1,!}$.
 	\end{proof}
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:Eventually_Suave_Maps}
 		A map of Gestalten is called \emph{eventually suave} if it is $m$-suave for some $m \geq 0$.
 	\end{definition}
 
@@ -3874,7 +3851,7 @@
 		be the $(m-2)$-affine truncation of $Y$. By the base case, $Y \to Y'$ is surjective. Since $f$ is $n$-prim, \Cref{lem:Prim_Relative_Algebras_Countably_Presented} shows that $(\Oo(Y)/\Oo(X))_{m-2}$, and hence the $(m-2)$-affine map $g\colon Y' \to X$, is countably presented. The map $g$ is still $n$-prim: in degrees $k \leq m-2$ its relative pullback maps agree with those of $f$, while in degrees $k>m-2$ the required right adjoints follow from \Cref{prop:Prim_Properties}(1), applied to the countably presented $(m-2)$-affine map $g$. By \Cref{prop:Proper_Properties}(1), the map $g$ is $(m-2)$-proper, and hence $(m-1)$-suave by ambidexterity (\Cref{prop:Ambidexterity_Stefanich_Rings}). The induction hypothesis shows that $g$ is surjective. As $Y \to Y'$ is surjective as well, so is the composite $Y \to X$.
 	\end{proof}
 
-	\section{Descendability}
+	\section{Descendability}\label[section]{sec:Descendability}
 
 	We now relate surjectivity to Mathew's notion of descendability \citep[§§3--4]{Mathew_Galois}, see also \citet{Mathew2018DescentNilpotence}.
 
@@ -3937,9 +3914,9 @@
 
 	Throughout the chapter, we keep using the notations $\Gest_X(-)\colon (\StRing_{\Oo(X)/})\catop \to \Gest_{/X}$ and $\Oo(-)/\Oo(X)\colon (\Gest_{/X})\catop \to \StRing_{\Oo(X)/}$ for the inverse equivalence between Gestalten over a fixed Gestalt $X$ and Stefanich rings over the global sections $\Oo(X)$ of $X$.
 
-	\section{The affine-coaffine factorization system}
+	\section{The affine-coaffine factorization system}\label[section]{sec:The_Affine_Coaffine_Factorization_System}
 
-	\begin{definition}
+	\begin{definition}\label[definition]{def:Affine_And_Coaffine_Morphisms}
 		Recall from \Cref{cor:Inclusion_n_Affine_A_Algebras} that for a Stefanich ring $A$, the functor $\StRing_{A/} \to \CAlg(A_{n+1}), B \mapsto (B/A)_n$ admits a fully faithful left adjoint $\CAlg(A_{n+1}) \to \StRing_{A/}$. This defines a functor
 		\[
 			(-)^{n\text{-affine}}\colon \StRing_{A/} \to \StRing_{A/}, B \mapsto (B/A)^{n\text{-affine}}
@@ -4035,7 +4012,7 @@
 		The usual retract argument then identifies the two classes with the corresponding left and right orthogonal classes.
 	\end{proof}
 
-	\section{Affineness and diagonals}
+	\section{Affineness and diagonals}\label[section]{sec:Affineness_And_Diagonals}
 
 	The main result of this section, \Cref{prop:Affineness_And_Diagonals} below, shows that, under suitable hypotheses, passing to the diagonal drops the level of affineness by precisely one. Part (2) of this proposition generalizes results of Gaitsgory on 1-affineness \citep{Gaitsgory_1Affineness}, and related results for the general case appeared in Stefanich's thesis \citep{Stefanich_HigherQCoh}.
 
@@ -4154,19 +4131,19 @@
 	
 	The goal of this chapter is to discuss examples of Gestalten.
 
-	\begin{convention}
+	\begin{convention}\label[convention]{conv:Choice_Of_Etale_Level}
 		Throughout this chapter, we will fix $n$ large enough, and work inside $\Gest_{/X}^{n\text{-}\et}$ for some Gestalt $X$, mostly $X = *$ or $X = \Gest(\D(R))$ for some $R \in \CAlg(\Sp)$. Since the inclusions $\Gest_{/X}^{n\text{-}\et} \hookrightarrow \Gest_{/X}^{(n+1)\text{-}\et}$ are fully faithful, it doesn't matter which precise choice of $n$ we pick as long as all objects that are involved are $n$-étale.
 	\end{convention}
 
-	\section{Basic examples}
+	\section{Basic examples}\label[section]{sec:Basic_Examples}
 
 	We start with some elementary examples.
 
-	\begin{example}[The point]
+	\begin{example}[The point]\label[example]{ex:The_Terminal_Gestalt}
 		The \emph{terminal Gestalt} $* \in \Gest_{/X}$ is the identity map $\id_X\colon X \to X$. This is $0$-affine, $0$-étale, and $0$-proper.
 	\end{example}
 
-	\begin{example}[The empty set]
+	\begin{example}[The empty set]\label[example]{ex:The_Initial_Gestalt}
 		The \emph{initial Gestalt} $\emptyset \in \Gest_{/X}$ is the Gestalt associated to the zero ring:
 		\[
 			\emptyset = \Gest(*, *, *, \dots).
@@ -4176,7 +4153,7 @@
 		Since $\emptyset$ is 1-affine, it is in particular 1-proper. Moreover, it is $0$-étale, as it is a colimit (an empty colimit) of 0-étale objects over $X$. It is $0$-affine if and only if $\Oo(X)_1$ is pointed, or equivalently whenever $X$ is a Gestalt over $\Gest(\An_*)$.
 	\end{example}
 
-	\begin{example}[Finite sets]
+	\begin{example}[Finite sets]\label[example]{ex:Finite_Sets_As_Gestalten}
 		Let $I$ be a finite set. Then we have the corresponding Gestalt
 		\[
 			I := \bigsqcup_{x \in I} * \in \Gest_{/X}.
@@ -4190,7 +4167,7 @@
 		for all $n \geq 2$; here we use that $A_n$ is semiadditive, since it is a module over $1\Pr$, which is semiadditive. If $A_1$ is semiadditive, then $I$ is even 0-affine.
 	\end{example}
 
-	\begin{example}[Countable sets]
+	\begin{example}[Countable sets]\label[example]{ex:Countable_Sets_As_Gestalten}
 		Similarly as in the previous example, for any countable set $I$ we may define
 		\[
 			I = \coprod_I * \in \Gest_{/X}.
@@ -4198,7 +4175,7 @@
 		Once again this is $0$-étale and 1-affine; this uses the fact that $1\Pr$ is not just semiadditive but even countably semiadditive, in that countable products agree with countable coproducts.
 	\end{example}
 
-	\begin{example}[Countable animae]
+	\begin{example}[Countable animae]\label[example]{ex:Countable_Animae_As_Gestalten}
 		Generalizing the previous two examples, there exists a unique countable-colimit-preserving functor
 		\[
 			\An^{\mathrm{ctbl}} \to \Gest_{/X}^{0\text{-}\et}
@@ -4233,7 +4210,7 @@
 		would imply that $B^n(\Z/2)$ is $(n-1)$-affine, contradicting the induction hypothesis.
 	\end{example}
 
-	\section{Examples from algebraic geometry}
+	\section{Examples from algebraic geometry}\label[section]{sec:Examples_From_Algebraic_Geometry}
 
 	Recall that for a Gestalt of the form $X = \Gest(\D(R))$ for some ring spectrum $R \in \CAlg(\Sp)$, we defined a functor
 	\[
@@ -4264,7 +4241,7 @@
 		is the free $E_{\infty}$-monoid (in animae) on one generator.
 	\end{example}
 
-	\begin{example}[Flat affine line]
+	\begin{example}[Flat affine line]\label[example]{ex:The_Flat_Affine_Line}
 		Over $\S$, or even over $\Z$, the free $E_{\infty}$-algebra $\Z\{x\} = \bigoplus_{n \geq 0} \Z[*/\Sigma_n]$  is \emph{not} isomorphic to the polynomial algebra $\Z[x]$; rather, it has contributions coming from the group homology of symmetric groups. After base change to $\Q$, the two versions of the polynomial algebra agree.
 
 		Over a general base $X = \Gest(A)$, we will denote this other version of the affine line by
@@ -4276,7 +4253,7 @@
 		Over the absolute base, we have $\bbG_a = \Gest(\N)$, the natural numbers.
 	\end{example}
 
-	\begin{example}[Multiplicative group]
+	\begin{example}[Multiplicative group]\label[example]{ex:The_Multiplicative_Group}
 		Consider the subfunctor
 		\[
 			\GL_1 \subseteq \bbA^1_X
@@ -4296,7 +4273,7 @@
 		Over $\D(\Q)$ (or just $\D_{\geq 0}(\Q)$), $\GL_1$ and $\bbG_m$ are isomorphic.
 	\end{example}
 
-	\begin{example}[Projective line]
+	\begin{example}[Projective line]\label[example]{ex:The_Projective_Line}
 		We define the \emph{projective line} as the pushout
 		\[
 			\bbP^1_X := \bbA^1_X \sqcup_{\GL_1} \bbA^1_X
@@ -4328,7 +4305,7 @@
 		However, the mapping anima from any object in this image to $k[T] \in \D_{\geq 0}(k[T])$ is contractible. Indeed, because $k[T]$ is $0$-truncated, every $k[T]$-linear map $M \to k[T]$ with $M$ connective is detected on $\pi_0(M)$, and the mapping anima is discrete. If $M \in \D_{\geq 0}(k[T^{\pm 1}])$, the image of such a map in $k[T]$ is divisible by all powers of $T$, hence lies in $\bigcap_{r \geq 0} T^r k[T] = 0$. Similarly, maps from objects of $\D_{\geq 0}(k[T,\frac{1}{1-T}])$ have image in $\bigcap_{r \geq 0} (1-T)^r k[T] = 0$. The full subcategory of objects whose mapping anima to $k[T]$ is contractible is closed under colimits, so $k[T]$ cannot be generated by the displayed image.
 	\end{proof}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Descent_After_Base_Change_To_The_Sphere}
 		After base change to $\Gest(\D(\S))$, the descent argument in the previous proof, together with \Cref{thm:fpqc_Hyperdescent_nPr,thm:Sheaf_Valued_In_Etale}, shows that
 		\[
 			\bbA^1 \sqcup_{\GL_1} \bbA^1
@@ -4342,7 +4319,7 @@
 
 	For our last example we work over $\D(\Q)$.
 
-	\begin{example}
+	\begin{example}\label[example]{ex:The_Picard_Gestalt}
 		Consider the functor
 		\[
 			\pic(-)\colon (\Gest_{/\D(\Q)})\catop \to \An, X \mapsto \Oo(X)_1^{\times}.
@@ -4353,7 +4330,7 @@
 		\]
 	\end{example}
 
-	\begin{construction}
+	\begin{construction}\label[construction]{constr:The_Group_Of_Second_Roots_Of_Unity}
 		Over the base $X_0 := \Gest(\D(\Q))$, let
 		\[
 			\mu_2 := \Gest_{X_0}(\Q[x]/(x^2-1))
@@ -4402,7 +4379,7 @@
 		Finally, $* \times_{\Pic} *$ classifies automorphisms of the trivial line bundle, which is precisely $\bbG_m$. Since $* \to \fib(\Pic \to \mu_2)$ is surjective, its \v{C}ech nerve presents the fiber as the quotient $*/\bbG_m$, giving the desired identification $\fib(\Pic \to \mu_2) \simeq */\bbG_m$.
 	\end{proof}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Parity_Of_Shifts}
 		We have $\pi_0\Pic(\D(\Q)) = \Z$, given by the shifts $\Q[n]$ for $n \in \Z$. However, the proof shows that the classes with $n$ even are locally trivial in Gestalten. To trivialize them, one has to pass to the periodic $E_{\infty}$-rings
 		\[
 			\bigoplus_{m \in \Z} \Q[nm].
@@ -4412,7 +4389,7 @@
 		We will later study higher versions of this story, comparing $B^n\bbG_m$ with the moduli space of invertible objects of $A_n$. In the terminology used in the literature, this studies ``invertible topological quantum field theories''; these are expected to be classified by a spectrum essentially given by an Anderson dual of the sphere. From this viewpoint, the $\mu_2$ above should be seen as dual to the first stable homotopy group of spheres, $\pi_1 \S = \Z/2$. We will in fact see that the moduli space of invertible objects in the $A_n$ defines a sheaf of spectra on Gestalten which is an internal Anderson dual of the sphere, proving a precise version of this expectation.
 	\end{remark}
 
-	\section{Examples from condensed and analytic mathematics}
+	\section{Examples from condensed and analytic mathematics}\label[section]{sec:Examples_From_Condensed_And_Analytic_Mathematics}
 
 	So far our examples have started from commutative algebras in simple symmetric monoidal base categories, such as $\D(\S)$ or $\D(k)$, producing $0$-affine Gestalten, from which more general ones were obtained by gluing, i.e.\ by taking colimits. We now turn to examples of a more analytic flavour, coming from condensed and analytic mathematics.
 
@@ -4428,7 +4405,7 @@
 		\]
 		extends to a countable-colimit- and finite-limit-preserving functor
 		\[
-			\CondAn^{\mathrm{light}} \to \Gest^{1\text{-}\et}_{/\Gest(\D(\S))}.
+			(\CondAn^{\mathrm{light}})^{\aleph_1} \to \Gest^{1\text{-}\et}_{/\Gest(\D(\S))}.
 		\]
 	\end{construction}
 
@@ -4442,30 +4419,32 @@
 		\]
 	\end{proposition}
 	\begin{proof}
-		The internal construction of light profinite sets yields the functor $\ProFin^{\mathrm{light}} \to \Gest$ used in \Cref{con:Condensed_Gestalten}. Under its extension to light condensed animae, the real numbers $\R \in \CondAn^{\mathrm{light}}$ are sent to $\Gest(\Shv(\R, \D(\S)))$, using descendability of $f_{\S}$ for a locally finite cover $f\colon C \to \R$ of $\R$ by a disjoint union of Cantor sets.\footnote{This can be checked most cleanly using a descendability criterion for sheaves due to Clausen.}
+		Present $\R$ by splitting it at the dyadic rationals. Enumerate these points and let $C_j\to\R$ split the first $j$ points into a left and a right endpoint, so $C_j$ is a finite disjoint union of closed intervals and closed rays (with $C_0=\R$). The inverse limit $f\colon C\to\R$ is proper. Between consecutive integers its clopen blocks are compact metrizable, totally disconnected and without isolated points, hence Cantor sets. Every fiber has one point, or two at a cut.
+
+		We check descendability of $D=f_*\unit$ in $\Shv(\R,\Sp)$. Write $D_j$ for the direct image of the sphere on $C_j$. Proper base change identifies the stalks of $D_j$ and $D$ with functions on the corresponding finite fibers. Hence $\colim_j D_j\simeq D$, since the fibers above any one point eventually stabilize. These stalk tests are conservative on the real line, which has finite covering dimension. For each finite stage the cofiber of $\unit\to D_j$ is the direct sum of the skyscraper spheres at its cuts: subtract the left evaluation from the right at each cut and check on stalks. These identifications are compatible when another cut is added. Thus $I=\fib(\unit\to D)$ is a coproduct of desuspended skyscraper spheres. At each cut the map $\unit\to D$ is split on the stalk, so $I\to\unit$ restricts to zero there. Tensoring with any one of the skyscrapers consequently kills this map, by the projection formula for a closed point. It follows that $I\otimes I\to I\to\unit$ is null. This proves descendability by \Cref{prop:Descendable_Criteria}. The resulting descent presentation identifies the image of $\R$ with $\Gest(\Shv(\R,\D(\S)))$: the iterated fiber products of $C$ over $\R$ are locally finite unions of light profinite sets, and the two constructions agree on these terms and their \v{C}ech realization.
 
 		Now let $\mathrm{Cauchy}$ denote the internal object of Cauchy sequences of rational numbers with fixed convergence, i.e.\ sequences $(x_1, x_2, \dots)$ of rational numbers with $|x_i - x_j| \leq 1/\min(i,j)$ for all $i$ and $j$. This is closed inside $\prod_{\N} \Q$, and the latter is $1$-affine as a countable limit of $1$-affine Gestalten; in fact, $\mathrm{Cauchy}$ is precisely the Gestalt corresponding to the category of $\D(\S)$-valued sheaves on the topological space of Cauchy sequences. Using this, one constructs a map
 		\[
 			\mathrm{Cauchy} \to \Gest\bigl(\Shv(\R, \D(\S))\bigr).
 		\]
-		This is surjective, as the cover $f\colon C \to \R$ above factors over $\mathrm{Cauchy}$. Moreover, the preimage of $0 \in \R$ is precisely the internal object $\mathrm{Null} \subseteq \mathrm{Cauchy}$ of nullsequences (automatically with fixed convergence, $|x_i| \leq 1/i$). Thus the induced map
+		This map is surjective. On each Cantor set of the cover, approximate its continuous map to $\R$ uniformly by locally constant rational functions with error at most $1/(2i)$ in degree $i$, using a finite clopen partition. These approximants satisfy the prescribed Cauchy bound, so the cover factors through $\mathrm{Cauchy}$. Two sequences have the same limit exactly when their difference tends to zero. The quotient by null sequences means the quotient by this equivalence relation: subtracting sequences with the chosen modulus may double the bound, and reindexing by $i\mapsto 2i$ restores it. Thus the induced map
 		\[
 			\mathrm{Cauchy}/\mathrm{Null} \to \Gest\bigl(\Shv(\R, \D(\S))\bigr)
 		\]
 		is an isomorphism, as desired.
 	\end{proof}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Absolute_Real_Numbers}
 		The internal real numbers object can also be defined over the absolute base. The proof shows that it is then given by the image in Gestalten of
 		\[
 			\Gest\bigl(\Shv(\mathrm{Cauchy}, \An)\bigr) \to \Gest\bigl(\Shv(\R, \An)\bigr),
 		\]
-		where $\mathrm{Cauchy}$ now denotes the topological space of Cauchy sequences with fixed convergence. It is not known whether this map is surjective before passing to $\D(\S)$. In the absence of surjectivity, the image is a priori only a $2$-étale injection into $\Gest(\Shv(\R, \An))$, and hence might only be $3$-affine.
+		where $\mathrm{Cauchy}$ now denotes the topological space of Cauchy sequences with fixed convergence. The argument above uses stability to prove descendability and leaves the surjectivity of this map over the absolute base open. In the absence of surjectivity, the image is a priori only a $2$-étale injection into $\Gest(\Shv(\R, \An))$, and hence might only be $3$-affine.
 	\end{remark}
 
 	One can build more general examples by allowing more general presentable symmetric monoidal categories as coefficients. We mention two such families.
 
-	\begin{example}[Almost rings and Tamarkin's category]
+	\begin{example}[Almost rings and Tamarkin's category]\label[example]{ex:Almost_Rings_And_Tamarkin_S_Category}
 		Almost rings yield examples of Gestalten, thereby incorporating ``almost mathematics''. A related example is Tamarkin's category $W$ of completely and continuously $\R$-filtered $\S$-modules. The map
 		\[
 			\Gest(W) \to \Gest(\D(\S))
@@ -4477,7 +4456,7 @@
 		exhibiting highly nontrivial internal structure on the base point.
 	\end{example}
 
-	\begin{example}[Analytic rings and analytic stacks]
+	\begin{example}[Analytic rings and analytic stacks]\label[example]{ex:Analytic_Rings_And_Analytic_Stacks}
 		Analytic rings yield examples of Gestalten. Any analytic ring $A$, consisting of a light condensed ring together with a chosen full subcategory $\D(A)$ of ``complete'' modules, defines a symmetric monoidal category $\D(A)$ and hence a Stefanich ring; this assembles into a functor
 		\[
 			\AnRing \to \StRing, \qquad A \mapsto (\Omega^{\infty}\End_{\D(A)}(\unit), \D(A), 1\Pr_{\D(A)}, 2\Pr_{\D(A)}, \dots).
@@ -4675,7 +4654,7 @@
 		as desired.
 	\end{proof}
 
-	\begin{corollary}
+	\begin{corollary}\label[corollary]{cor:Kernels_As_Enriched_Presheaves}
 		The category of kernels $\bbK_{\D}$ from \Cref{def:Category_Of_Kernels} is the $1\Pr$-enriched presheaves on the 2-category of kernels $K_{\D}$ from \Cref{def:Kernel_2_Category}.
 	\end{corollary}
 	\begin{proof}
@@ -5003,8 +4982,8 @@
 			\midrule
 			$\D$-suave & $0$-suave \\
 			$\D$-prim & $0$-prim \\
-			$\D$-étale & truncated and $0$-étale \\
-			$\D$-proper & truncated and $0$-proper \\
+			$\D$-étale & $0$-étale (for truncated $f$) \\
+			$\D$-proper & $0$-proper (for truncated $f$) \\
 			\bottomrule
 		\end{tabular}
 	\end{center}
@@ -5321,7 +5300,7 @@
 		Its value at $X$ is $\D_{/X}(\id_X)(\id_X)=\Oo(X)_1$, and the description of the exceptional pushforward in \Cref{thm:Slicewise_Reconstruction} identifies the map attached to $f\colon Y\to X$ with the forward-span map in $D_X$, hence with $f_{0,!}$. All values are presentable, so the remaining right adjoints exist by \Cref{rmk:Presentable_Targets}.
 	\end{proof}
 
-	\begin{question}
+	\begin{question}\label[question]{q:Extending_The_Six_Operations_On_Gestalten}
 		Can the six-functor formalism on $\Gest$ constructed in \Cref{prop:6FF_Truncated_Gest} be extended to a functor
 		\[
 			\Oo(-)_1\colon \Span(\Gest, \Gest^{!}) \to 1\Pr,
@@ -5329,7 +5308,7 @@
 		defined on the span category of \emph{all} $!$-able maps of Gestalten (\Cref{def:Quasi_Shrieksable})? Here $\Gest^{!} \subseteq \Gest$ denotes the wide subcategory of $!$-able maps.
 	\end{question}
 
-	\begin{question}
+	\begin{question}\label[question]{q:Recovering_The_Original_Six_Operations}
 		If so, can the original six-functor formalism $\D$ be recovered from the six-functor formalism on $\Gest$ by precomposing with the transmutation, i.e.\ as the composite
 		\[
 			\Span(C,E) \xrightarrow{\Span([-]_{\D})} \Span(\Gest, \Gest^{!}) \xrightarrow{\Oo(-)_1} 1\Pr?
@@ -5341,7 +5320,7 @@
 
 	\emph{Talk given by Bastiaan.}
 
-	\emph{Essentially all material in this chapter is taken from \citet{Aoki_PhD_Thesis}.}
+	This chapter follows \citet{Aoki_PhD_Thesis}. We begin with the universal property of motivic spectra due to \citet{DrewGallauer2022Universal}, then use Aoki's category of kernels to express his Theorems~A and~B in the language of Gestalten.
 
 	In classical algebraic geometry, one studies smooth projective varieties over a field $k$ by means of cohomology theories, like Betti cohomology, de Rham cohomology, and $\ell$-adic cohomology. In order to understand the relation between these theories, Grothendieck envisioned the concept a universal abelian category $\Mot(k)$ of motives, together with a ``universal cohomology theory'' of the form $\Sch \to \Mot(k)$; every other cohomology theory ought to factor through $\Mot(k)$ by means of a \emph{realization functor} from $\Mot(k)$ to the category of vector spaces.
 
@@ -5460,7 +5439,7 @@
 		For the non-monoidal argument below we only need projective morphisms between quasiprojective schemes. In this setting, \citet[Corollary~3.11]{Aoki_PhD_Thesis} proves projective right adjoints and projective base change for functors valued in an arbitrary stable presentable $2$-category. No non-monoidal assertion for all proper morphisms is needed.
 	\end{remark}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Proper_Base_Change_Beyond_Quasiprojective_Schemes}
 		Ayoub proves the theorem in the quasiprojective setting, where proper morphisms are projective. Cisinski--D\'eglise remove this quasiprojectivity restriction and construct the exceptional functoriality for all separated finite type morphisms; in particular $p_!\simeq p_*$ for proper $p$, with the proper base-change and projection-formula compatibilities above.
 	\end{remark}
 
@@ -5727,7 +5706,7 @@
 		It remains only to check that $F$ and $G$ are inverse equivalences. The composite $G F$ is a symmetric monoidal colimit-preserving endofunctor of $\Mot^{(2)}(S)$ whose restriction to $\operatorname{QProj}_S\catop$ is the identity. By the universal property defining $\Mot^{(2)}(S)$, this identifies $G F$ with the identity. For the other composite, use the last assertion of \Cref{lem:Maps_Out_Of_SH2}. The endofunctor $F G$ of $\SH^{(2)}(S)$ induces the identity on the span-valued functor of corepresentables, and its induced endomorphism of the coefficient system $\SH$ is the identity by Drew--Gallauer's initiality. Thus the two pieces of data attached to $F G$ agree with those attached to the identity functor of $\SH^{(2)}(S)$, so $F G\simeq\id$. This proves that $F$ is an equivalence, which is precisely the asserted universal property of $\SH^{(2)}(S)$ for quasiprojective schemes. The separated finite type version is \citet[Remark~1.3]{Aoki_PhD_Thesis}.
 	\end{proof}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:The_Quasiprojectivity_Hypothesis}
 		The use of quasiprojective schemes in the proof is essential to the stated projective-base-change input. The extension of the universal property to separated finite type schemes is a separate result, recorded in \citet[Remark~1.3]{Aoki_PhD_Thesis}; it does not require a non-monoidal proper-base-change theorem in the generality excluded by \Cref{rmk:Nonmonoidal_ACD_Proper}.
 	\end{remark}
 
@@ -5790,7 +5769,7 @@
 	\begin{proof}
 		Let $\Poly_{\Z}\subseteq\Aff$ be the full subcategory spanned by the affine spaces $\bbA^k$. A finite-product-preserving functor $\Poly_{\Z}\to C$ is precisely a commutative ring object in $C$: the polynomial maps between affine spaces encode the ring operations and all their identities.
 
-		The category $\Aff$ is the finite-limit completion of this algebraic theory in ordinary categories. Indeed, because $\Z$ is Noetherian, every finite type $\Z$-algebra is finitely presented, and hence every object of $\Aff$ is a finite limit of affine spaces as in the displayed pullback. It follows that a finite-product-preserving functor on $\Poly_{\Z}$ admits a finite-limit-preserving extension to $\Aff$ precisely when its underlying ring object is $0$-truncated; in that case the extension is unique and is computed by these finite-limit presentations. This construction is inverse to evaluation at $\bbA^1$, proving the proposition.
+		For $T\in C$ the anima $\Hom_C(T,R)$ is a discrete ring. If $X=\Spec B$, the displayed pullback therefore represents the functor on $T$ with value $\Hom_{\Ring}(B,\Hom_C(T,R))$. All finite type $\Z$-algebras admit the finite presentations used here since $\Z$ is Noetherian. This description is independent of the presentation, is functorial in $B$, and carries finite colimits of rings to limits. Yoneda gives a finite-limit-preserving extension on affines. Conversely, any such extension must have these values since it preserves the presentation pullbacks, and a ring map induces the corresponding transformation on each of them. This gives the desired inverse, also on morphisms.
 	\end{proof}
 
 	\subsection{Local ring Gestalten}
@@ -5819,16 +5798,17 @@
 		\[
 			R^\times\sqcup R^\times_{1-}\longrightarrow R
 		\]
-		is a cover, i.e.\ if the geometric realization of its \v{C}ech nerve is $R$. We write $\Ring^{\loc}(C)_{\leq0}$ for the full subcategory of local ring objects. In the Gestalten examples, its objects are the local ring Gestalten.
+		is a cover, i.e.\ if the geometric realization of its \v{C}ech nerve is $R$, and the equalizer of $0,1\colon *\rightrightarrows R$ is initial. We write $\Ring^{\loc}(C)_{\leq0}$ for the full subcategory of local ring objects. In the Gestalten examples, its objects are the local ring Gestalten.
 	\end{definition}
 
-	This is the usual internal local-ring condition. Indeed, a generalized element of $R$ over $T\in C$ is a map $a\colon T\to R$. Pulling back the displayed cover gives the two loci in $T$ on which $a$ and $1-a$, respectively, are invertible; these loci cover $T$ precisely when $R$ is local.
+	This is the usual internal local-ring condition. Indeed, a generalized element of $R$ over $T\in C$ is a map $a\colon T\to R$. Pulling back the displayed cover gives the two loci in $T$ on which $a$ and $1-a$, respectively, are invertible; these loci cover $T$ by locality. The equalizer condition expresses the empty Zariski cover of $\Spec(0)$.
 
-	Let $\Fun^{\lex,\mathrm{Zar}}(\Sch,C)$ denote the full subcategory of $\Fun^{\lex}(\Sch,C)$ spanned by the functors satisfying Zariski gluing: for every finite affine open cover $U=\coprod_iU_i\to X$, the canonical map
+	Let $\Fun^{\lex,\mathrm{Zar}}(\Sch,C)$ denote the full subcategory of $\Fun^{\lex}(\Sch,C)$ spanned by the functors satisfying Zariski gluing: for every finite family of affine opens $U_i$ covering $X$, including the empty family covering the empty scheme, the canonical map
 	\[
-		\colim_{[p]\in\simp\catop}F(U_p)\longrightarrow F(X)
+		\colim_{[p]\in\simp\catop}\coprod_{i_0,\ldots,i_p}
+			F(U_{i_0}\times_X\cdots\times_X U_{i_p})\longrightarrow F(X)
 	\]
-	is an isomorphism, where $U_\bullet$ denotes the \v{C}ech nerve of $U\to X$.
+	is an isomorphism. For the empty family this says $F(\emptyset)$ is initial.
 
 	\begin{proposition}
 		\label[proposition]{prop:Transmutation_Determined_By_Affine_Line}
@@ -5845,7 +5825,7 @@
 		\[
 			\bbA^1=D(t)\cup D(1-t)
 		\]
-		identifies the two open subobjects with $R^\times$ and $R^\times_{1-}$. The gluing assumption says that their coproduct is a cover of $R$, so $R$ is local.
+		identifies the two open subobjects with $R^\times$ and $R^\times_{1-}$. The gluing assumption says that their coproduct is a cover of $R$, and $F(\emptyset)$ is initial. Applying $F$ to the equalizer of the zero and unit sections identifies $F(\emptyset)$ with the locus $0=1$. Thus $R$ is local.
 
 		Conversely, let $R\in\Ring^{\loc}(C)_{\leq0}$ and let $F_R\colon\Aff\to C$ be the finite-limit-preserving functor of \Cref{prop:Affine_Transmutations_Ring_Gestalten}. Consider a finite principal-open cover
 		\[
@@ -5855,7 +5835,8 @@
 
 		It remains to pass between affine schemes and arbitrary objects of $\Sch$. Affine opens form a basis for the Zariski topology, and because the schemes in $\Sch$ are separated, this basis is closed under finite intersections. The usual basis-extension argument therefore identifies finite-limit-preserving Zariski-gluing functors on $\Sch$ with finite-limit-preserving functors on $\Aff$ which carry affine Zariski covers to colimit diagrams. Explicitly, if $X=\bigcup_iU_i$ is a finite affine open cover, the extension is forced to satisfy
 		\[
-			F_R(X)\simeq\colim_{[p]\in\simp\catop}F_R(U_p).
+			F_R(X)\simeq\colim_{[p]\in\simp\catop}\coprod_{i_0,\ldots,i_p}
+				F_R(U_{i_0}\cap\cdots\cap U_{i_p}).
 		\]
 		Universality of countable colimits in $C$ shows that this construction is independent of the cover, functorial in $X$, and preserves finite limits. Thus restriction along $\Aff\hookrightarrow\Sch$ gives an equivalence onto the affine functors satisfying Zariski gluing. Combining this with the preceding paragraphs and \Cref{prop:Affine_Transmutations_Ring_Gestalten} proves the proposition.
 	\end{proof}
@@ -6548,7 +6529,7 @@
 		\bigcup_n \Sp(\Gest^{n\text{-}\et}_{/X}) = \bigcup_n \Sp(\Gest^{n\text{-prop}}_{/X}).
 	\]
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Compact_Sheaves_Of_Spectra}
 		Equivalently, $\Sp(\Gest^{n\text{-}\et}_{/X})$ is the category of $\aleph_1$-compact objects in the category of sheaves of $\S$-modules on the $(\infty,1)$-topos $\Ind_{\aleph_1}(\Gest^{n\text{-}\et}_{/X})$.
 	\end{remark}
 
@@ -6560,7 +6541,7 @@
 		where $\Oo(Y)^{\times}_n \subseteq \Oo(Y)_n$ is the subanima of $\otimes$-invertible objects, a commutative group under tensor product. This is indeed a spectrum object: $\Omega(\Oo(Y)^{\times}_{n+1})$ is the subanima of $\Hom_{\Oo(Y)_{n+1}}(\unit, \unit) \simeq \Oo(Y)_n$ spanned by the invertible endomorphisms of $\unit$, and the monoidal structure on $\Oo(Y)_n$ coming from composition agrees with the one inherited from $\Oo(Y)_{n+1}$, so an endomorphism is invertible precisely when the corresponding object of $\Oo(Y)_n$ is $\otimes$-invertible. We will in fact see that $\GL_1 \in \Sp(\Gest^{0\text{-prop}}_{/X})$.
 	\end{construction}
 
-	\begin{theorem}[Scholze--Stefanich]\label[theorem]{thm:Cartier_Duality}
+	\begin{theorem}[Scholze--Stefanich, {\cite[Theorem~10.8]{Scholze_Gestalten}}]\label[theorem]{thm:Cartier_Duality}
 		For every $M \in \bigcup_n \Sp(\Gest^{n\text{-}\et}_{/X})$, the functor
 		\[
 			\Sp(\Gest_{/X})\catop \to \An, \qquad N \mapsto \Hom(N \otimes M, \GL_1)
@@ -6573,18 +6554,18 @@
 		\[
 			\Sp(\Gest^{n\text{-}\et}_{/X}) \; \simeq \; \Sp(\Gest^{n\text{-prop}}_{/X})\catop;
 		\]
-		since $n$-proper maps are $(n+1)$-étale and vice versa, $(-)^*$ is thus an anti-self-equivalence of $\bigcup_n \Sp(\Gest^{n\text{-}\et}_{/X})$. Moreover, for every such $M$, all $m \geq n$, and all $0 \leq k \leq m$, there is an equivalence
+		since $n$-proper maps are $(n+1)$-étale and vice versa, $(-)^*$ is thus an anti-self-equivalence of $\bigcup_n \Sp(\Gest^{n\text{-}\et}_{/X})$. Moreover, for $M\in\Sp(\Gest^{n\text{-}\et}_{/X})$, all $m \geq n$, and all $0 \leq k \leq m$, there is an equivalence
 		\[
 			(\Oo(M_k)/\Oo(X))^!_m \; \simeq \; (\Oo(M^*_{m-k})/\Oo(X))_m,
 		\]
 		given by an explicit Fourier transform. (If $m > n$, the left-hand side is just $(\Oo(M_k)/\Oo(X))_m$ by ambidexterity.)
 	\end{theorem}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:Examples_Of_Cartier_Duality}
 		All the dualities of \Cref{sec:Cartier_Examples}, except the $L^2$-example, are, suitably interpreted, instances of this theorem. For example, the connective spectrum objects $\Z$ and $\bbG_m = \Gest_X(\S[t^{\pm 1}])$ over $X = \Gest(\D(\S))$ are Cartier dual.
 	\end{remark}
 
-	\begin{remark}
+	\begin{remark}\label[remark]{rem:The_Evaluation_Pairing_For_Cartier_Duality}
 		For $m > n$ the object $(\Oo(M_k)/\Oo(X))_m$ is dualizable, and the equivalence of \Cref{thm:Cartier_Duality} is induced by the canonical invertible object in
 		\[
 			(\Oo(M^*_{m-k})/\Oo(X))_m \otimes (\Oo(M_k)/\Oo(X))_m \iso (\Oo(M^*_{m-k} \times M_k)/\Oo(X))_m
@@ -6612,13 +6593,13 @@
 		\[
 			\mu_p = \ker(\bbG_m \xrightarrow{t \mapsto t^p} \bbG_m) \cong \Z/p
 		\]
-		(the isomorphism depending on a choice of $p$-th root of unity). On the derived category of sheaves of $\F_p$-vector spaces, Cartier duality becomes the naive duality $\Hh om_{\F_p}(-, \F_p)$. Using biduality (with all sums and products taken in the derived category) we find:
+		(the isomorphism depending on a choice of primitive $p$-th root of unity). On the derived category of sheaves of $\F_p$-vector spaces, Cartier duality becomes the naive duality $\Hh om_{\F_p}(-, \F_p)$. Using biduality (with all sums and products taken in the derived category) we find:
 		\begin{enumerate}
 			\item $\bigoplus_{\N} \F_p$ is $0$-étale, with dual the $0$-proper $\prod_{\N} \F_p$, which is therefore $1$-étale;
 			\item $\bigoplus_{\N}\prod_{\N} \F_p$ is $1$-étale, with dual the $1$-proper (hence $2$-étale) $\prod_{\N}\bigoplus_{\N} \F_p$;
 			\item $\bigoplus_{\N}\prod_{\N}\bigoplus_{\N}\F_p$ is $2$-étale, with dual the $2$-proper (hence $3$-étale) $\prod_{\N}\bigoplus_{\N}\prod_{\N}\F_p$; and so on.
 		\end{enumerate}
-		It is remarkable that any topos supports these bidualities. In naive $\F_p$-vector spaces the very first biduality for $\prod_{\N}\F_p$ already fails; it can be repaired in condensed $\F_p$-vector spaces, where it is consistent that the derived biduality holds for $\prod_{\N}\bigoplus_{\N}\F_p$. This is independent of $\mathrm{ZFC}$ (it fails if the continuum is ``too small''), the third biduality certainly fails there, and everything fails for uncountable index sets (already for $\aleph_1$). Putting a Gestalt structure on these vector-space objects thus yields a surprisingly clean duality theory. The restriction to countable sums and products reflects our foundational choice of $\aleph_1$-presentable categories; a larger cutoff cardinal would permit larger index sets.
+		In ordinary $\F_p$-vector spaces even $\bigoplus_{\N}\F_p$ fails to be reflexive: its dual is the full product, and there are linear functionals on that product vanishing on the direct sum, obtained from any nonzero functional on the quotient. Such a functional cannot be evaluation at an element of the original direct sum. The first biduality does hold in condensed vector spaces. The derived comparison for $\bigoplus_{\N}\prod_{\N}\F_p$ there involves set-theoretic hypotheses, as explained by \href{https://arxiv.org/abs/2412.19605}{Bergfalk and Lambie-Hanson}. The countable index sets in the Gestalten calculation come from the choice of $\aleph_1$-presentable categories.
 	\end{example}
 
 	\section{Recovering the classical examples}
@@ -6645,7 +6626,7 @@
 		\]
 	\end{theorem}
 
-	Again, we will prove this result next week. Before continuing, let us provide more details about where the commutative algebra structure on $(\Oo(G)/A)^!_n$ comes from.
+	The slice version is proved in \Cref{thm:Cartier_Key_Computation}. Before continuing, let us provide more details about where the commutative algebra structure on $(\Oo(G)/A)^!_n$ comes from.
 	
 	\begin{construction}\label[construction]{con:Suave_Dualizing_Symmetric_Monoidal}
 		Put $C:=\Gest^{n\text{-suave}}_{/X}$. By \Cref{prop:Suave_Properties}, this full subcategory of $\Gest_{/X}$ is closed under finite products. We construct a symmetric monoidal functor
@@ -6739,12 +6720,32 @@
 		which endows $(\Oo(G)/A)^!_n$ with the commutative algebra structure induced by the commutative monoid structure on $G$.
 	\end{construction}
 
-	\begin{proposition}\label[proposition]{prop:Cartier_Dual_Suave_Group}
+	\begin{proposition}[{\cite[Proposition~12.4]{Scholze_Gestalten}}]\label[proposition]{prop:Cartier_Dual_Suave_Group}
 		Let $G \in \CGrp(\Gest_{/X})$ be $n$-suave with $BG = */G$ being $(n+1)$-affine. Then $G^* \in \Sp(\Gest_{/X})$ is $(-n)$-connective, and is determined by
 		\[
 			G^*_n = \Hh om_{\CGrp(\Gest_{/X})}(G, (\GL_1)_n) = \Gest_X\bigl((\Oo(G)/A)^!_n\bigr).
 		\]
 	\end{proposition}
+
+	\begin{proof}
+		Let $J$ be an $n$-suave commutative group over $X$ with classifying object $BJ$. Its bar construction expresses $BJ$ as a countable colimit of finite powers of $J$, so $BJ\to X$ is $n$-suave by \Cref{prop:Suave_Countable_Limits}. The trivial torsor $X\to BJ$ is a cover with self-pullback $J\to X$. Thus the zero section is $n$-suave by descent (\Cref{cor:Etale_Descent_Properties}), as is its pullback along subtraction, the diagonal of $BJ$. By ambidexterity $BJ\to X$ is $(n+1)$-prim.
+
+		Apply this to $J=G$. Since $BG$ is also $(n+1)$-affine, it is countably presented and hence $(n+1)$-proper (\Cref{lem:Prim_Relative_Algebras_Countably_Presented,prop:Proper_Properties}). In particular $BG$ is $(n+2)$-étale. We can therefore form all its loops and deloopings among the $(n+2)$-étale objects over $X$: this category is countably toposic and its countable colimits are computed in Gestalten (\Cref{thm:Etale_Countably_Toposic,cor:Etale_Countable_Limits}). Write $M$ for the resulting connective spectrum, with $M_j=B^jG$ for $j\geq0$.
+
+		We claim that $M_j$ is $(n+j)$-affine for $j\geq1$. The case $j=1$ is the hypothesis on $BG$. By the bar argument above, each $M_j$ is $n$-suave and $M_{j+1}$ is $(n+1)$-prim. If $M_j$ is $(n+j)$-affine, so is $X\to M_{j+1}$ by descent along itself, and hence so is the diagonal of $M_{j+1}$. Now \Cref{prop:Affineness_And_Diagonals}(2) gives the induction step.
+
+		Put $D=M^*$. A map from a connective spectrum to $V$ amounts to a map of commutative groups from its zeroth level to $V_0$, by the adjunction with connective cover. Applying this over each base and using \Cref{thm:Cartier_Key_Computation} gives
+		\[
+			H:=D_n\simeq\Hh om(G,(\GL_1)_n)\simeq\Gest_X\bigl((\Oo(G)/A)^!_n\bigr).
+		\]
+		Let $u\colon E\to D$ be the $(-n)$-connective cover, so $E[n]$ is the connective spectrum of $H$. By \Cref{thm:Cartier_Duality} the levels of $D$ are uniformly étale. The same bound works for $E$, whose levels are loops and deloopings of $H$. By biduality it suffices to show that $u^*\colon M\simeq D^*\to E^*$ is an isomorphism.
+
+		For $k$ sufficiently large put $d=n+k$. For $s\geq d$ the zero section of $(D[-k])_{s+1}$ is $s$-suave by uniform étaleness and cancellation. Since $(D[-k])_d=H$, \Cref{thm:Iterated_Affinization} identifies
+		\[
+			M_k\longrightarrow\Hh om(H,(\GL_1)_d)\simeq(E^*)_k
+		\]
+		with the $d$-affinization of $M_k$. The map is $(u^*)_k$: both restrict the evaluation pairing to $E_n=H$. Since $M_k$ is already $d$-affine, this is an isomorphism. Looping gives the isomorphism in every degree, so $u$ is an isomorphism by biduality.
+	\end{proof}
 
 	\begin{example}\label[example]{ex:Z_Gm_Cartier}
 		Let $X = \Gest(\D(R))$ and let $G = \Z = \bigsqcup_{\Z} X$ with the commutative group structure inherited from $\Z$ (corresponding to the ring $\prod_{\Z} R$). This is $0$-étale, in particular $0$-suave, with
@@ -6759,7 +6760,7 @@
 	\end{example}
 
 	\begin{example}\label[example]{ex:Finite_Flat_Cartier}
-		Let $G$ be a finite flat group scheme over $R$. By Raynaud's theorem, the structural morphism $G\to\Spec(R)$ is a finite local complete intersection, hence $G$ is $0$-suave. Taking $n = 0$ and using that $\Oo(G)$ is finite projective,
+		Let $G$ be a finite locally free commutative group scheme over $R$. By Raynaud's theorem, the structural morphism $G\to\Spec(R)$ is a finite local complete intersection, hence $G$ is $0$-suave. Taking $n = 0$ and using that $\Oo(G)$ is finite projective,
 		\[
 			(\Oo(G)/R)^!_0 = \Oo(G)^* = \Oo(G^*),
 		\]
@@ -6774,21 +6775,13 @@
 		\[
 			\GL_1(X) = (\C^{\times}, \D(\C)^{\times}, 1\Pr^{\times}_{\C}, \dots).
 		\]
-		Its homotopy groups are hard to compute in general, but:
-		\begin{itemize}
-			\item $\pi_0 = \C^{\times}$;
-			\item $\pi_{-1} = \Z$, since any $\otimes$-invertible object of $\D(\C)$ is a shift $\C[n]$;
-			\item $\pi_{-2} = 0$, by a theorem of Stefanich \citep{Stefanich_HigherQCoh};
-			\item $\pi_{-3} = 0$ (working with ``small'' higher linear categories);
-			\item $\pi_{-4}$ is the ``Witt group'', a highly nontrivial but known abelian group, countably but not finitely generated.
-		\end{itemize}
-		In the language of mathematical physics, these higher invertible linear categories give rise to \emph{invertible topological quantum field theories}, and there is an expectation (Kitaev and others) that these are classified by the Brown--Comenetz dual $I_{\C^{\times}}$ of the sphere spectrum, with
+		We have $\pi_0\GL_1(X)=\C^\times$ and $\pi_{-1}\GL_1(X)=\Z$, since the invertible objects of $\D(\C)$ are the shifts $\C[n]$. By \href{https://arxiv.org/html/2307.16337v2\#S4.SS4}{Stefanich’s classification of invertible linear categories (Theorem~4.4.1)}, every invertible $\D(\C)$-linear category is the module category of an Azumaya algebra over $\C$. Such an algebra is Morita equivalent to $\C$, so $\pi_{-2}\GL_1(X)=0$.
+
+		One motivation for considering the Brown--Comenetz dual $I_{\C^\times}$ of the sphere comes from invertible framed topological field theories. A bordism-invariant partition function on closed framed $n$-manifolds, multiplicative under disjoint union, gives a character of the framed bordism group. By Pontryagin--Thom (\libref{00TH}), such characters form the group
 		\[
-			\pi_{-n} I_{\C^{\times}} = \Hom(\pi_n \S, \C^{\times}).
+			\Hom(\pi_n \S,\C^\times)=\pi_{-n}I_{\C^\times}.
 		\]
-		The rationale is that an $n$-dimensional invertible TQFT should assign to a framed closed $n$-manifold an invertible number in $\C^{\times}$, cobordism-invariantly, and stably framed cobordism classes of closed $n$-manifolds are given by $\pi_n \S$. 
-		
-		Note that this expectation differs drastically from the actual homotopy groups of $\GL_1(X)$ given above. However, looking not at global sections but at $\GL_1$ as a sheaf on Gestalten recovers the expected answer:
+		Already in degree $-1$ this gives $\{\pm1\}$, whereas the shifts above give $\Z$. The following corollary computes the negative homotopy \emph{sheaves} of $\GL_1$.
 	\end{example}
 
 	\begin{corollary}\label[corollary]{cor:GL1_Brown_Comenetz}
@@ -6807,7 +6800,9 @@
 		\[
 			\Hh om(\Z, \tau_{\leq 0}\GL_1) \simeq \tau_{\leq 0}\bbG_m,
 		\]
-		with the right-hand side concentrated in degree $0$. The identification of the negative homotopy groups now follows from general Brown--Comenetz nonsense: in any countable $(\infty,1)$-topos, a coconnective spectrum object $G$ with $\Hh om(\Z, G) = A$ concentrated in degree $0$ and divisible satisfies $\pi_{-n}G = \Hom(\pi_n \S, A)$ via the pairing $\pi_n \S \otimes \pi_{-n}G \to \pi_0 G = A$. Since $\pi_n \S$ is a finite abelian group, so is $\Hom(\pi_n \S, \C^{\times})$; this generalizes the earlier computation $\pi_0 \Pic = \mu_2$ of \Cref{prop:Relation_Pic_BG_m}.
+		For completeness, put $G=\tau_{\leq 0}\GL_1$ and $A=\pi_0\bbG_m$. The displayed equality uses that the positive cover is rational: mapping the integral Eilenberg--Mac Lane spectrum into a rational spectrum is the same as mapping the rational sphere into it. Multiplication by any positive integer $r$ on $A$ is locally surjective. A unit $u$ acquires an $r$-th root over the monic extension $t^r=u$, whose underlying module is free of rank $r$. Extension of scalars is conservative there since the unit is a direct summand, giving a cover by \Cref{prop:Surjective_Criteria}.
+
+		Write $HP$ for the Eilenberg--Mac Lane spectrum of an abelian group $P$. We have $\Hh om(H\Z,G)=HA$. Taking the fiber of multiplication by $r$ gives $\Hh om(H(\Z/r),G)=H(A[r])$, using the local surjectivity just proved. By finite direct sums the same calculation gives $\Hh om(HP,G)=H\underline{\Hom}(P,A)$ for every finitely generated abelian group $P$, naturally by the degree-zero pairing. In the Postnikov tower of the sphere, the layer $\Sigma^j H\pi_j\S$ therefore contributes only in degree $-j$ after mapping into $G$. The exact sequence at each finite stage gives $\pi_{-n}\Hh om(\tau_{\leq n}\S,G)=\underline{\Hom}(\pi_n\S,A)$. The omitted tail is $(n+1)$-connective and $G$ is coconnective, so mapping the tail into $G$ has vanishing homotopy sheaves in degrees $\geq -n$. Thus the same formula holds for $G$ itself. For $n>0$, $\pi_n\S$ is finite and its characters take values in roots of unity. Over $\C$ the $r$-th roots of unity form the finite constant group $\mu_r(\C)$, giving the displayed constant character group.
 	\end{proof}
 
 	\section{The motivic Fourier transform}
@@ -6819,13 +6814,34 @@
 		Let $X = [\Spec(\Z)]_{\SH} \in \Gest$. Over it we have the transmutation $[\bbA^1_{\Z}]_{\SH}$ of the affine line, which carries a commutative group structure (via addition). In fact, it carries a commutative ring structure, and in particular a module structure over itself. Hence the Cartier dual $[\bbA^1_{\Z}]_{\SH}^*$ is again a $[\bbA^1_{\Z}]_{\SH}$-module. If it were isomorphic to $[\bbA^1_{\Z}]_{\SH}$ we would obtain a Fourier self-duality. This is not quite true, but it is true locally.
 	\end{example}
 
-	\begin{proposition}\label[proposition]{prop:Motivic_Fourier_Local}
+	\begin{proposition}[{\cite[Propositions~10.14 and 12.6]{Scholze_Gestalten}}]\label[proposition]{prop:Motivic_Fourier_Local}
 		There is a cover $\widetilde{X} \to X$ such that
 		\[
 			[\bbA^1_{\Z}]^*_{\SH} \times_X \widetilde{X} \simeq \bigl([\bbA^1_{\Z}]_{\SH} \times_X \widetilde{X}\bigr)[-1]
 		\]
 		as $[\bbA^1_{\Z}]_{\SH} \times_X \widetilde{X}$-modules.
 	\end{proposition}
+
+	\begin{proof}
+		Put $S=\Spec(\Z)$, $G=[\bbA^1_S]_{\SH}$ and let $M$ be its additive connective spectrum. Write $P=M^*_1$. The map $G\to X$ is $1$-affine, $1$-étale and $1$-proper by \Cref{prop:Motivic_Gestalt_Affine,thm:Transmutation}, and $0$-suave by smooth purity (\Cref{lem:Dictionary_Suave_Prim}). The bar argument of \Cref{prop:Cartier_Dual_Suave_Group} makes $BG$ $1$-prim. Its diagonal is $1$-affine by descent from $G$, so $BG$ is $2$-affine by \Cref{prop:Affineness_And_Diagonals}(2). Hence $M^*[1]$ is the connective spectrum of $P$ by \Cref{prop:Cartier_Dual_Suave_Group}.
+
+		In degree one, ambidexterity identifies the exceptional object of $G$ with the kernel object $[\bbA^1_S]$. Addition induces convolution on it (\Cref{con:Suave_Dualizing_Symmetric_Monoidal}). Thus $P$ is the $1$-affine Gestalt of this convolution algebra. Over a test scheme $T$, kernels from the unit to $[\bbA^1_T]$ form the category $\SH(\bbA^1_T)$. Write $\pi\colon\bbA^1_T\to T$ for the projection and $e,a$ for its sections at zero and one.
+
+		The zero section $i\colon X\to P$ is a closed immersion. Indeed, $\Omega P=M^*_0$ is terminal by \Cref{thm:Cartier_Key_Computation}, since $\pi_\sharp\unit\iso\unit$ by homotopy invariance. Thus $i$ is a monomorphism. It is $0$-prim by \Cref{prop:Zero_Section_Prim}, since the zero sections of all $B^{j+1}G$ are $0$-suave by the bar argument. Take $\widetilde X$ to be the open complement of $i$ (\Cref{cor:Complement_Open_Closed}).
+
+		We check that $P\to X$ is $0$-suave. All levels of $M$ are $1$-étale by closure under loops and countable bar constructions. For $1$-properness we start with $G$ and its loops. Each $B^jG$ for $j\geq1$ is $1$-prim by the bar argument. If $B^{j-1}G$ is $1$-proper, so is the zero section of $B^jG$ by descent, and hence so is its diagonal. This proves $1$-properness by induction. Thus $P$ is both $1$-étale and $1$-proper by Cartier duality. In degree zero its algebra unit is the convolution unit $e_*\unit$. The transpose kernel gives its left adjoint by $e^*\dashv e_*$ and base change. The remaining condition in \Cref{def:N_Suave} asks for a right adjoint to the exceptional counit in degree one. Since both adjoints exist in degree one, the relative algebra and exceptional object are dual (\Cref{lem:Linear_Adjoint_Preserves_Dualizable}). The counit is dual to the algebra unit, so dualizing the left adjoint just constructed gives the required right adjoint.
+
+		Pullback along $i$ integrates against the trivial character, so in convolution coordinates it is $\pi_!$. Its right adjoint $\pi^!$ has image $\pi^*\SH(T)$ by smooth purity for the trivial line bundle, and $\pi^*$ is fully faithful by homotopy invariance. Restriction to the open tensors with the complementary idempotent coalgebra and thus kills precisely the image of $i_*$. This gives the quotient
+		\[
+			q_T\colon\SH(\bbA^1_T)\longrightarrow
+			\Oo(\widetilde X\times_X[T]_{\SH})_1\simeq\SH(\bbA^1_T)/\pi^*\SH(T).
+		\]
+		Pullback from $T$ is $q_T e_*$, since $e_*$ gives the convolution unit. If $e_*F\simeq\pi^*K$, restricting to $a$ gives $K\simeq0$, and restricting to $e$ then gives $F\simeq0$. Thus $q_T e_*$ is conservative. Taking $T=S$ shows that $\widetilde X\to X$ is a cover by \Cref{prop:Surjective_Criteria}, since the open immersion followed by $P\to X$ is $0$-suave.
+
+		Over $\widetilde X$ let $\mathcal L$ be the tautological additive character. It is represented by the diagonal kernel, the identity of $[\bbA^1_S]$. Its compactly supported integral along the line vanishes in the quotient: the diagonal projects isomorphically to the parameter line, giving the constant unit before quotienting. Multiplication by the tautological section gives a $G_{\widetilde X}$-linear map $G_{\widetilde X}\to P_{\widetilde X}$. Both sides are $1$-affine, so it suffices to invert the induced kernel $\mathcal L(xy)$ on the base change of $[\bbA^1_S]$.
+
+		Compose with $\mathcal L(-yz)$. By additivity the composite integrates $\mathcal L((x-z)y)$ in $y$. Off the diagonal $x-z$ is invertible, so this integral vanishes. On the diagonal it is the compactly supported motive of the affine line, which is invertible by smooth purity and homotopy invariance. Closed--open recollement identifies the composite with the diagonal kernel tensored by this motive. Twisting $\mathcal L(-yz)$ by the inverse motive therefore gives a left inverse, and interchanging $x$ and $z$ gives a right inverse. Hence $G_{\widetilde X}\iso P_{\widetilde X}$, as desired after shifting by $-1$.
+	\end{proof}
 
 	The universal such $\widetilde{X}$ is a $[\bbG_{m,\Z}]_{\SH}$-torsor $\widetilde{X} \to X$. Roughly, $\widetilde{X}$ is obtained by freely adjoining an exponential local system on $\bbA^1_{\Z}$ to the motivic six-functor formalism; the resulting six-functor formalism $S \mapsto \Oo([S]_{\SH} \times_X \widetilde{X})_1$ is a theory of \emph{exponential motives}. Over
 	\[
@@ -6847,7 +6863,7 @@
 		\simeq
 		\underline{\R}=\Gest(\Shv(\R,\D(\S))).
 	\]
-	Under this realization, the torsor $\widetilde{X} \to X$ yields an $\underline{\R}^{\times}$-torsor over $\Gest(\D(\S))$. After removing a trivial $\{\pm 1\}$-torsor, this is the $\underline{\R}_{> 0}$-torsor $\Gest(W) \to \Gest(\D(\S))$ of Witt vectors discussed by \citet{Scholze_Wild_Betti}.
+	Under this realization, the torsor $\widetilde{X} \to X$ yields an $\underline{\R}^{\times}$-torsor over $\Gest(\D(\S))$. After removing a trivial $\{\pm 1\}$-torsor, this is the $\underline{\R}_{> 0}$-torsor $\Gest(W) \to \Gest(\D(\S))$ attached to Tamarkin's category of continuously filtered spectra discussed by \citet{Scholze_Wild_Betti}.
 
 	\chapter{The proof of Cartier duality}
 	\label[chapter]{chap:Cartier_Duality_Proof}
@@ -6970,7 +6986,7 @@
 	We have thus constructed the spectral dual out of the non-spectral duals. It is not yet clear how to describe this spectral dual directly. We now show that the limit computing the spectral dual can be understood stage by stage, with the various stages iteratively fixing the $n$-affinizations of the spectral dual.
 
 	\begin{theorem}\label[theorem]{thm:Iterated_Affinization}
-		Let $X = \Gest(A)$ and $M \in \Sp(\Gest_{/X})$, and assume that for all $k \geq n$ the map $* \to M_{k+1}$ is $k$-suave. (Note that this implies that each $M_k$ is $k$-suave.) Then $M^*_0$ is $n$-prim, and the natural map
+		Let $X = \Gest(A)$ and $M \in \Sp(\Gest_{/X})$, and assume that for all $k \geq n$ the map $* \to M_{k+1}$ is $k$-suave. (Note that this implies that $M_k\to X$ is $k$-suave for $k\geq n$, by the loop square.) Then $M^*_0$ is $n$-prim, and the natural map
 		\[
 			M^*_0 \to \Hh om(M_n, (\GL_1)_n) = \Gest_X\bigl((\Oo(M_n)/A)^!_n\bigr)
 		\]
@@ -6996,7 +7012,7 @@
 
 		For (2), we may use (1) to identify the endomorphism object $\End_{(\Oo(G)/A)^!_{n+1}}(\unit) \in A_{n+1} = \End_{A_{n+2}}(\unit)$ with the composite
 		\[
-			\unit \xrightarrow{f_{n+1,\sharp}(i_{n,!})} (\Oo(G)/A)^!_{n+1} \xrightarrow{f_{n+1,\sharp}(i_n^*)} \unit.
+			\unit \xrightarrow{f_{n+1,\sharp}(i_{n,!})} (\Oo(G)/A)^!_{n+1} \xrightarrow{f_{n+1,\sharp}(i_n^!)} \unit.
 		\]
 		Since $\Hom(-, \unit)$ acts as the identity on the unit, this composite may alternatively be computed as
 		\[
@@ -7010,6 +7026,10 @@
 		But the map $g_{n,\sharp} g_n^*\colon \unit \to \unit$ in $A_{n+2}$ is precisely $g_{n,\sharp}(\unit) = (\Oo(G')/A)^!_n \in A_{n+1} = \End_{A_{n+2}}(\unit)$, which finishes the proof.
 	\end{proof}
 
+	\begin{proof}[Proof of \Cref{thm:Iterated_Affinization}]
+		Put $H_j=\Hh om(M_j,(\GL_1)_j)$ for $j\geq n$. By \Cref{lem:Affinization_Loop} the map $H_{j+1}\to H_j$ identifies $H_j$ with the $j$-affinization of the $j$-prim object $H_{j+1}$. Inductively every $H_j$ is $n$-prim and has $n$-affinization $H_n$. Indeed, above level $j$ the required internal adjoints exist by $j$-primness. Below that level their existence is detected in the $j$-affinization, since the test at level $s<j$ uses the relative algebra in degree $s+1\leq j$. Successive affine truncations compose. The tower has limit $M^*_0$ by \Cref{cor:Eventually_Suave_Dual}. On passing to algebras this is a sequential filtered colimit, so \Cref{prop:Prim_Properties}(2) gives $n$-primness and computes the relative algebra in degree $n$ as the colimit of the constant diagram of values for $H_n$.
+	\end{proof}
+
 	\section{Continuing the proof}
 	\label[section]{sec:Cartier_Proof_Continuing}
 
@@ -7020,10 +7040,10 @@
 	equals $(\id, e)$, which is a base change of $e\colon * \to G$. Consequently the higher diagonals are base changed from the zero sections of the iterated loop groups $\Omega^j G$. (Note that the diagonal of the zero section of $G$ is the zero section of $\Omega G$.)
 
 	\begin{proposition}\label[proposition]{prop:Zero_Section_Prim}
-		In the situation of \Cref{thm:Iterated_Affinization}, the map $* \to M^*_1$ is $(n+1)$-prim.
+		In the situation of \Cref{thm:Iterated_Affinization}, the map $* \to M^*_1$ is $n$-prim.
 	\end{proposition}
 	\begin{proof}
-		Assume for simplicity that $n = 0$. For $m \geq 1$, consider the map $i^*_{m-1}\colon (\Oo(M^*_1)/A)_m \to \unit$ in $A_{m+1}$; we show that it admits a right adjoint. As before, it is identified with the map $f_{m-1,!}\colon (\Oo(M_{m-1})/A)^!_m \to \unit$, where $f\colon M_{m-1} \to X$. Since $f$ is $(m-1)$-suave, the functor $f_{m-1,!}$ admits a right adjoint $f^!_{m-1}$, and hence $i^*_{m-1}$ admits a right adjoint $i_{m-1,*}$ in $A_{m+1}$ for each $m \geq 1$. However, we need this right adjoint in $\Oo(M^*_1)_{m+1}$.
+		Write $i$ for the zero section. For $m \geq n+1$, consider the map $i^*_{m-1}\colon (\Oo(M^*_1)/A)_m \to \unit$ in $A_{m+1}$; we show that it admits a right adjoint. As before, it is identified with the map $f_{m-1,!}\colon (\Oo(M_{m-1})/A)^!_m \to \unit$, where $f\colon M_{m-1} \to X$. Since $f$ is $(m-1)$-suave, the functor $f_{m-1,!}$ admits a right adjoint $f^!_{m-1}$, and hence $i^*_{m-1}$ admits a right adjoint $i_{m-1,*}$ in $A_{m+1}$ for each $m \geq n+1$. However, we need this right adjoint in $\Oo(M^*_1)_{m+1}$.
 
 		Consider the map $\id \to i_{m,*} i_m^*$ in $\End_{A_{m+2}}\bigl((\Oo(M^*_1)/A)_{m+1}\bigr)$. Applying $\Hom(\unit, -)$ sends it to the unit map $\unit \to i_{m,*}\unit$ in $\Oo(M^*_1)_{m+1}$, so it suffices to show that this unit map admits a right adjoint.
 
@@ -7037,29 +7057,38 @@
 		\]
 		where $p, q\colon M_m \times M_m \to M_m$ are the two projections. The tensoring $-\otimes K$ exists because $(\Oo(M_m \times M_m)/A)^!_{m+1}$ is the image of the unit under the left adjoint $\Oo(M_m \times M_m)_{m+2} \to A_{m+2}$, so that the endomorphisms $\Oo(M_m \times M_m)_{m+1} = \End_{\Oo(M_m \times M_m)_{m+2}}(\unit)$ act on this object.
 
-		One computes that the map $\Delta_{f, m-1, !}$ in $\Oo(M_m \times M_m)_{m+1}$ is sent to the unit $\id \to f_m^! f_{m,!}$. So to prove the claim, it remains to show that $\Delta_{f, m-1, !}$ admits a right adjoint. But this follows from the fact that $* \to M_{m-1}$ is $(m-1)$-suave.
+		The diagonal kernel induces the unit $\id\to f_m^! f_{m,!}$: on the diagonal both projections are the identity, and the kernel of the full product acts by $f_m^! f_{m,!}$ by base change. The map between them is the adjunction unit under this identification. The diagonal of $M_m$ is a base change of $*\to M_m$, which is $(m-1)$-suave by hypothesis. Thus $\Delta_{f,m-1,!}$ has a right adjoint. Applying the kernel functor and then evaluating at the unit preserves this adjunction. This gives the required internal adjoint in every degree $m-1\geq n$.
 	\end{proof}
 
 	\begin{corollary}\label[corollary]{cor:Dual_Is_Proper}
 		Given $M \in \Sp(\Gest^{n\text{-}\et}_{/X})$, we have $M^* \in \Sp(\Gest^{n\text{-prop}}_{/X})$.
 	\end{corollary}
+	\begin{proof}
+		Cancellation for \'etale maps makes all zero sections of $M$ and its shifts $n$-\'etale. Apply \Cref{prop:Zero_Section_Prim} to each shift. Every zero section of $M^*$ is therefore $n$-prim. Each structure map is a base change of the next zero section by the loop square, and its iterated diagonals are base changes of zero sections by the shear isomorphism above. Hence every level is $n$-proper.
+	\end{proof}
 
-	In fact, the argument dualizes, which implies the following.
-
-	\begin{proposition}\label[proposition]{prop:Dual_Is_Etale}
+	\begin{proposition}[{\cite[Theorem~12.3(ii)]{Scholze_Gestalten}}]\label[proposition]{prop:Dual_Is_Etale}
 		Given $M \in \Sp(\Gest^{n\text{-prop}}_{/X})$, we have $M^* \in \Sp(\Gest^{n\text{-}\et}_{/X})$.
 	\end{proposition}
+	\begin{proof}
+		Write $N=M^*$. Properness makes all levels of $M$ and their zero sections $(n+1)$-\'etale by cancellation and ambidexterity. Thus $N$ exists. It suffices to show each zero section of $N$ is $n$-suave, by the loop square and the shear isomorphism. Applying the argument to shifts, it suffices to take $i\colon X\to N_1$. Put $f\colon M_m\to X$ for $m\geq n+1$.
+
+		Apply \Cref{thm:Iterated_Affinization} to the shift with dual level $N_1$ at truncation degree $m+1$. By naturality for $M\to 0$, the map $i_m^*$ on the relative algebra in degree $m+1$ corresponds to $f_{m,!}$. The structure map $f$ is both $m$-prim and $m$-suave, so its relative algebra and dualizing object in that degree are dualizable by \Cref{lem:Linear_Adjoint_Preserves_Dualizable}. Under duality $f_{m,!}$ corresponds to $f_m^*$. The right adjoint $f_{m,*}$ therefore gives a left adjoint $i_{m,\sharp}$ in $A_{m+2}$. Forgetting gives the ordinary left adjoint, so $i_{m,\sharp}\unit$ is defined.
+
+		To obtain the adjunction internally over $N_1$ and reach degree $n$, evaluate the counit $i_{m,\sharp}i_m^*\to\id$ at the unit. This gives
+		\[
+			i_{m-1,!}\colon i_{m,\sharp}\unit\longrightarrow\unit
+			\qquad\text{in }\Oo(N_1)_{m+1}.
+		\]
+		Under the preceding duality the counit corresponds to $f_m^* f_{m,*}\to\id$. Write $p,q$ for the projections of $M_m\times_X M_m$. The kernel action $K\mapsto q_{m,*}(K\otimes p_m^*(-))$ sends the map $\Delta_{f,m-1}^*$ from the unit kernel to the diagonal kernel to this counit. Indeed the unit kernel acts by $f_m^* f_{m,*}$ by base change, the diagonal kernel acts by the identity by the projection formula and $p\Delta_f=q\Delta_f=\id$, and restriction to the diagonal is the evaluation counit. As $\Delta_f$ is $n$-proper and $m-1\geq n$, $\Delta_{f,m-1}^*$ admits an internal right adjoint. The kernel action, duality, and evaluation at the unit preserve this adjunction. Thus $i_{m-1,!}$ has a right adjoint for all $m\geq n+1$. Taking its weak dual gives the internal left adjoint of $i_{m-1}^*$, as explained after \Cref{def:N_Suave}. These are both conditions for $n$-suaveness.
+	\end{proof}
 
 	\begin{proof}[Proof of \Cref{thm:Cartier_Duality}]
 		Let $M \in \Sp(\Gest^{n\text{-}\et}_{/X})$. Then $M^*$ is representable and lies in $\Sp(\Gest^{n\text{-prop}}_{/X})$ by \Cref{cor:Dual_Is_Proper}, and moreover
 		\[
 			(\Oo(M_k)/\Oo(X))^!_{m+k} \cong (\Oo(M^*_m)/\Oo(X))_{m+k}.
 		\]
-		To conclude, it suffices to show that the canonical map $M \to (M^*)^*$ is an isomorphism. But for $m + k > n + 1$ we have
-		\[
-			(\Oo(M^{**}_k)/A)_{m+k} \cong (\Oo(M^*_m)/A)_{m+k} \cong (\Oo(M_k)/A)_{m+k},
-		\]
-		which gives the claim.
+		It remains to check the canonical evaluation $M\to M^{**}$. In either of the two classes just considered, $M$ and $M^*$ have uniformly \'etale levels after increasing the bound by one. Fix a level $k\geq 0$ and let $d$ be arbitrarily large with $d\geq k$. The degree-$d$ calculation of \Cref{thm:Iterated_Affinization}, applied to the shifts, identifies the relative algebra of $M_k$ in degree $d$ as the dual of that of $M^*_{d-k}$. Indeed the calculation identifies the latter with the exceptional object of $M_k$, and the two relative objects are dualizable in this range by \Cref{lem:Linear_Adjoint_Preserves_Dualizable}. Applying the same calculation to $M^*$ identifies the degree-$d$ algebra of $M^{**}_k$ with a dual of the very same object. Both pairings are induced by evaluation into $(\GL_1)_d$ in \Cref{thm:Cartier_Key_Computation}. Pullback along $M_k\to M^{**}_k$ carries the second pairing to the first by the defining property of the bidual map. Uniqueness of duals therefore makes this pullback an isomorphism in every sufficiently high degree. A relative Stefanich ring is determined by its tail (\Cref{obs:Stefanich_Ring_In_High_Degrees}), so $M_k\to M^{**}_k$ is an isomorphism. This holds at every level, proving biduality and the claimed equivalence.
 	\end{proof}
 
 	\appendix
@@ -7246,7 +7275,7 @@
 			\]
 			are effective epimorphisms, equivalently pointwise surjective on
 			$\pi_0$.
-			\item If every $Y_n$ is a $\kappa$-small coproduct of
+			\item Suppose in addition that $C$ has finite limits and $\kappa$ is an uncountable regular cardinal. If every $Y_n$ is a $\kappa$-small coproduct of
 			representables, then each
 			\[
 				(\Ex^{\infty}(Y))_{q+1}
@@ -7264,11 +7293,9 @@
 		simplices and their face maps. Thus the formula defining
 		$(\Ex^{r}(Y))_q$ expresses it as a finite limit of the objects $Y_n$.
 
-		The remaining assertions are the usual internal properties of the
-		$\Ex^{\infty}$ fibrant replacement in an $\infty$-topos; this is the
-		countability argument used in \citet[the proof of Proposition~7.3]{Scholze_Gestalten}.
-		The degree-zero assertion follows directly from
-		$\sd^r\Delta^0=\Delta^0$.
+		For (2) and (3) we check the assertions at each object of $C$. Model the resulting simplicial anima by a Reedy fibrant bisimplicial set $T$, with the first direction the simplicial diagram and the second direction modelling each anima. For a simplicial set $K$, the simplicial mapping object from the degreewise discrete $K$ to $T$ computes $Y(K)$ at the chosen object: $K$ is Reedy cofibrant and $T$ is Reedy fibrant. Thus each row in the first direction undergoes the ordinary simplicial-set construction $\Ex^r$. The row map to $\Ex^\infty$ is a weak equivalence by Kan's theorem, hence induces an equivalence on total realizations by realizing first in that direction. In degree zero the map is the identity since subdivision fixes $\Delta^0$.
+
+		For clarity, these same models compute the horn matching objects after applying $\Ex^\infty$. Subdivision takes monomorphisms to monomorphisms, so mapping a subdivided boundary inclusion into $T$ gives a Kan fibration of simplicial sets. This shows that $\Ex^r T$ is still Reedy fibrant. Filtered colimits preserve this property since matching objects and the Kan lifting tests involve only finite simplicial data in each degree. A vertex of a horn matching object of $\Ex^\infty T$ is now an ordinary horn in its row of vertices. That row is a Kan complex by the simplicial-set $\Ex^\infty$ theorem, so the horn has a filler. This proves the asserted surjectivity on $\pi_0$.
 
 		For (4), write $Y^{(r)}=\Ex^{r}(Y)$. By (1) and
 		\Cref{lem:Finite_Limits_Kappa_Coproducts_Representables}, every
@@ -7334,23 +7361,21 @@
 		have extra degeneracies, hence their realizations are both equivalent
 		to $Y^{\fib}_0$.
 
-		Since $Y^{\fib}_{\bullet}$ is Kan in $\PSh(C)$, the maps
-		$\mathsf{Dec}_{\bot}(Y^{\fib})\to Y^{\fib}_{\bullet}$ and
-		$\mathsf{Dec}_{\top}(Y^{\fib})\to Y^{\fib}_{\bullet}$ are Kan
-		fibrations in $\PSh(C)$.\footnote{For the decalage path fibration, see the
-		nLab entry on decalage, \url{https://ncatlab.org/nlab/show/decalage};
-		for preservation of homotopy pullbacks along such realization
-		fibrations, compare Rezk, \emph{When are homotopy colimits compatible
-		with homotopy base change?},
-		\url{https://rezk.web.illinois.edu/i-hate-the-pi-star-kan-condition.pdf}.}
-		Thus geometric realization preserves the pullback defining
+		We check pointwise that realization preserves the pullback. Write $T$ for the Reedy fibrant model of $Y^{\fib}$ in the preceding proof. For the last-face map from decalage, a lifting problem over a simplex with a prescribed horn amounts to extending a map from
+		\[
+			(\Lambda^q_i\star\Delta^0)\cup_{\Lambda^q_i}\Delta^q
+			\ \hookrightarrow\ \Delta^q\star\Delta^0 .
+		\]
+		Indeed, decalage adjoins a last vertex to each simplex. In computing the derived mapping object out of the horn, the cones on its faces glue to the cone on the horn: away from the cone vertex this is the face decomposition, and at the vertex the indexing face category has contractible nerve. The displayed inclusion is the horn missing the face opposite vertex $i$ of $\Delta^{q+1}$. It therefore has a filler in the row of vertices of $T$. Reedy fibrancy computes the derived lifting problem by mapping out of these inclusions. The first-face map uses a first vertex and the same argument with the order reversed.
+
+		This also verifies the lifting test for subdivided horns: for $K=\sd^r\Lambda^q_i\subset L=\sd^r\Delta^q$ the corresponding inclusion $(K\star\Delta^0)\cup_K L\hookrightarrow L\star\Delta^0$ is a monomorphism and a weak equivalence, since $K$ and $L$ are contractible. The Kan row thus fills this inclusion as well. The realization-fibration theorem of \citet[Theorem~3.17 in the published version]{BdBP2019classifying} now applies: a weak Kan fibration of simplicial animae has its levelwise homotopy pullbacks preserved by realization. Define
 		\[
 			B_{\bullet}(Y):=
 			\mathsf{Dec}_{\bot}(Y^{\fib})
 			\times_{Y^{\fib}_{\bullet}}
 			\mathsf{Dec}_{\top}(Y^{\fib}).
 		\]
-		We obtain
+		Applying the realization-fibration theorem pointwise gives
 		\[
 			\abs{B_{\bullet}(Y)}
 			\simeq
@@ -7418,8 +7443,7 @@
 		The indexing category is still $\kappa$-small, so it remains to handle
 		the case where $X$ and $Z$ are representable.
 
-		Write $Y$ as a $\kappa$-small colimit of representables. The simplicial
-		replacement expresses this colimit as the geometric realization of a
+		Write $Y$ as a $\kappa$-small colimit of representables. We may first replace its indexing category by the ordinary category of simplices of a simplicial-set presentation with fewer than $\kappa$ simplices: the last-vertex functor is final, and adjoining degeneracies and face operators preserves this size bound because $\kappa$ is uncountable and regular. The simplicial replacement, indexed in degree $n$ by composable strings of $n$ arrows in this ordinary category, expresses the colimit as the geometric realization of a
 		simplicial object $Y_{\bullet}$ of $\PSh(C)$ such that each $Y_n$ is a
 		$\kappa$-small coproduct of representables. The map
 		$Y_0\to\abs{Y_{\bullet}}$ is an effective epimorphism. Evaluating at the
@@ -7633,7 +7657,7 @@
 
 	\emph{Some of the contents of this appendix were written by Ou Liu in preparation for \Cref{chap:Transmutations}.}
 
-	In this appendix, we record the relevant definitions in the formalism of \emph{six-functor formalisms} that have appeared throughout these notes. Following Mann \citep{mann2022sixFunctor} and Scholze \citep{Scholze_Six_Functors}, the six operations and all of their coherences are encoded by a single lax symmetric monoidal functor out of a category of spans. We then recall, following Mann \citep[Proposition~A.5.10]{mann2022sixFunctor}, a criterion that produces such a formalism from the more accessible datum of a functor $C\catop\to\CAlg(\Cat)$ equipped with adjoints satisfying base change and the projection formula; we also record the 2-categorical enhancement from \citet{CLL_Span2}. Finally, we recall the definitions of cohomologically smooth/suave/prim/étale/proper morphisms with respect to a six-functor formalism.
+	We follow Mann \citep{mann2022sixFunctor} and Scholze \citep{Scholze_Six_Functors} in encoding the six operations by a lax symmetric monoidal functor out of a category of spans. Mann's construction criterion \citep[Proposition~A.5.10]{mann2022sixFunctor} recovers this functor from pullbacks and adjoints satisfying base change and the projection formula. For the span $2$-category and the reconstruction from slices we use \cite{CLL_Span2,CLL_Span}. Our account of smooth, suave, prim, \'etale and proper morphisms follows \cite{Heyer_Mann}.
 
 	\section{The span category}
 	\label[section]{sec:Span_Category}
@@ -8119,7 +8143,7 @@
 			f^* \circ \D_{/X}\simeq \D_{/Y}\circ\Span(f^*), \qquad (Z,W)\mapsto \D(Z \times_X W) \simeq \D((Z \times_X Y) \times_Y W)
 		\]
 		of functors $\Span(E_{/X})\to\Fun(C_{/Y}\catop,\Cat)$.
-		\item On the other hand, both sides are covariantly functorial in maps $e\colon Y \to X$ in $E$. For the left-hand side, the postcomposition functor $e_{\sharp}\colon E_{/Y} \to E_{/X}$ preserves pullbacks and thus induces a functor on spans. For the right-hand side, restricting along the pullback functor $e^*\colon C_{/Y} \to C_{/X}$ gives a functor $e_*\colon \Fun(C_{/Y}\catop,\Cat)\to\Fun(C_{/X}\catop,\Cat)$. We then have the relation
+		\item On the other hand, both sides are covariantly functorial in maps $e\colon Y \to X$ in $E$. For the left-hand side, the postcomposition functor $e_{\sharp}\colon E_{/Y} \to E_{/X}$ preserves pullbacks and thus induces a functor on spans. For the right-hand side, restricting along the pullback functor $e^*\colon C_{/X} \to C_{/Y}$ gives a functor $e_*\colon \Fun(C_{/Y}\catop,\Cat)\to\Fun(C_{/X}\catop,\Cat)$. We then have the relation
 		\[
 			\D_{/X} \circ \Span(e_{\sharp}) \simeq e_*\circ \D_{/Y}, \qquad (Z,W) \mapsto \D(Z \times_X W) \simeq \D(Z \times_Y (Y \times_X W))
 		\]
@@ -8129,7 +8153,7 @@
 	\[
 		\Span(e^*)\dashv \Span(e_{\sharp}).
 	\]
-	Similarly, restriction along $e^*$ is right adjoint to restriction along $e_{\sharp}$. The contravariant compatibility is therefore the mate of the covariant compatibility. In particular, if we remember the covariant compatibility relations as coherent data, the contravariant compatibilities can be stated as properties.
+	Similarly, restriction along $e^*$ is right adjoint to restriction along $e_{\sharp}$. Given contravariant naturality, its mate supplies the covariant comparison. Invertibility of that mate is the extra condition in the reconstruction theorem.
 
 	We can now state the main result.
 
@@ -8150,7 +8174,7 @@
 		\end{itemize}
 	\end{theorem}
 	\begin{proof}
-		The proof is given in \citet[\textsection 8]{CLL_Span}; there, the data in the second bullet point occurs under the name \emph{$E$-commutative monoid in the $C$-category $X \mapsto \Fun(C_{/X},A)$}.
+		The proof is given in \citet[\textsection 8]{CLL_Span}; there, the data in the second bullet point occurs under the name \emph{$E$-commutative monoid in the $C$-category $X \mapsto \Fun(C_{/X}\catop,A)$}.
 
 		The rough idea of the proof is as follows. Natural transformations between functors $C\catop \to \widehat{\Cat}$ can be alternatively encoded as morphisms between cocartesian fibrations over $C\catop$. The cocartesian unstraightening of $X \mapsto \Span(E_{/X})$ is the span category of $\Ar_E(C)$, the full subcategory of the arrow category $\Ar(C)$ spanned by the morphisms $Z \to X$ in $E$. The span category $\Span(C,E)$ is a localization of this span category, and the class of maps at which one needs to localize is precisely the class of maps encoding the second compatibility relation.
 	\end{proof}

@@ -1,0 +1,2123 @@
+{
+  "workId": "gestalten",
+  "title": "Gestalten",
+  "overview": "Notes by Bastiaan Cnossen for the Regensburg seminar on the work of Peter Scholze and Germán Stefanich, organized with Sil Linskens in the summer term of 2026.",
+  "root": "Gestalten Notes.tex",
+  "pdfBase": "Gestalten Notes",
+  "output": "output/web",
+  "canonicalBase": "https://animarium.org/gestalten/",
+  "collectionPage": "/",
+  "frontMatter": [
+    {
+      "id": "acknowledgments",
+      "title": "Acknowledgments"
+    },
+    {
+      "id": "ai-use",
+      "title": "Use of generative AI"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "presentable-categories",
+      "label": "chap:Presentable_Categories",
+      "title": "Presentable categories",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Preliminaries",
+          "preliminaries",
+          "Preliminaries"
+        ],
+        [
+          "sec:Basic_Properties_Of_Pr_L",
+          "basic-properties-of-prl",
+          "Basic properties of Prᴸ"
+        ],
+        [
+          "sec:Tensor_Products_In_Pr_L",
+          "tensor-products-in-prl",
+          "Tensor products in Prᴸ"
+        ],
+        [
+          "sec:C_Linear_Presentable_Categories",
+          "c-linear-presentable-categories",
+          "C-linear presentable categories"
+        ],
+        [
+          "sec:Stefanich_Rings",
+          "stefanich-rings",
+          "Stefanich rings"
+        ]
+      ]
+    },
+    {
+      "id": "quasicoherent-sheaves-of-higher-categories-i",
+      "label": "chap:QCoh_I",
+      "title": "Quasicoherent sheaves of higher categories I",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Affine_Stefanich_Rings",
+          "affine-stefanich-rings",
+          "Affine Stefanich rings"
+        ],
+        [
+          "sec:Extension_And_Restriction_Of_Scalars",
+          "extension-and-restriction-of-scalars",
+          "Extension and restriction of scalars"
+        ],
+        [
+          "sec:Construction_Of_The_Six_Functor_Formalism",
+          "construction-of-the-six-functor-formalism",
+          "Construction of the six-functor formalism"
+        ],
+        [
+          "sec:Ambidexterity",
+          "ambidexterity",
+          "Ambidexterity"
+        ]
+      ]
+    },
+    {
+      "id": "descent-for-quasicoherent-sheaves",
+      "label": "chap:Descent_QCoh",
+      "title": "Descent for quasicoherent sheaves",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Hyperdescent",
+          "hyperdescent",
+          "Hyperdescent"
+        ],
+        [
+          "sec:The_Base_Case_N_0",
+          "the-base-case-in-degree-zero",
+          "The base case n = 0"
+        ],
+        [
+          "sec:The_Induction_Step_For_N_0",
+          "induction-in-positive-degrees",
+          "The induction step for n > 0"
+        ],
+        [
+          "sec:Reduction_Countably_Presented_Hypercovers",
+          "reduction-to-the-countably-presented-case",
+          "Reduction to the countably presented case"
+        ]
+      ]
+    },
+    {
+      "id": "quasicoherent-sheaves-of-higher-categories-ii",
+      "label": "chap:QCoh_II",
+      "title": "Quasicoherent sheaves of higher categories II",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Bi_Countably_Presented_Maps",
+          "bi-countably-presented-maps",
+          "Bi-countably presented maps"
+        ],
+        [
+          "sec:A_Six_Functor_Formalism_For_NPr_At_N_1",
+          "a-six-functor-formalism-for-npr-at-n-1",
+          "A six-functor formalism for nPr at n ≥ 1"
+        ],
+        [
+          "sec:Kunneth_Formula",
+          "the-kunneth-formula",
+          "The Künneth formula"
+        ],
+        [
+          "sec:Dropping_The_Bi_Countable_Presentation_Hypothesis",
+          "dropping-the-bi-countable-presentation-hypothesis",
+          "Dropping the bi-countable-presentation hypothesis"
+        ],
+        [
+          "sec:The_Structure_Sheaf_Functor",
+          "the-structure-sheaf-functor",
+          "The structure sheaf functor"
+        ]
+      ]
+    },
+    {
+      "id": "stefanich-rings",
+      "label": "chap:Stefanich_Rings",
+      "title": "Stefanich rings",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Internal_Stefanich_Rings",
+          "internal-stefanich-rings",
+          "Internal Stefanich rings"
+        ],
+        [
+          "sec:Shifting",
+          "shifting",
+          "Shifting"
+        ],
+        [
+          "sec:Spectrification",
+          "spectrification-and-colimits-of-stefanich-rings",
+          "Spectrification and colimits of Stefanich rings"
+        ],
+        [
+          "sec:Tensor_Products_Stefanich_Rings",
+          "tensor-products-of-stefanich-rings",
+          "Tensor products of Stefanich rings"
+        ]
+      ]
+    },
+    {
+      "id": "affine-proper-and-etale-maps-of-stefanich-rings",
+      "label": "chap:Properties_Of_Maps",
+      "title": "Affine, proper and étale maps of Stefanich rings",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Recollections_And_Notations",
+          "recollections-and-notations",
+          "Recollections and notations"
+        ],
+        [
+          "sec:Affine_Maps",
+          "affine-maps",
+          "Affine maps"
+        ],
+        [
+          "sec:Prim_Maps",
+          "prim-maps",
+          "Prim maps"
+        ],
+        [
+          "sec:Proper_Maps",
+          "proper-maps",
+          "Proper maps"
+        ],
+        [
+          "sec:Suave_Maps",
+          "suave-maps",
+          "Suave maps"
+        ],
+        [
+          "sec:Etale_Maps",
+          "etale-maps",
+          "Étale maps"
+        ],
+        [
+          "sec:Ambidexterity_Stefanich_Rings",
+          "ambidexterity",
+          "Ambidexterity"
+        ]
+      ]
+    },
+    {
+      "id": "gestalten",
+      "label": "chap:Gestalten",
+      "title": "Gestalten",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Countable_Limits_Etale_Algebras",
+          "countable-limits-of-etale-algebras",
+          "Countable limits of étale algebras"
+        ],
+        [
+          "sec:Countably_Toposic_Categories",
+          "countably-toposic-categories",
+          "Countably toposic categories"
+        ],
+        [
+          "sec:Etale_Algebras_Form_Topos",
+          "the-category-of-etale-algebras-as-a-topos",
+          "The category of étale algebras as a topos"
+        ],
+        [
+          "sec:Gestalten",
+          "gestalten",
+          "Gestalten"
+        ]
+      ]
+    },
+    {
+      "id": "injections-and-surjections-of-gestalten",
+      "label": "chap:Injections_Surjections_Gestalten",
+      "title": "Injections and surjections of Gestalten",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Injections_Of_Gestalten",
+          "injections-of-gestalten",
+          "Injections of Gestalten"
+        ],
+        [
+          "sec:Complements",
+          "complements",
+          "Complements"
+        ],
+        [
+          "sec:Surjections_Of_Gestalten",
+          "surjections-of-gestalten",
+          "Surjections of Gestalten"
+        ],
+        [
+          "sec:Descendability",
+          "descendability",
+          "Descendability"
+        ]
+      ]
+    },
+    {
+      "id": "affine-and-coaffine-maps-of-gestalten",
+      "label": "chap:Affine_Coaffine_Maps_Gestalten",
+      "title": "Affine and coaffine maps of Gestalten",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:The_Affine_Coaffine_Factorization_System",
+          "the-affine-coaffine-factorization-system",
+          "The affine-coaffine factorization system"
+        ],
+        [
+          "sec:Affineness_And_Diagonals",
+          "affineness-and-diagonals",
+          "Affineness and diagonals"
+        ]
+      ]
+    },
+    {
+      "id": "examples-of-gestalten",
+      "label": "chap:Examples",
+      "title": "Examples of Gestalten",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Basic_Examples",
+          "basic-examples",
+          "Basic examples"
+        ],
+        [
+          "sec:Examples_From_Algebraic_Geometry",
+          "examples-from-algebraic-geometry",
+          "Examples from algebraic geometry"
+        ],
+        [
+          "sec:Examples_From_Condensed_And_Analytic_Mathematics",
+          "examples-from-condensed-and-analytic-mathematics",
+          "Examples from condensed and analytic mathematics"
+        ]
+      ]
+    },
+    {
+      "id": "six-functor-formalisms-and-gestalten",
+      "label": "chap:Transmutations",
+      "title": "Six-functor formalisms and Gestalten",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Category_Of_Kernels",
+          "the-category-of-kernels-k",
+          "The category of kernels Kᴅ"
+        ],
+        [
+          "sec:Transmutation",
+          "transmutation",
+          "Transmutation"
+        ],
+        [
+          "sec:Translation",
+          "dictionary-six-functor-notions-vs-gestalten",
+          "Dictionary: six-functor notions vs. Gestalten"
+        ],
+        [
+          "sec:Extension_To_Stacks",
+          "extension-to-stacks",
+          "Extension to stacks"
+        ],
+        [
+          "sec:6FF_On_Gest",
+          "a-six-functor-formalism-on-gestalten",
+          "A six-functor formalism on Gestalten"
+        ]
+      ]
+    },
+    {
+      "id": "universality-of-the-motivic-gestalt",
+      "label": "chap:SH",
+      "title": "Universality of the motivic Gestalt",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Motivic_Spectra",
+          "motivic-spectra-and-the-six-operations",
+          "Motivic spectra and the six operations"
+        ],
+        [
+          "sec:Motivic_Gestalt_Affineness",
+          "the-motivic-gestalt-is-2-affine",
+          "The motivic Gestalt is 2-affine"
+        ],
+        [
+          "sec:Aoki_Universal_Property",
+          "the-universal-property-of-the-motivic-2-category",
+          "The universal property of the motivic 2-category"
+        ],
+        [
+          "sec:Ring_Gestalten",
+          "ring-gestalten",
+          "Ring Gestalten"
+        ]
+      ]
+    },
+    {
+      "id": "cartier-duality",
+      "label": "chap:Cartier_Duality",
+      "title": "Cartier duality",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Cartier_Examples",
+          "fourier-isomorphisms",
+          "Fourier isomorphisms"
+        ],
+        [
+          "sec:Cartier_Gestalten",
+          "cartier-duality-for-gestalten",
+          "Cartier duality for Gestalten"
+        ],
+        [
+          "sec:Cartier_Classical",
+          "recovering-the-classical-examples",
+          "Recovering the classical examples"
+        ],
+        [
+          "sec:Brown_Comenetz",
+          "brown-comenetz-duality",
+          "Brown–Comenetz duality"
+        ],
+        [
+          "sec:Motivic_Fourier",
+          "the-motivic-fourier-transform",
+          "The motivic Fourier transform"
+        ]
+      ]
+    },
+    {
+      "id": "the-proof-of-cartier-duality",
+      "label": "chap:Cartier_Duality_Proof",
+      "title": "The proof of Cartier duality",
+      "appendix": false,
+      "sections": [
+        [
+          "sec:Cartier_Proof_Recollections",
+          "recollections",
+          "Recollections"
+        ],
+        [
+          "sec:Cartier_Proof_Key_Computation",
+          "the-key-computation",
+          "The key computation"
+        ],
+        [
+          "sec:Cartier_Proof_Continuing",
+          "continuing-the-proof",
+          "Continuing the proof"
+        ]
+      ]
+    },
+    {
+      "id": "aleph-one-compact-objects",
+      "label": "chap:Compact_Objects",
+      "title": "ℵ₁-compact objects",
+      "appendix": true,
+      "sections": [
+        [
+          "sec:Compact_Algebras",
+          "compact-algebras-and-modules",
+          "Compact algebras and modules"
+        ],
+        [
+          "sec:Compacts_In_Sheaves",
+          "compact-objects-in-sheaf-categories",
+          "Compact objects in sheaf categories"
+        ]
+      ]
+    },
+    {
+      "id": "six-functor-formalisms",
+      "label": "chap:Six_Functor_Formalisms",
+      "title": "Six-functor formalisms",
+      "appendix": true,
+      "sections": [
+        [
+          "sec:Span_Category",
+          "the-span-category",
+          "The span category"
+        ],
+        [
+          "sec:Six_Functor_Formalisms",
+          "six-functor-formalisms",
+          "Six-functor formalisms"
+        ],
+        [
+          "sec:Construction_6FF",
+          "the-construction-of-six-functor-formalisms",
+          "The construction of six-functor formalisms"
+        ],
+        [
+          "sec:2Cat_Enhancement",
+          "a-2-categorical-enhancement",
+          "A 2-categorical enhancement"
+        ],
+        [
+          "sec:Geometric_Properties",
+          "geometric-properties-of-morphisms",
+          "Geometric properties of morphisms"
+        ],
+        [
+          "sec:Recovering_From_Slices",
+          "recovering-six-functor-formalisms-from-slices",
+          "Recovering six-functor formalisms from slices"
+        ]
+      ]
+    }
+  ],
+  "entries": [
+    [
+      "rem:Presentations_Of_Presentable_Categories",
+      "presentations-of-presentable-categories",
+      "Presentations of presentable categories"
+    ],
+    [
+      "rem:Free_Constructions_And_Right_Adjoints",
+      "free-constructions-and-right-adjoints",
+      "Free constructions and right adjoints"
+    ],
+    [
+      "def:Categories_Of_Presentable_Categories",
+      "categories-of-presentable-categories",
+      "Categories of presentable categories"
+    ],
+    [
+      "ex:Examples_Of_Compact_Generation",
+      "examples-of-compact-generation",
+      "Examples of compact generation"
+    ],
+    [
+      "lem:Functor_Category_Presentable",
+      "functor-category-presentable",
+      "Presentability of functor categories"
+    ],
+    [
+      "def:Categories_With_Small_Colimits_Of_Bounded_Cardinality",
+      "categories-with-small-colimits-of-bounded-cardinality",
+      "Categories with small colimits of bounded cardinality"
+    ],
+    [
+      "prop:Recovery_From_Compact_Objects",
+      "recovery-from-compact-objects",
+      "Recovery from compact objects"
+    ],
+    [
+      "thm:PrL_Kappa_Presentable",
+      "prl-kappa-presentable",
+      "Presentability of Prᴸ at a fixed rank"
+    ],
+    [
+      "rem:Compactness_Of_The_Category_Of_Countably_Presentable_Categories",
+      "compactness-of-the-category-of-countably-presentable-categories",
+      "Compactness of the category of countably presentable categories"
+    ],
+    [
+      "lem:Fully_Faithful_On_Aleph1_Compacts",
+      "fully-faithful-on-aleph1-compacts",
+      "Full faithfulness on countably compact objects"
+    ],
+    [
+      "thm:Adjoint_Functor_Theorem",
+      "adjoint-functor-theorem",
+      "Adjoint functor theorem"
+    ],
+    [
+      "cor:Duality_Between_Left_And_Right_Adjoints",
+      "duality-between-left-and-right-adjoints",
+      "Duality between left and right adjoints"
+    ],
+    [
+      "prop:Limits_Of_Left_Adjoints",
+      "limits-of-left-adjoints",
+      "Limits of left adjoints"
+    ],
+    [
+      "prop:Limits_Of_Right_Adjoints",
+      "limits-of-right-adjoints",
+      "Limits of right adjoints"
+    ],
+    [
+      "cor:Colimits_Of_Presentable_Categories",
+      "colimits-of-presentable-categories",
+      "Colimits of presentable categories"
+    ],
+    [
+      "ex:Products_And_Coproducts_Of_Presentable_Categories",
+      "products-and-coproducts-of-presentable-categories",
+      "Products and coproducts of presentable categories"
+    ],
+    [
+      "rem:Biproducts_Of_Presentable_Categories",
+      "biproducts-of-presentable-categories",
+      "Biproducts of presentable categories"
+    ],
+    [
+      "prop:Universal_Property_Of_The_Tensor_Product",
+      "universal-property-of-the-tensor-product",
+      "Universal property of the tensor product"
+    ],
+    [
+      "cor:Symmetric_Monoidal_Structure_On_Presentable_Categories",
+      "symmetric-monoidal-structure-on-presentable-categories",
+      "Symmetric monoidal structure on presentable categories"
+    ],
+    [
+      "ex:Tensor_Products_With_Presheaf_Categories",
+      "tensor-products-with-presheaf-categories",
+      "Tensor products with presheaf categories"
+    ],
+    [
+      "prop:Internal_Hom_Of_Presentable_Categories",
+      "internal-hom-of-presentable-categories",
+      "Internal hom of presentable categories"
+    ],
+    [
+      "prop:The_Algebra_Of_Presentable_Categories",
+      "the-algebra-of-presentable-categories",
+      "The algebra of presentable categories"
+    ],
+    [
+      "def:Linear_Presentable_Categories",
+      "linear-presentable-categories",
+      "Linear presentable categories"
+    ],
+    [
+      "thm:Embeddings_CAlg(C)_Into_CAlg(Mod_C)",
+      "embeddings-calg-c-into-calg-mod-c",
+      "Embedding commutative algebras into linear categories"
+    ],
+    [
+      "nota:Module_Endomorphism_Adjunction",
+      "module-endomorphism-adjunction",
+      "The module and endomorphism adjunction"
+    ],
+    [
+      "conv:Choice_Of_Cutoff_Cardinal",
+      "choice-of-cutoff-cardinal",
+      "Choice of cutoff cardinal"
+    ],
+    [
+      "def:Higher_Presentable_Categories",
+      "higher-presentable-categories",
+      "Higher presentable categories"
+    ],
+    [
+      "nota:Absolute_Transition_Adjunctions",
+      "absolute-transition-adjunctions",
+      "The absolute transition adjunctions"
+    ],
+    [
+      "def:The_Category_Of_Stefanich_Rings",
+      "the-category-of-stefanich-rings",
+      "The category of Stefanich rings"
+    ],
+    [
+      "nota:The_Initial_Stefanich_Ring",
+      "the-initial-stefanich-ring",
+      "The initial Stefanich ring"
+    ],
+    [
+      "def:Modules_Over_A_Commutative_Ring_Spectrum",
+      "modules-over-a-commutative-ring-spectrum",
+      "Modules over a commutative ring spectrum"
+    ],
+    [
+      "obs:Iterated_Module_Categories",
+      "iterated-module-categories",
+      "Iterated module categories"
+    ],
+    [
+      "def:The_Stefanich_Ring_Of_An_Affine_Scheme",
+      "the-stefanich-ring-of-an-affine-scheme",
+      "The Stefanich ring of an affine scheme"
+    ],
+    [
+      "lem:Colimit_Of_Fully_Faithful_Left_Adjoints",
+      "colimit-of-fully-faithful-left-adjoints",
+      "Colimits of fully faithful left adjoints"
+    ],
+    [
+      "lem:Affine_Stefanich_Rings",
+      "affine-stefanich-rings",
+      "Affine Stefanich rings"
+    ],
+    [
+      "nota:Scalar_Extension_In_Higher_Module_Categories",
+      "scalar-extension-in-higher-module-categories",
+      "Scalar extension in higher module categories"
+    ],
+    [
+      "rmk:Basic_Properties_Extension_Scalars",
+      "basic-properties-extension-scalars",
+      "Extension and restriction of scalars"
+    ],
+    [
+      "lem:Mod_Preserves_Countably_Presented",
+      "mod-preserves-countably-presented",
+      "Modules over countably presented algebras"
+    ],
+    [
+      "cor:nPr_Preserves_Countably_Presented",
+      "npr-preserves-countably-presented",
+      "Countable presentation of higher module categories"
+    ],
+    [
+      "cor:nPr_B_Aleph1_Compact",
+      "npr-b-aleph1-compact",
+      "Compactness of higher module categories"
+    ],
+    [
+      "def:Countably_Presented_Maps_Of_Affine_Schemes",
+      "countably-presented-maps-of-affine-schemes",
+      "Countably presented maps of affine schemes"
+    ],
+    [
+      "lem:Affine_Countably_Presented_Calculus",
+      "affine-countably-presented-calculus",
+      "Calculus of countably presented affine maps"
+    ],
+    [
+      "thm:Six_Functor_Formalism_Pr_On_Affines",
+      "six-functor-formalism-pr-on-affines",
+      "Six operations for higher categories on affines"
+    ],
+    [
+      "rem:Six_Operations_Without_Countable_Presentation",
+      "six-operations-without-countable-presentation",
+      "Six operations without countable presentation"
+    ],
+    [
+      "def:Adjoint_In_2Cat",
+      "adjoint-in-2cat",
+      "Adjunctions in a 2-category"
+    ],
+    [
+      "rem:Forgetful_Functors_Between_Levels",
+      "forgetful-functors-between-levels",
+      "Forgetful functors between levels"
+    ],
+    [
+      "prop:General_Ambidexterity",
+      "general-ambidexterity",
+      "The ambidexterity criterion"
+    ],
+    [
+      "rem:Dual_Ambidexterity_Criterion",
+      "dual-ambidexterity-criterion",
+      "Dual ambidexterity criterion"
+    ],
+    [
+      "prop:Affine_Ambidexterity",
+      "affine-ambidexterity",
+      "Ambidexterity for affine maps"
+    ],
+    [
+      "thm:fpqc_Hyperdescent_nPr",
+      "fpqc-hyperdescent-npr",
+      "Fpqc hyperdescent for higher quasicoherent categories"
+    ],
+    [
+      "def:Hypercovers",
+      "hypercovers",
+      "Hypercovers"
+    ],
+    [
+      "def:Flatness_For_Ring_Spectra",
+      "flatness-for-ring-spectra",
+      "Flatness for ring spectra"
+    ],
+    [
+      "def:The_Fpqc_Topology",
+      "the-fpqc-topology",
+      "The fpqc topology"
+    ],
+    [
+      "lem:Countably_Presented_Exceptional_Hyperdescent",
+      "countably-presented-exceptional-hyperdescent",
+      "Exceptional hyperdescent for countably presented affines"
+    ],
+    [
+      "lem:Connective_Truncation_fpqc_Hypercovers",
+      "connective-truncation-fpqc-hypercovers",
+      "Connective truncation of fpqc hypercovers"
+    ],
+    [
+      "def:Phantom_Maps",
+      "phantom-maps",
+      "Phantom maps"
+    ],
+    [
+      "lem:Composites_Of_Phantom_Maps",
+      "composites-of-phantom-maps",
+      "Composites of phantom maps"
+    ],
+    [
+      "cl:CountablyGeneratedFlat",
+      "countablygeneratedflat",
+      "Flat modules in the totalization tower"
+    ],
+    [
+      "thm:Lazard_Theorem_For_Countably_Presented_Flat_Modules",
+      "lazard-theorem-for-countably-presented-flat-modules",
+      "Lazard theorem for countably presented flat modules"
+    ],
+    [
+      "lem:Countable_Colimits_Dualizable_Left_Adjoints",
+      "countable-colimits-dualizable-left-adjoints",
+      "Countable colimits of dualizable left adjoints"
+    ],
+    [
+      "lem:Faithfully_Flat_Approximation",
+      "faithfully-flat-approximation",
+      "Approximating faithfully flat maps"
+    ],
+    [
+      "rem:Limits_At_Fixed_Presentability_Rank",
+      "limits-at-fixed-presentability-rank",
+      "Limits at fixed presentability rank"
+    ],
+    [
+      "def:Bi_Countably_Presented",
+      "bi-countably-presented",
+      "Bi-countably presented maps"
+    ],
+    [
+      "lem:Section_Of_Bicountably_Presented_Affine_Base",
+      "section-of-bicountably-presented-affine-base",
+      "Sections over an affine base"
+    ],
+    [
+      "prop:Closure_Properties_Bicountably_Presented",
+      "closure-properties-bicountably-presented",
+      "Closure properties of bi-countably presented maps"
+    ],
+    [
+      "rem:Restriction_Of_Higher_Linear_Categories",
+      "restriction-of-higher-linear-categories",
+      "Restriction of higher linear categories"
+    ],
+    [
+      "thm:Six_Functors_For_nPr",
+      "six-functors-for-npr",
+      "Six operations for higher linear categories"
+    ],
+    [
+      "cor:Kunneth_Higher_Pr",
+      "kunneth-higher-pr",
+      "The higher categorical Künneth formula"
+    ],
+    [
+      "prop:Kunneth_Aleph1_Compact",
+      "kunneth-aleph1-compact",
+      "The Künneth formula for countably compact stacks"
+    ],
+    [
+      "rem:Linearity_Of_Affine_Pushforward",
+      "linearity-of-affine-pushforward",
+      "Linearity of affine pushforward"
+    ],
+    [
+      "lem:fpqc_Inclusion_Aleph1_Filtered_Colimits",
+      "fpqc-inclusion-aleph1-filtered-colimits",
+      "Compact generation and finite limits of fpqc sheaves"
+    ],
+    [
+      "lem:Aleph1_Compact_Pro_Bicountably_Presented",
+      "aleph1-compact-pro-bicountably-presented",
+      "Pro-presentations of countably compact affines"
+    ],
+    [
+      "lem:Right_Adjoint_From_Filtered_Pro_Presentation",
+      "right-adjoint-from-filtered-pro-presentation",
+      "Right adjoints from filtered pro-presentations"
+    ],
+    [
+      "cor:StRing_Functor_Properties",
+      "string-functor-properties",
+      "Functoriality of the structure sheaf"
+    ],
+    [
+      "rem:Affineness_Under_Categorification",
+      "affineness-under-categorification",
+      "Affineness under categorification"
+    ],
+    [
+      "rem:Indexing_The_Structure_Sheaf",
+      "indexing-the-structure-sheaf",
+      "Indexing the structure sheaf"
+    ],
+    [
+      "nota:(A/A)_n",
+      "a-a-n",
+      "The relative algebra of the base"
+    ],
+    [
+      "con:Lift_To_Algebra",
+      "lift-to-algebra",
+      "Lifting the structure map to algebras"
+    ],
+    [
+      "con:Internal_Module_Endomorphism_Adjunction",
+      "internal-module-endomorphism-adjunction",
+      "The internal module and endomorphism adjunction"
+    ],
+    [
+      "obs:U^A_m_Preserves_Unit",
+      "u-a-m-preserves-unit",
+      "Preservation of the unit by the transition functor"
+    ],
+    [
+      "prop:Mod_Transition_Fully_Faithful",
+      "mod-transition-fully-faithful",
+      "Full faithfulness of the module transition"
+    ],
+    [
+      "def:Internal_Stefanich_Rings",
+      "internal-stefanich-rings",
+      "Internal Stefanich rings"
+    ],
+    [
+      "prop:Slice_Description",
+      "slice-description",
+      "Internal Stefanich rings as a slice"
+    ],
+    [
+      "cor:Inclusion_n_Affine_A_Algebras",
+      "inclusion-n-affine-a-algebras",
+      "The inclusion of n-affine algebras"
+    ],
+    [
+      "lem:Lm_Fully_Faithful_On_Dualizables",
+      "lm-fully-faithful-on-dualizables",
+      "Full faithfulness on dualizable objects"
+    ],
+    [
+      "constr:Shift_Of_A_Stefanich_Ring",
+      "shift-of-a-stefanich-ring",
+      "Shift of a Stefanich ring"
+    ],
+    [
+      "lem:Shift_Functor_Equivalence",
+      "shift-functor-equivalence",
+      "The shift equivalence"
+    ],
+    [
+      "def:PreStRing",
+      "prestring",
+      "Pre-Stefanich rings"
+    ],
+    [
+      "lem:Colimits_In_PreStRing",
+      "colimits-in-prestring",
+      "Colimits of pre-Stefanich rings"
+    ],
+    [
+      "lem:Spectrification_Left_Adjoint",
+      "spectrification-left-adjoint",
+      "Spectrification as a left adjoint"
+    ],
+    [
+      "cor:Colimits_In_StRing",
+      "colimits-in-string",
+      "Colimits of Stefanich rings"
+    ],
+    [
+      "rem:Absolute_Spectrification",
+      "absolute-spectrification",
+      "Absolute spectrification"
+    ],
+    [
+      "obs:Stefanich_Ring_In_High_Degrees",
+      "stefanich-ring-in-high-degrees",
+      "Recovering a Stefanich ring from its tail"
+    ],
+    [
+      "con:Tensor_Product_In_Slice",
+      "tensor-product-in-slice",
+      "Tensor products in a slice"
+    ],
+    [
+      "con:Tensor_Product_By_Cobase_Change",
+      "tensor-product-by-cobase-change",
+      "Tensor products by cobase change"
+    ],
+    [
+      "def:N_Affine",
+      "n-affine",
+      "n-affine maps"
+    ],
+    [
+      "rem:Inclusions_Between_Affine_Levels",
+      "inclusions-between-affine-levels",
+      "Inclusions between affine levels"
+    ],
+    [
+      "prop:Affineness_Properties",
+      "affineness-properties",
+      "Properties of affine maps"
+    ],
+    [
+      "rem:The_Base_Point_Of_The_Double_Classifying_Gestalt",
+      "the-base-point-of-the-double-classifying-gestalt",
+      "The base point of the double classifying Gestalt"
+    ],
+    [
+      "def:N_Prim",
+      "n-prim",
+      "n-prim maps"
+    ],
+    [
+      "obs:Endomorphism_Object_Via_Right_Adjoint",
+      "endomorphism-object-via-right-adjoint",
+      "Endomorphism objects from right adjoints"
+    ],
+    [
+      "lem:Prim_Relative_Algebras_Countably_Presented",
+      "prim-relative-algebras-countably-presented",
+      "Countable presentation of relative algebras for prim maps"
+    ],
+    [
+      "rem:Relative_Compactness_For_Prim_Maps",
+      "relative-compactness-for-prim-maps",
+      "Relative compactness for prim maps"
+    ],
+    [
+      "prop:Prim_Properties",
+      "prim-properties",
+      "Properties of prim maps"
+    ],
+    [
+      "lem:Filtered_Colimit_Of_Adjoints",
+      "filtered-colimit-of-adjoints",
+      "Filtered colimits of adjoints"
+    ],
+    [
+      "lem:Prim_Projection_Formula",
+      "prim-projection-formula",
+      "The projection formula for prim maps"
+    ],
+    [
+      "lem:Kunneth_Prim",
+      "kunneth-prim",
+      "The Künneth formula for prim maps"
+    ],
+    [
+      "ex:DeRham_Stack",
+      "derham-stack",
+      "The de Rham stack"
+    ],
+    [
+      "def:N_Proper",
+      "n-proper",
+      "n-proper maps"
+    ],
+    [
+      "prop:Proper_Properties",
+      "proper-properties",
+      "Properties of proper maps"
+    ],
+    [
+      "prop:Proper_Rigid",
+      "proper-rigid",
+      "Proper maps and rigidity"
+    ],
+    [
+      "lem:Reduce_Affineness",
+      "reduce-affineness",
+      "Reducing the level of affineness"
+    ],
+    [
+      "def:N_Suave",
+      "n-suave",
+      "n-suave maps"
+    ],
+    [
+      "lem:Suave_Dualizing_Object_Via_Adjunction",
+      "suave-dualizing-object-via-adjunction",
+      "The dualizing object of a suave map"
+    ],
+    [
+      "prop:Suave_Properties",
+      "suave-properties",
+      "Properties of suave maps"
+    ],
+    [
+      "lem:Suave_Projection_Formula",
+      "suave-projection-formula",
+      "The projection formula for suave maps"
+    ],
+    [
+      "lem:Kunneth_Suave",
+      "kunneth-suave",
+      "The Künneth formula for suave maps"
+    ],
+    [
+      "def:N_Etale",
+      "n-etale",
+      "n-étale maps"
+    ],
+    [
+      "prop:Etale_Properties",
+      "etale-properties",
+      "Properties of étale maps"
+    ],
+    [
+      "prop:Ambidexterity_Stefanich_Rings",
+      "ambidexterity-stefanich-rings",
+      "Ambidexterity for Stefanich rings"
+    ],
+    [
+      "lem:Linear_Adjoint_Preserves_Dualizable",
+      "linear-adjoint-preserves-dualizable",
+      "Linear adjoints and dualizable objects"
+    ],
+    [
+      "cor:Maps_That_Are_Both_Suave_And_Prim",
+      "maps-that-are-both-suave-and-prim",
+      "Maps that are both suave and prim"
+    ],
+    [
+      "ex:Countable_Limits_Of_Static_Etale_Algebras",
+      "countable-limits-of-static-etale-algebras",
+      "Countable limits of static étale algebras"
+    ],
+    [
+      "lem:Adjoints_Countable_Limits",
+      "adjoints-countable-limits",
+      "Adjoints and countable limits"
+    ],
+    [
+      "prop:Suave_Countable_Limits",
+      "suave-countable-limits",
+      "Countable limits of suave algebras"
+    ],
+    [
+      "def:Topos",
+      "topos",
+      "Topoi"
+    ],
+    [
+      "def:Giraud_Axioms",
+      "giraud-axioms",
+      "Giraud’s axioms"
+    ],
+    [
+      "thm:Topos_Characterization",
+      "topos-characterization",
+      "Giraud’s characterization of topoi"
+    ],
+    [
+      "def:Countably_Toposic",
+      "countably-toposic",
+      "Countably toposic categories"
+    ],
+    [
+      "rem:Terminology_For_Countably_Toposic_Categories",
+      "terminology-for-countably-toposic-categories",
+      "Terminology for countably toposic categories"
+    ],
+    [
+      "prop:Countably_Toposic_Characterization",
+      "countably-toposic-characterization",
+      "Characterization of countably toposic categories"
+    ],
+    [
+      "lem:Countable_Giraud_Localization",
+      "countable-giraud-localization",
+      "Left exact localization in the countable Giraud theorem"
+    ],
+    [
+      "rmk:Etale_Small_Finite_Colimits",
+      "etale-small-finite-colimits",
+      "Finite colimits of étale algebras"
+    ],
+    [
+      "thm:Sheaf_Valued_In_Etale",
+      "sheaf-valued-in-etale",
+      "Descent for étale algebras"
+    ],
+    [
+      "thm:Etale_Countably_Toposic",
+      "etale-countably-toposic",
+      "The countably toposic category of étale algebras"
+    ],
+    [
+      "cor:Etale_Countable_Limits",
+      "etale-countable-limits",
+      "Countable limits of étale algebras"
+    ],
+    [
+      "def:Gestalten",
+      "gestalten",
+      "Gestalten"
+    ],
+    [
+      "cor:Etale_Descent_Properties",
+      "etale-descent-properties",
+      "Consequences of étale descent"
+    ],
+    [
+      "def:Injective_Gestalten",
+      "injective-gestalten",
+      "Injections of Gestalten"
+    ],
+    [
+      "prop:Injective_Prim_Idempotent_Algebras",
+      "injective-prim-idempotent-algebras",
+      "Prim injections and idempotent algebras"
+    ],
+    [
+      "def:Closed_Immersion",
+      "closed-immersion",
+      "Closed immersions"
+    ],
+    [
+      "ex:Closed_Immersion_Zp",
+      "closed-immersion-zp",
+      "A closed immersion at p"
+    ],
+    [
+      "lem:Smashing_Idempotent_Coalgebras",
+      "smashing-idempotent-coalgebras",
+      "Smashing localizations and idempotent coalgebras"
+    ],
+    [
+      "prop:Suave_Etale_Idempotent_Coalgebras",
+      "suave-etale-idempotent-coalgebras",
+      "Suave injections and idempotent coalgebras"
+    ],
+    [
+      "def:Open_Immersion",
+      "open-immersion",
+      "Open immersions"
+    ],
+    [
+      "def:Complement_Gestalten",
+      "complement-gestalten",
+      "Complements of sub-Gestalten"
+    ],
+    [
+      "rem:Representability_Of_Complements",
+      "representability-of-complements",
+      "Representability of complements"
+    ],
+    [
+      "prop:Complement_Construction",
+      "complement-construction",
+      "Constructing the complement"
+    ],
+    [
+      "rem:Complement_Of_A_Proper_Injection",
+      "complement-of-a-proper-injection",
+      "Complement of a proper injection"
+    ],
+    [
+      "warn:Complements_Without_Stability",
+      "complements-without-stability",
+      "Complements without stability"
+    ],
+    [
+      "cor:Complement_Open_Closed",
+      "complement-open-closed",
+      "Open and closed complements"
+    ],
+    [
+      "cor:Idempotents_In_A_Stable_Monoidal_Category",
+      "idempotents-in-a-stable-monoidal-category",
+      "Idempotents in a stable monoidal category"
+    ],
+    [
+      "ex:Complement_Zp",
+      "complement-zp",
+      "The complement at p"
+    ],
+    [
+      "def:Surjective_Gestalten",
+      "surjective-gestalten",
+      "Surjections of Gestalten"
+    ],
+    [
+      "rem:Etale_Surjections_In_The_Slice",
+      "etale-surjections-in-the-slice",
+      "Étale surjections in the slice"
+    ],
+    [
+      "lem:Pullback_Along_Surjection_Conservative",
+      "pullback-along-surjection-conservative",
+      "Conservativity of pullback along a surjection"
+    ],
+    [
+      "lem:Image_Suave_Injection",
+      "image-suave-injection",
+      "The image of a suave injection"
+    ],
+    [
+      "prop:Epi_Mono_Factorization_Suave",
+      "epi-mono-factorization-suave",
+      "Image factorization for suave maps"
+    ],
+    [
+      "cor:Surjective_And_Injective_Implies_Iso",
+      "surjective-and-injective-implies-iso",
+      "Suave bijections"
+    ],
+    [
+      "prop:Surjective_Criteria",
+      "surjective-criteria",
+      "Criteria for surjectivity"
+    ],
+    [
+      "lem:Gaiotto_Johnson_Freyd",
+      "gaiotto-johnson-freyd",
+      "The Gaiotto–Johnson-Freyd lemma"
+    ],
+    [
+      "prop:Surjective_Retract_Criterion",
+      "surjective-retract-criterion",
+      "The retract criterion for surjectivity"
+    ],
+    [
+      "prop:Surjective_Generation",
+      "surjective-generation",
+      "Generation by a surjective pushforward"
+    ],
+    [
+      "def:Eventually_Suave_Maps",
+      "eventually-suave-maps",
+      "Eventually suave maps"
+    ],
+    [
+      "cor:Surjective_Affine_Truncation",
+      "surjective-affine-truncation",
+      "Surjectivity of the affine truncation"
+    ],
+    [
+      "def:Descendable",
+      "descendable",
+      "Descendable algebras"
+    ],
+    [
+      "prop:Descendable_Criteria",
+      "descendable-criteria",
+      "Criteria for descendability"
+    ],
+    [
+      "cor:Descendable_Implies_Surjective",
+      "descendable-implies-surjective",
+      "Descendability implies surjectivity"
+    ],
+    [
+      "cor:Surjective_Iff_Descendable",
+      "surjective-iff-descendable",
+      "Surjectivity and descendability"
+    ],
+    [
+      "def:Affine_And_Coaffine_Morphisms",
+      "affine-and-coaffine-morphisms",
+      "Affine and coaffine morphisms"
+    ],
+    [
+      "def:N_Coaffine",
+      "n-coaffine",
+      "n-coaffine maps"
+    ],
+    [
+      "obs:Affine_Coaffine_Monotonicity",
+      "affine-coaffine-monotonicity",
+      "Monotonicity of affineness and coaffineness"
+    ],
+    [
+      "cor:Affine_Coaffine_Implies_Iso",
+      "affine-coaffine-implies-iso",
+      "Maps that are both affine and coaffine"
+    ],
+    [
+      "lem:Affinization_Preserves_Affineness",
+      "affinization-preserves-affineness",
+      "Affinization preserves affineness"
+    ],
+    [
+      "prop:Affine_Coaffine_Factorization_System",
+      "affine-coaffine-factorization-system",
+      "The affine–coaffine factorization system"
+    ],
+    [
+      "lem:Affine_Equivalence_On_Classifying_Level",
+      "affine-equivalence-on-classifying-level",
+      "Affineness at the classifying level"
+    ],
+    [
+      "lem:Prim_Coaffine_Diagonal_Coaffine",
+      "prim-coaffine-diagonal-coaffine",
+      "The diagonal of a prim coaffine map"
+    ],
+    [
+      "prop:Affineness_And_Diagonals",
+      "affineness-and-diagonals",
+      "Affineness and diagonals"
+    ],
+    [
+      "conv:Choice_Of_Etale_Level",
+      "choice-of-etale-level",
+      "Choice of étale level"
+    ],
+    [
+      "ex:The_Terminal_Gestalt",
+      "the-terminal-gestalt",
+      "The terminal Gestalt"
+    ],
+    [
+      "ex:The_Initial_Gestalt",
+      "the-initial-gestalt",
+      "The initial Gestalt"
+    ],
+    [
+      "ex:Finite_Sets_As_Gestalten",
+      "finite-sets-as-gestalten",
+      "Finite sets as Gestalten"
+    ],
+    [
+      "ex:Countable_Sets_As_Gestalten",
+      "countable-sets-as-gestalten",
+      "Countable sets as Gestalten"
+    ],
+    [
+      "ex:Countable_Animae_As_Gestalten",
+      "countable-animae-as-gestalten",
+      "Countable animae as Gestalten"
+    ],
+    [
+      "ex:Affine_Line",
+      "affine-line",
+      "The affine line"
+    ],
+    [
+      "ex:The_Flat_Affine_Line",
+      "the-flat-affine-line",
+      "The flat affine line"
+    ],
+    [
+      "ex:The_Multiplicative_Group",
+      "the-multiplicative-group",
+      "The multiplicative group"
+    ],
+    [
+      "ex:The_Projective_Line",
+      "the-projective-line",
+      "The projective line"
+    ],
+    [
+      "prop:Counterexample_Zariski_Cover",
+      "counterexample-zariski-cover",
+      "A Zariski cover and its image in Gestalten"
+    ],
+    [
+      "rem:Descent_After_Base_Change_To_The_Sphere",
+      "descent-after-base-change-to-the-sphere",
+      "Descent after base change to the sphere"
+    ],
+    [
+      "ex:The_Picard_Gestalt",
+      "the-picard-gestalt",
+      "The Picard Gestalt"
+    ],
+    [
+      "constr:The_Group_Of_Second_Roots_Of_Unity",
+      "the-group-of-second-roots-of-unity",
+      "The group of second roots of unity"
+    ],
+    [
+      "prop:Relation_Pic_BG_m",
+      "relation-pic-bg-m",
+      "The Picard Gestalt and the classifying multiplicative group"
+    ],
+    [
+      "rem:Parity_Of_Shifts",
+      "parity-of-shifts",
+      "Parity of shifts"
+    ],
+    [
+      "con:Condensed_Gestalten",
+      "condensed-gestalten",
+      "Condensed Gestalten"
+    ],
+    [
+      "prop:Internal_Real_Numbers",
+      "internal-real-numbers",
+      "The internal real numbers and the Cantor cover"
+    ],
+    [
+      "rem:Absolute_Real_Numbers",
+      "absolute-real-numbers",
+      "Absolute real numbers"
+    ],
+    [
+      "ex:Almost_Rings_And_Tamarkin_S_Category",
+      "almost-rings-and-tamarkin-s-category",
+      "Almost rings and Tamarkin's category"
+    ],
+    [
+      "ex:Analytic_Rings_And_Analytic_Stacks",
+      "analytic-rings-and-analytic-stacks",
+      "Analytic rings and analytic stacks"
+    ],
+    [
+      "def:Category_Of_Kernels",
+      "category-of-kernels",
+      "The category of kernels"
+    ],
+    [
+      "thm:Aoki_Enriched_Presheaves",
+      "aoki-enriched-presheaves",
+      "Aoki’s enriched presheaf theorem"
+    ],
+    [
+      "cor:Kernels_As_Enriched_Presheaves",
+      "kernels-as-enriched-presheaves",
+      "Kernels as enriched presheaves"
+    ],
+    [
+      "con:Restricted_Objects_Functor",
+      "restricted-objects-functor",
+      "The restricted objects functor"
+    ],
+    [
+      "prop:Restricted_Objects",
+      "restricted-objects",
+      "Restricted objects"
+    ],
+    [
+      "cor:Categorical_Kunneth_Iff_Kernel_Category_Is_Modules",
+      "categorical-kunneth-iff-kernel-category-is-modules",
+      "The categorical Künneth formula and module categories"
+    ],
+    [
+      "prop:Adjoints_Category_Of_Kernels",
+      "adjoints-category-of-kernels",
+      "Adjoints in the category of kernels"
+    ],
+    [
+      "con:Iterated_Categories_Of_Kernels",
+      "iterated-categories-of-kernels",
+      "Iterated categories of kernels"
+    ],
+    [
+      "def:Transmutation",
+      "transmutation",
+      "Transmutations"
+    ],
+    [
+      "thm:Transmutation",
+      "transmutation-thm",
+      "The transmutation theorem"
+    ],
+    [
+      "rem:Why_Iterate",
+      "why-iterate",
+      "Iterating the category of kernels"
+    ],
+    [
+      "cor:Kunneth_Transmutation_Affine",
+      "kunneth-transmutation-affine",
+      "The Künneth formula and affine transmutations"
+    ],
+    [
+      "lem:Dictionary_Suave_Prim",
+      "dictionary-suave-prim",
+      "Suaveness and primness under transmutation"
+    ],
+    [
+      "cor:Dictionary_Etale_Proper",
+      "dictionary-etale-proper",
+      "Étaleness and properness under transmutation"
+    ],
+    [
+      "prop:Transmutation_Universal_Shriek_Descent",
+      "transmutation-universal-shriek-descent",
+      "Transmutation and universal shriek descent"
+    ],
+    [
+      "cor:Transmutation_Extends_To_Stacks",
+      "transmutation-extends-to-stacks",
+      "Transmutation of stacks"
+    ],
+    [
+      "def:Quasi_Shrieksable",
+      "quasi-shrieksable",
+      "Quasi-shrieksable maps"
+    ],
+    [
+      "prop:Prim_Suave_Base_Change",
+      "prim-suave-base-change",
+      "Base change for prim and suave maps"
+    ],
+    [
+      "prop:Double_BC_Gest",
+      "double-bc-gest",
+      "Double base change for Gestalten"
+    ],
+    [
+      "cor:Sharp_Star_Twist",
+      "sharp-star-twist",
+      "The twist between sharp and star"
+    ],
+    [
+      "prop:6FF_Truncated_Gest",
+      "6ff-truncated-gest",
+      "Six operations for truncated maps of Gestalten"
+    ],
+    [
+      "q:Extending_The_Six_Operations_On_Gestalten",
+      "extending-the-six-operations-on-gestalten",
+      "Extending the six operations on Gestalten"
+    ],
+    [
+      "q:Recovering_The_Original_Six_Operations",
+      "recovering-the-original-six-operations",
+      "Recovering the original six operations"
+    ],
+    [
+      "def:Motivic_Coefficient_System",
+      "motivic-coefficient-system",
+      "Motivic coefficient systems"
+    ],
+    [
+      "thm:Drew_Gallauer_Universal_SH",
+      "drew-gallauer-universal-sh",
+      "The universal motivic coefficient system"
+    ],
+    [
+      "thm:Ayoub_Cisinski_Deglise_Axiomatic_Proper_Base_Change",
+      "ayoub-cisinski-deglise-axiomatic-proper-base-change",
+      "Axiomatic proper base change"
+    ],
+    [
+      "rmk:Nonmonoidal_ACD_Proper",
+      "nonmonoidal-acd-proper",
+      "Proper base change without monoidality"
+    ],
+    [
+      "rem:Proper_Base_Change_Beyond_Quasiprojective_Schemes",
+      "proper-base-change-beyond-quasiprojective-schemes",
+      "Proper base change beyond quasiprojective schemes"
+    ],
+    [
+      "cor:SH_Six_Functor_Formalism",
+      "sh-six-functor-formalism",
+      "The motivic six-functor formalism"
+    ],
+    [
+      "prop:Motivic_Gestalt_Affine",
+      "motivic-gestalt-affine",
+      "The motivic Gestalt is 2-affine"
+    ],
+    [
+      "lem:Motivic_2_Functor_Extends_To_Spans",
+      "motivic-2-functor-extends-to-spans",
+      "Extending the motivic 2-functor to spans"
+    ],
+    [
+      "lem:Maps_Out_Of_SH2",
+      "maps-out-of-sh2",
+      "Maps out of the motivic 2-category"
+    ],
+    [
+      "thm:Aoki_Theorem_A",
+      "aoki-theorem-a",
+      "Aoki’s universal property of the motivic 2-category"
+    ],
+    [
+      "rem:The_Quasiprojectivity_Hypothesis",
+      "the-quasiprojectivity-hypothesis",
+      "The quasiprojectivity hypothesis"
+    ],
+    [
+      "con:Evaluation_At_Affine_Line",
+      "evaluation-at-affine-line",
+      "Evaluation at the affine line"
+    ],
+    [
+      "prop:Affine_Transmutations_Ring_Gestalten",
+      "affine-transmutations-ring-gestalten",
+      "Affine transmutations from ring Gestalten"
+    ],
+    [
+      "def:Local_Ring_Gestalt",
+      "local-ring-gestalt",
+      "Local ring Gestalten"
+    ],
+    [
+      "prop:Transmutation_Determined_By_Affine_Line",
+      "transmutation-determined-by-affine-line",
+      "Determination of the transmutation by the affine line"
+    ],
+    [
+      "def:Recollement_Pointed_2_Category",
+      "recollement-pointed-2-category",
+      "Recollement in a pointed 2-category"
+    ],
+    [
+      "def:Sutured_Ring_Gestalt",
+      "sutured-ring-gestalt",
+      "Sutured ring Gestalten"
+    ],
+    [
+      "lem:Recollement_Gives_Cover",
+      "recollement-gives-cover",
+      "A cover from a recollement"
+    ],
+    [
+      "prop:Sutured_Principal_Recollement",
+      "sutured-principal-recollement",
+      "Principal recollement for sutured ring Gestalten"
+    ],
+    [
+      "lem:Sutured_General_Recollement",
+      "sutured-general-recollement",
+      "General recollement for sutured ring Gestalten"
+    ],
+    [
+      "def:Homologically_Trivial_Ring_Gestalt",
+      "homologically-trivial-ring-gestalt",
+      "Homologically trivial ring Gestalten"
+    ],
+    [
+      "def:Stable_Ring_Gestalt",
+      "stable-ring-gestalt",
+      "Stable ring Gestalten"
+    ],
+    [
+      "prop:Homologically_Trivial_Stable_Motivic_Axioms",
+      "homologically-trivial-stable-motivic-axioms",
+      "The motivic axioms for stable homologically trivial ring Gestalten"
+    ],
+    [
+      "def:Weakly_Suave_Ring_Gestalt",
+      "weakly-suave-ring-gestalt",
+      "Weakly suave ring Gestalten"
+    ],
+    [
+      "def:Smooth_Ring_Gestalt",
+      "smooth-ring-gestalt",
+      "Smooth ring Gestalten"
+    ],
+    [
+      "prop:Aoki_Weakly_Suave_Stable_Smooth",
+      "aoki-weakly-suave-stable-smooth",
+      "Smoothness for weakly suave stable ring Gestalten"
+    ],
+    [
+      "thm:Aoki_Ring_Gestalt_Universality",
+      "aoki-ring-gestalt-universality",
+      "Universality of the motivic ring Gestalt"
+    ],
+    [
+      "cor:Motivic_Gestalt_Represents_Ring_Gestalten",
+      "motivic-gestalt-represents-ring-gestalten",
+      "Ring Gestalten represented by the motivic Gestalt"
+    ],
+    [
+      "ex:Fourier_Circle",
+      "fourier-circle",
+      "Fourier series on the circle"
+    ],
+    [
+      "ex:Gm_Fourier",
+      "gm-fourier",
+      "Fourier duality for the multiplicative group"
+    ],
+    [
+      "ex:Cartier_Finite_Flat",
+      "cartier-finite-flat",
+      "Cartier duality for finite flat groups"
+    ],
+    [
+      "ex:Mukai",
+      "mukai",
+      "Mukai’s Fourier transform"
+    ],
+    [
+      "warn:Breen",
+      "breen",
+      "Breen’s example"
+    ],
+    [
+      "ex:Deligne_Fourier",
+      "deligne-fourier",
+      "Deligne’s Fourier transform"
+    ],
+    [
+      "ex:D_Modules_Fourier",
+      "d-modules-fourier",
+      "The Fourier transform for D-modules"
+    ],
+    [
+      "rem:More_Fourier_Examples",
+      "more-fourier-examples",
+      "Further examples of Fourier duality"
+    ],
+    [
+      "rem:Compact_Sheaves_Of_Spectra",
+      "compact-sheaves-of-spectra",
+      "Compact sheaves of spectra"
+    ],
+    [
+      "con:GL1",
+      "gl1",
+      "The spectrum of units"
+    ],
+    [
+      "thm:Cartier_Duality",
+      "cartier-duality",
+      "Cartier duality"
+    ],
+    [
+      "rem:Examples_Of_Cartier_Duality",
+      "examples-of-cartier-duality",
+      "Examples of Cartier duality"
+    ],
+    [
+      "rem:The_Evaluation_Pairing_For_Cartier_Duality",
+      "the-evaluation-pairing-for-cartier-duality",
+      "The evaluation pairing for Cartier duality"
+    ],
+    [
+      "cor:Cartier_Biduality",
+      "cartier-biduality",
+      "Cartier biduality"
+    ],
+    [
+      "ex:Product_Sum_Fp",
+      "product-sum-fp",
+      "Products and sums over a finite field"
+    ],
+    [
+      "thm:Internal_Hom_GL1",
+      "internal-hom-gl1",
+      "Internal hom into the spectrum of units"
+    ],
+    [
+      "con:Suave_Dualizing_Symmetric_Monoidal",
+      "suave-dualizing-symmetric-monoidal",
+      "The symmetric monoidal dualizing functor"
+    ],
+    [
+      "prop:Cartier_Dual_Suave_Group",
+      "cartier-dual-suave-group",
+      "The Cartier dual of a suave group"
+    ],
+    [
+      "ex:Z_Gm_Cartier",
+      "z-gm-cartier",
+      "Cartier duality for the integers and the multiplicative group"
+    ],
+    [
+      "ex:Finite_Flat_Cartier",
+      "finite-flat-cartier",
+      "Recovering the classical finite flat Cartier dual"
+    ],
+    [
+      "ex:GL1_Global_Sections",
+      "gl1-global-sections",
+      "Global sections of the spectrum of units"
+    ],
+    [
+      "cor:GL1_Brown_Comenetz",
+      "gl1-brown-comenetz",
+      "The internal Brown–Comenetz dual"
+    ],
+    [
+      "ex:Motivic_Deligne",
+      "motivic-deligne",
+      "Motivic transmutation of Deligne’s example"
+    ],
+    [
+      "prop:Motivic_Fourier_Local",
+      "motivic-fourier-local",
+      "Local motivic Fourier self-duality"
+    ],
+    [
+      "def:GL1_A1_Levels",
+      "gl1-a1-levels",
+      "Levels of the spectrum of units and the affine line"
+    ],
+    [
+      "lem:Loops_GL1_Levels",
+      "loops-gl1-levels",
+      "Looping the levels of the spectrum of units"
+    ],
+    [
+      "thm:Cartier_Key_Computation",
+      "cartier-key-computation",
+      "The evaluation pairing in Cartier duality"
+    ],
+    [
+      "rem:Suave_Dualizing_Monoidal",
+      "suave-dualizing-monoidal",
+      "Monoidality of the dualizing construction"
+    ],
+    [
+      "def:Internal_Hom_GL1",
+      "internal-hom-gl1-def",
+      "Internal characters"
+    ],
+    [
+      "cor:Eventually_Suave_Dual",
+      "eventually-suave-dual",
+      "The dual of an eventually suave group"
+    ],
+    [
+      "thm:Iterated_Affinization",
+      "iterated-affinization",
+      "Iterated affinization"
+    ],
+    [
+      "lem:Affinization_Loop",
+      "affinization-loop",
+      "The affinization of a loop group"
+    ],
+    [
+      "prop:Zero_Section_Prim",
+      "zero-section-prim",
+      "Primness of the zero section"
+    ],
+    [
+      "cor:Dual_Is_Proper",
+      "dual-is-proper",
+      "Properness of the dual"
+    ],
+    [
+      "prop:Dual_Is_Etale",
+      "dual-is-etale",
+      "Étaleness of the dual"
+    ],
+    [
+      "lem:Kappa_Compact_Algebra_Iff_Module",
+      "kappa-compact-algebra-iff-module",
+      "Compactness of algebras and underlying modules"
+    ],
+    [
+      "lem:Kappa_Compact_Modules_Change_Of_Scalars",
+      "kappa-compact-modules-change-of-scalars",
+      "Compact modules under change of scalars"
+    ],
+    [
+      "cor:Restriction_Kappa_Compact_Algebra_Preserves_Compacts",
+      "restriction-kappa-compact-algebra-preserves-compacts",
+      "Restriction along compact algebras preserves compact objects"
+    ],
+    [
+      "lem:Kappa_Compact_Algebra_Closure_Properties",
+      "kappa-compact-algebra-closure-properties",
+      "Closure properties of compact algebras"
+    ],
+    [
+      "lem:Kappa_Compact_Algebra_Section",
+      "kappa-compact-algebra-section",
+      "Sections of compact algebras"
+    ],
+    [
+      "lem:Finite_Limits_Kappa_Coproducts_Representables",
+      "finite-limits-kappa-coproducts-representables",
+      "Finite limits of small coproducts of representables"
+    ],
+    [
+      "lem:Ex_Infinity_Countable_Control",
+      "ex-infinity-countable-control",
+      "Countable control of the Ex∞ construction"
+    ],
+    [
+      "prop:Two_Sided_Bar_Relation_Object",
+      "two-sided-bar-relation-object",
+      "The relation object in the two-sided bar construction"
+    ],
+    [
+      "cor:Relation_Object_Kappa_Small_Colimit",
+      "relation-object-kappa-small-colimit",
+      "The relation object as a small colimit"
+    ],
+    [
+      "prop:Kappa_Compact_Presheaves_Finite_Limits",
+      "kappa-compact-presheaves-finite-limits",
+      "Finite limits of compact presheaves"
+    ],
+    [
+      "lem:Compact_Finite_Limits_Localization",
+      "compact-finite-limits-localization",
+      "Compact objects under left exact localization"
+    ],
+    [
+      "lem:Kappa_Compact_Covering_Sieves_Filtered_Colimits",
+      "kappa-compact-covering-sieves-filtered-colimits",
+      "Compact covering sieves and filtered colimits"
+    ],
+    [
+      "cor:Kappa_Compact_Sheaves_Finite_Limits",
+      "kappa-compact-sheaves-finite-limits",
+      "Finite limits of compact sheaves"
+    ],
+    [
+      "def:Closed_Under_Base_Change",
+      "closed-under-base-change",
+      "Stability under base change"
+    ],
+    [
+      "con:Span_Category",
+      "span-category",
+      "The span category"
+    ],
+    [
+      "rmk:Span_Coherence",
+      "span-coherence",
+      "Coherence in the span construction"
+    ],
+    [
+      "con:Monoidal_Span",
+      "monoidal-span",
+      "The symmetric monoidal span category"
+    ],
+    [
+      "def:Three_Functor_Formalism",
+      "three-functor-formalism",
+      "Three-functor formalisms"
+    ],
+    [
+      "disc:Six_Operations",
+      "six-operations",
+      "The six operations"
+    ],
+    [
+      "def:Six_Functor_Formalism",
+      "six-functor-formalism",
+      "Six-functor formalisms"
+    ],
+    [
+      "rmk:Presentable_Targets",
+      "presentable-targets",
+      "Presentable targets"
+    ],
+    [
+      "def:Beck_Chevalley",
+      "beck-chevalley",
+      "The Beck–Chevalley condition"
+    ],
+    [
+      "def:Projection_Formula",
+      "projection-formula",
+      "The projection formula"
+    ],
+    [
+      "thm:Construction_6FF",
+      "construction-6ff",
+      "Constructing six-functor formalisms"
+    ],
+    [
+      "con:Span_2_Category",
+      "span-2-category",
+      "The 2-category of spans"
+    ],
+    [
+      "def:Biadjointable_Functor",
+      "biadjointable-functor",
+      "Biadjointable functors"
+    ],
+    [
+      "thm:Span_2_Universal",
+      "span-2-universal",
+      "The universal property of the 2-category of spans"
+    ],
+    [
+      "con:Endo_Unit",
+      "endo-unit",
+      "Endomorphisms of the unit"
+    ],
+    [
+      "def:Cohomologically_Smooth",
+      "cohomologically-smooth",
+      "Cohomologically smooth maps"
+    ],
+    [
+      "def:Kernel_2_Category",
+      "kernel-2-category",
+      "The 2-category of kernels"
+    ],
+    [
+      "thm:Smoothness_Via_Kernels",
+      "smoothness-via-kernels",
+      "Smoothness via kernels"
+    ],
+    [
+      "def:Suave_Prim_Objects",
+      "suave-prim-objects",
+      "Suave and prim objects"
+    ],
+    [
+      "prop:Reflexive_Duality",
+      "reflexive-duality",
+      "Reflexive duality"
+    ],
+    [
+      "def:Suave_Prim_Morphisms",
+      "suave-prim-morphisms",
+      "Suave and prim morphisms"
+    ],
+    [
+      "rmk:Suave_Vs_Smooth",
+      "suave-vs-smooth",
+      "Suaveness and smoothness"
+    ],
+    [
+      "obs:Invertible_Vs_Dualizable",
+      "invertible-vs-dualizable",
+      "Invertibility and dualizability"
+    ],
+    [
+      "lem:Suave_Prim_Base_Change",
+      "suave-prim-base-change",
+      "Base change for suave and prim morphisms"
+    ],
+    [
+      "def:Cohomologically_Etale_Proper",
+      "cohomologically-etale-proper",
+      "Cohomologically étale and proper maps"
+    ],
+    [
+      "prop:Etale_Proper_Equivalence",
+      "etale-proper-equivalence",
+      "Characterizing étaleness and properness"
+    ],
+    [
+      "thm:Slicewise_Reconstruction",
+      "slicewise-reconstruction",
+      "Slicewise reconstruction"
+    ],
+    [
+      "cor:Slicewise_Reconstruction_Monoidal",
+      "slicewise-reconstruction-monoidal",
+      "Symmetric monoidal slicewise reconstruction"
+    ]
+  ],
+  "fragments": {
+    "thm:Embeddings_CAlg(C)_Into_CAlg(Mod_C)": "thm:Embeddings_CAlg_C_Into_CAlg_Mod_C",
+    "eq:Structure_Maps_St(A)": "eq:Structure_Maps_St_A",
+    "nota:(A/A)_n": "nota:Relative_Algebra_Of_The_Base",
+    "obs:U^A_m_Preserves_Unit": "obs:U_A_m_Preserves_Unit"
+  }
+}

@@ -72,6 +72,18 @@ maxbibnames=99
 \addbibresource{C:/Users/LocalAdmin/OneDrive/Documenten OneDrive/A - Regensburg/Research and notes/Main_Bibliography.bib}
 %\addbibresource{Bibliography.bib}
 
+% Cross-work citations use the numbering of the saved Animarium edition.
+\newcommand{\DeclareLibraryReference}[4]{%
+  \expandafter\newcommand\csname libref@#1\endcsname{%
+    \nocite{#3}\href{https://animarium.org/tag/#1/}{[#2, #4, Tag~#1]}}}
+\DeclareRobustCommand{\libref}[1]{%
+  \ifcsname libref@#1\endcsname
+    \csname libref@#1\endcsname
+  \else
+    \PackageError{libref}{Unknown Animarium tag '#1'}{Refresh library-references.tex.}%
+  \fi}
+\input{library-references}
+
 % === Optional Settings (uncomment if needed) ===
 % \setcounter{secnumdepth}{2}
 % \setcounter{tocdepth}{2}

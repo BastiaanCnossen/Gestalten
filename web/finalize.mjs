@@ -1,0 +1,91 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {validateReaderShell} from '../../../Animarium/publication/reader-shell-v1/install.mjs';
+import crypto from 'node:crypto';
+
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const output=path.resolve(process.argv[2] || path.join(root,'output/web'));
+const inventory=JSON.parse(fs.readFileSync(path.join(root,'tmp/web/inventory.json'),'utf8'));
+const book=JSON.parse(fs.readFileSync(path.join(root,'web/book.json'),'utf8'));
+
+const diagrams=JSON.parse(fs.readFileSync(path.join(root,'tmp/web/diagrams/pages.json'),'utf8'));
+const sizes=new Map();
+fs.mkdirSync(path.join(output,'_assets/diagrams'),{recursive:true});
+for (const [index,key] of diagrams.entries()) {
+  const name='tikzcd-'+key;
+  const file=path.join(root,'tmp/web/diagrams','page-'+String(index+1).padStart(String(diagrams.length).length,'0')+'.svg');
+  const svg=fs.readFileSync(file,'utf8');
+  const dimension=key=>{
+    const match=svg.match(new RegExp(`\\b${key}=['"]([\\d.]+)(pt|px)?['"]`));
+    if (!match) throw new Error(`Missing ${key} on ${name}`);
+    return Math.round(Number(match[1])*(match[2]==='pt'?4/3:1));
+  };
+  sizes.set(`${name}.svg`,{width:dimension('width'),height:dimension('height')});
+  fs.copyFileSync(file,path.join(output,'_assets/diagrams',`${name}.svg`));
+}
+const pages=[];
+function visit(directory) {
+  for (const item of fs.readdirSync(directory,{withFileTypes:true})) {
+    const file=path.join(directory,item.name);
+    if (item.isDirectory() && !item.name.startsWith('_')) visit(file);
+    else if (item.name==='index.html') pages.push(file);
+  }
+}
+visit(output);
+const contract=JSON.parse(fs.readFileSync(path.join(output,'_meta/public-contract.json'),'utf8'));
+const expectedPages=new Set(contract.Routes.map(route=>path.resolve(output,`.${route.Path}`,'index.html')));
+if (pages.length!==expectedPages.size || pages.some(page=>!expectedPages.has(page))) throw new Error('Generated pages do not exactly match the public contract; remove obsolete generated pages explicitly.');
+for (const file of pages) {
+  let html=fs.readFileSync(file,'utf8');
+  html=html.replace(/<img\b[^>]*>/g,tag=>{
+    const name=tag.match(/src="[^\"]*\/(tikzcd-[^\"]+\.svg)"/)?.[1];
+    if (!name || !sizes.has(name)) throw new Error(`Unexpected/missing diagram ${tag}`);
+    const {width,height}=sizes.get(name);
+    return tag.replace(/\s(?:width|height|style)="[^\"]*"/g,'').replace(/>$/,` width="${width}" height="${height}" style="width:${width}px">`);
+  });
+  fs.writeFileSync(file,html);
+}
+const pageHtml = new Map(pages.map(file=>[file,fs.readFileSync(file,'utf8')]));
+let links=0;
+for (const file of pages) {
+  const html=fs.readFileSync(file,'utf8');
+  if (/\\HCode|\\qedhere(?![A-Za-z])|diagram-source|proof-owner|source-table-(?:start|end|cell)|\?\?/.test(html.slice(html.indexOf('<body')))) throw new Error(`Conversion residue on ${file}`);
+  if (!html.includes('name="description"')) throw new Error(`Missing description: ${file}`);
+  for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    if (/^(?:https?:|mailto:|data:)/.test(match[1])) continue;
+    // The collection page belongs to the Animarium, outside this bundle.
+    if(match[1]===book.collectionPage)continue;
+    const [url,fragment]=match[1].split('#');
+    const target=path.resolve(path.dirname(file),decodeURIComponent(url || 'index.html'));
+    if (!fs.existsSync(target)) throw new Error(`Broken asset/link ${match[1]} in ${file}`);
+    if (fragment && target.endsWith('.html')) {
+      const text=pageHtml.get(target)??fs.readFileSync(target,'utf8');
+      if (!text.includes(`id="${decodeURIComponent(fragment)}"`) && !text.includes(`id='${decodeURIComponent(fragment)}'`)) throw new Error(`Broken fragment ${match[1]} on ${file}`);
+    }
+    links++;
+  }
+}
+validateReaderShell(output);
+const counts={frontmatter:(inventory.frontMatter||[]).length,chapter:inventory.chapters.length,section:inventory.chapters.flatMap(chapter=>chapter.sections).length,entry:inventory.entries.length};
+for(const [kind,count] of Object.entries(counts))if(contract.Routes.filter(route=>route.Kind===kind).length!==count)throw new Error(`Incomplete ${kind} coverage`);
+const proofCount=inventory.chapters.flatMap(chapter=>chapter.proofs).length;
+for(const chapter of inventory.chapters){
+  const rendered=fs.readFileSync(path.join(output,'chapter',chapter.id,'index.html'),'utf8')+chapter.sections.map(section=>fs.readFileSync(path.join(output,'section',chapter.id,section.id,'index.html'),'utf8')).join('');
+  if((rendered.match(/<details class="proof"/g)||[]).length!==chapter.proofs.length)throw new Error(`Proof count differs in ${chapter.id}`);
+
+}
+for (const entry of inventory.entries) {
+  const html=fs.readFileSync(path.join(output,'entry',entry.id,'index.html'),'utf8');
+  const expected=inventory.proofBlocks[entry.label]?.length??0;
+  if ((html.match(/<details class="proof"/g)||[]).length!==expected || !html.includes('id="'+(book.fragments[entry.label]??entry.label)+'"')) throw Error('Entry label or proof mismatch for '+entry.label);
+}
+for (const key of ['prop:Cartier_Dual_Suave_Group','prop:Motivic_Fourier_Local','prop:Kunneth_Aleph1_Compact','thm:Cartier_Duality']) {
+  if (inventory.proofBlocks[key]?.length!==1) throw Error('Missing proof of '+key);
+}
+const sources={};
+for(const name of [book.root,'preamble.tex','book.cls','library-references.tex','web/book.json','web/diagram-descriptions.json'])sources[name]=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex');
+fs.writeFileSync(path.join(output,'_meta/source-build.json'),JSON.stringify({SchemaVersion:1,Sources:sources},null,2));
+fs.writeFileSync(path.join(output,'_meta/pilot-validation.json'),JSON.stringify({pages:pages.length,chapters:counts.chapter,sections:counts.section,entries:counts.entry,proofs:proofCount,diagrams:diagrams.length,checkedLinks:links,},null,2));
+console.log(`Validated ${pages.length} pages, ${proofCount} proofs, ${diagrams.length} diagrams and ${links} local links.`);

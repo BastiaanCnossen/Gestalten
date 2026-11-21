@@ -20,3 +20,6 @@ Zariski/
 .obsidian/
 CLAUDE.md
 AGENTS.md
+/tmp/
+/output/
+!/web/*.json
