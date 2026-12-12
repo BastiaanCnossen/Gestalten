@@ -22,6 +22,7 @@
       "id": "presentable-categories",
       "label": "chap:Presentable_Categories",
       "title": "Presentable categories",
+      "description": "Presentable categories, tensor products in Prᴸ, linear presentable categories, and Stefanich rings.",
       "appendix": false,
       "sections": [
         [
@@ -55,6 +56,7 @@
       "id": "quasicoherent-sheaves-of-higher-categories-i",
       "label": "chap:QCoh_I",
       "title": "Quasicoherent sheaves of higher categories I",
+      "description": "Affine Stefanich rings, extension and restriction of scalars, and the construction of a six-functor formalism.",
       "appendix": false,
       "sections": [
         [
@@ -83,6 +85,7 @@
       "id": "descent-for-quasicoherent-sheaves",
       "label": "chap:Descent_QCoh",
       "title": "Descent for quasicoherent sheaves",
+      "description": "Hyperdescent for quasicoherent sheaves, by induction on n with a reduction to the countably presented case.",
       "appendix": false,
       "sections": [
         [
@@ -111,6 +114,7 @@
       "id": "quasicoherent-sheaves-of-higher-categories-ii",
       "label": "chap:QCoh_II",
       "title": "Quasicoherent sheaves of higher categories II",
+      "description": "Bi-countably presented maps, a six-functor formalism for nPr, the Künneth formula, and the structure sheaf functor.",
       "appendix": false,
       "sections": [
         [
@@ -144,6 +148,7 @@
       "id": "stefanich-rings",
       "label": "chap:Stefanich_Rings",
       "title": "Stefanich rings",
+      "description": "Internal Stefanich rings, shifting, spectrification, and colimits and tensor products of Stefanich rings.",
       "appendix": false,
       "sections": [
         [
@@ -172,6 +177,7 @@
       "id": "affine-proper-and-etale-maps-of-stefanich-rings",
       "label": "chap:Properties_Of_Maps",
       "title": "Affine, proper and étale maps of Stefanich rings",
+      "description": "Affine, prim, proper, suave, and étale maps of Stefanich rings, and ambidexterity.",
       "appendix": false,
       "sections": [
         [
@@ -215,6 +221,7 @@
       "id": "gestalten",
       "label": "chap:Gestalten",
       "title": "Gestalten",
+      "description": "Countably toposic categories, the topos of étale algebras, and the definition of Gestalten.",
       "appendix": false,
       "sections": [
         [
@@ -243,6 +250,7 @@
       "id": "injections-and-surjections-of-gestalten",
       "label": "chap:Injections_Surjections_Gestalten",
       "title": "Injections and surjections of Gestalten",
+      "description": "Injections, complements, and surjections of Gestalten, and descendability.",
       "appendix": false,
       "sections": [
         [
@@ -271,6 +279,7 @@
       "id": "affine-and-coaffine-maps-of-gestalten",
       "label": "chap:Affine_Coaffine_Maps_Gestalten",
       "title": "Affine and coaffine maps of Gestalten",
+      "description": "The affine–coaffine factorization system and its relation to diagonals.",
       "appendix": false,
       "sections": [
         [
@@ -289,6 +298,7 @@
       "id": "examples-of-gestalten",
       "label": "chap:Examples",
       "title": "Examples of Gestalten",
+      "description": "Basic examples, and examples from algebraic geometry and from condensed and analytic mathematics.",
       "appendix": false,
       "sections": [
         [
@@ -312,6 +322,7 @@
       "id": "six-functor-formalisms-and-gestalten",
       "label": "chap:Transmutations",
       "title": "Six-functor formalisms and Gestalten",
+      "description": "The category of kernels, transmutation, and a six-functor formalism on Gestalten and stacks.",
       "appendix": false,
       "sections": [
         [
@@ -345,6 +356,7 @@
       "id": "universality-of-the-motivic-gestalt",
       "label": "chap:SH",
       "title": "Universality of the motivic Gestalt",
+      "description": "Motivic spectra, 2-affineness of the motivic Gestalt, its universal property, and ring Gestalten.",
       "appendix": false,
       "sections": [
         [
@@ -373,6 +385,7 @@
       "id": "cartier-duality",
       "label": "chap:Cartier_Duality",
       "title": "Cartier duality",
+      "description": "Fourier isomorphisms, Cartier duality for Gestalten, Brown–Comenetz duality, and the motivic Fourier transform.",
       "appendix": false,
       "sections": [
         [
@@ -406,6 +419,7 @@
       "id": "the-proof-of-cartier-duality",
       "label": "chap:Cartier_Duality_Proof",
       "title": "The proof of Cartier duality",
+      "description": "The key computation behind Cartier duality and the rest of its proof.",
       "appendix": false,
       "sections": [
         [
@@ -429,6 +443,7 @@
       "id": "aleph-one-compact-objects",
       "label": "chap:Compact_Objects",
       "title": "ℵ₁-compact objects",
+      "description": "ℵ₁-compact algebras and modules, and compact objects in sheaf categories.",
       "appendix": true,
       "sections": [
         [
@@ -447,6 +462,7 @@
       "id": "six-functor-formalisms",
       "label": "chap:Six_Functor_Formalisms",
       "title": "Six-functor formalisms",
+      "description": "Span categories, the construction of six-functor formalisms, a 2-categorical enhancement, and geometric properties of morphisms.",
       "appendix": true,
       "sections": [
         [
