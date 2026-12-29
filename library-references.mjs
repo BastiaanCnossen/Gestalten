@@ -7,6 +7,7 @@ const [mode, animarium = path.resolve(project, "../../Animarium")] = process.arg
 if (!["--check", "--refresh"].includes(mode)) throw new Error("Use --check or --refresh [ANIMARIUM_ROOT].");
 
 const works = new Map([
+  ["efimov-k-theory", ["EKT", "Cnossen_Efimov_K_Theory"]],
   ["topos-theory", ["Topos", "Hoyois_Cnossen_Lectures_Topos"]],
   ["stable-homotopy-higher-algebra", ["SHT", "Cnossen_StableHomotopy"]],
   ["synthetic-category-theory", ["SCT", "CCW_SCT"]],

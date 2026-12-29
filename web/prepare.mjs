@@ -101,7 +101,7 @@ function render(sourceText, inline=false) {
       }).join(', ');continue;}
       if(command==='libref'){
         const tag=arg(),ref=references.get(tag);if(!ref)throw Error('Unknown library reference '+tag);
-        para+='<a href="https://animarium.org/tag/'+tag+'/">['+esc(ref[2]+', '+ref[4])+', Tag '+tag+']</a>';continue;
+        para+='<a href="https://animarium.org/tag/'+tag+'/">['+esc(ref[2]+', '+ref[4])+']</a>';continue;
       }
       if(['cite','citep','citet'].includes(command)){
         const notes=[];while(sourceText[pos]==='[')notes.push(render(optional(),true));

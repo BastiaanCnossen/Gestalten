@@ -75,7 +75,7 @@ maxbibnames=99
 % Cross-work citations use the numbering of the saved Animarium edition.
 \newcommand{\DeclareLibraryReference}[4]{%
   \expandafter\newcommand\csname libref@#1\endcsname{%
-    \nocite{#3}\href{https://animarium.org/tag/#1/}{[#2, #4, Tag~#1]}}}
+    \nocite{#3}\href{https://animarium.org/tag/#1/}{[#2, #4]}}}
 \DeclareRobustCommand{\libref}[1]{%
   \ifcsname libref@#1\endcsname
     \csname libref@#1\endcsname
