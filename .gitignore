@@ -13,9 +13,12 @@
 *.out
 *.json
 Talks/
-Notes/
+/Notes/*
+!/Notes/*.md
 Literature/
-Zariski/
+/Zariski/*
+!/Zariski/*.tex
+!/Zariski/*.md
 .claude/
 .obsidian/
 CLAUDE.md

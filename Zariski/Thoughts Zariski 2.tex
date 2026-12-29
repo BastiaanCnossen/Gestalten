@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{xcolor}
+\definecolor{linkblue}{rgb}{0.05,0.05,0.55}
+\usepackage[colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+% ---- Macros matching the conventions of the Gestalten notes ----
+\newcommand{\An}{\mathrm{An}}
+\newcommand{\CAlg}{\mathrm{CAlg}}
+\newcommand{\StRing}{\mathrm{StRing}}
+\newcommand{\Gest}{\mathrm{Gest}}
+\newcommand{\Ring}{\mathrm{Ring}}
+\newcommand{\Shv}{\mathrm{Shv}}
+\newcommand{\PSh}{\mathrm{PSh}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\Pro}{\mathrm{Pro}}
+\newcommand{\Fun}{\mathrm{Fun}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\LTop}{{}^{\mathrm{L}}\mathrm{Top}}
+\newcommand{\catop}{^{\mathrm{op}}}
+\newcommand{\lex}{\mathrm{lex}}
+\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\Gg}{\mathcal{G}}
+\newcommand{\Oo}{\mathcal{O}}
+\newcommand{\Xx}{\mathcal{X}}
+\newcommand{\Yy}{\mathcal{Y}}
+\newcommand{\Kk}{\mathcal{K}}
+\newcommand{\iso}{\xrightarrow{\smash{\raisebox{-0.5ex}{$\scriptstyle\sim$}}}}
+\DeclareMathOperator{\colim}{colim}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{observation}[definition]{Observation}
+\newtheorem{discussion}[definition]{Discussion}
+\newtheorem{question}[definition]{Question}
+\newtheorem{expectation}[definition]{Expectation}
+\newtheorem{warning}[definition]{Warning}
+
+\title{Toward Lurie geometries at $\aleph_1$\\[1ex]
+\large Thoughts Zariski 2}
+\author{}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\paragraph{Indexing update.}
+This note predates the correction of the higher-ring numbering in
+\texttt{Gestalten Notes.tex}. Its index $n$ is the affine height. In the
+current ring-height convention, every occurrence of $\Ring_n(A)$,
+$\Gg^{\mathrm{Zar}}_n(A)$, and $\tau_n$ should be read as
+$\Ring_{n+1}(A)$, $\Gg^{\mathrm{geom}}_{n+1}(A)$, and
+$\tau_{n+1}^{\mathrm{geom}}$, respectively. The mathematical questions about
+$\aleph_1$-structured spectra are unchanged.
+
+\paragraph{Size update.}
+Let $K = \Ring_{n+1}(A)^{\aleph_1}$. Since
+$\Ring_{n+1}(A) \simeq \Ind_{\aleph_1}(K)$ and every $\aleph_1$-filtered
+diagram is filtered, there is a canonical fully faithful inclusion
+\[
+	\iota\colon \Ring_{n+1}(A) \simeq \Ind_{\aleph_1}(K)
+	\hookrightarrow \Ind_{\omega}(K)
+\]
+with a realization left adjoint $L$. Thus ordinary DAG~V does assign a
+canonical \emph{formal} Lurie spectrum to every genuine internal ring. The
+issue studied in this note is sharper: Lurie's structures and global sections
+take values in $\Ind_{\omega}(K)$ and do not impose the countable-colimit
+relations defining the image of $\iota$. In particular, $L$ is not known to
+be left exact, so the formal Lurie adjunction does not automatically descend
+to a spectrum--global-sections adjunction valued in genuine internal rings.
+For a compact represented ring, including $\PrL_{\mathrm{st}}$, the
+pro-admissible site is already the ordinary localization site, so its
+underlying Lurie topos is unaffected by this distinction.
+
+\noindent
+These are working notes continuing \emph{Thoughts Zariski.md}, following the addition of the appendix ``Higher Zariski geometry of Gestalten'' (\texttt{chap:Zariski\_Gestalten}) to the seminar notes. References of the form \texttt{thm:...} are to labels in the seminar notes; [ABCSS] is \emph{Higher Zariski geometry}; [DAG~V] is Lurie's \emph{Derived algebraic geometry V: structured spaces}.
+
+\medskip
+\noindent
+\textbf{The question.} Lurie's notion of geometry is intrinsically about $\omega$-compact objects: the category of ``algebras'' attached to a geometry $\Gg$ is $\Ind_{\omega}(\Gg\catop)$, and all sheaves of algebras on structured topoi are valued in $\Ind_{\omega}(\Gg\catop)$. The Gestalten formalism instead lives in the $\aleph_1$-compactly generated world: the algebras of interest are
+\[
+	\Ring_n(A) = \CAlg(A_{n+1}) \simeq \Ind_{\aleph_1}\bigl(\Ring_n(A)^{\aleph_1}\bigr),
+\]
+and running Lurie's machinery on the site $\Cc_n(A) = (\Ring_n(A)^{\aleph_1})\catop$ produces sheaves valued in the wrong category: $\Ind_{\omega}(\Ring_n(A)^{\aleph_1})$ rather than $\Ring_n(A)$. The failure mode throughout is \emph{leakage from $\Ind_{\aleph_1}$ into $\Ind_{\omega}$}: constructions which only preserve finite limits cannot tell a formal countable colimit of countably presented algebras from its realization. The questions are: (1)~is there a natural $\aleph_1$-extension of the notion of geometry, and (2)~an analogue of the theory of $\Gg$-structures, given that inverse images of geometric morphisms preserve finite but not countable limits?
+
+\section{Where finiteness enters Lurie's framework}
+
+Finiteness is used at three independent points, and it is worth separating them because they fail differently at $\aleph_1$.
+
+\begin{enumerate}
+	\item \emph{Objects.} Algebras are $\Ind_{\omega}(\Gg\catop) = \Fun^{\lex}(\Gg,\An)$; a $\Gg$-structure on a topos $\Xx$ is a left exact $\Oo\colon \Gg \to \Xx$ sending admissible covers to effective epimorphisms; and the basic dictionary is
+	\[
+		\Fun^{\lex}(\Gg,\Xx) \simeq \Shv\bigl(\Xx;\ \Ind_{\omega}(\Gg\catop)\bigr).
+	\]
+	\item \emph{Functoriality.} Inverse images of geometric morphisms are \emph{exactly} the left exact cocontinuous functors. Hence structures push forward along every $f^*$, making $\LTop(\Gg) \to \LTop$ a cocartesian fibration; this is the engine behind relative spectra ([DAG~V, 2.1.1]).
+	\item \emph{Constructions.} Sheafification is left exact, so the tautological presheaf on the pro-admissible site sheafifies to a $\Gg$-structure on $\Spec X$; and stalks are $\omega$-filtered colimits, so locality admits pointwise tests.
+\end{enumerate}
+
+Replacing $\omega$ by $\aleph_1$ breaks (2) and (3) at the same spot: inverse images, sheafification, and stalk functors preserve finite limits but not countable ones.
+
+\section{The fixed-topos theory is formal}
+
+\begin{definition}\label[definition]{def:aleph1_geometry}
+	An \emph{$\aleph_1$-geometry} is a small category $\Gg$ with countable limits (idempotent completeness is then automatic), together with an admissibility structure and a Grothendieck topology generated by admissible morphisms, exactly as in [DAG~V]. For a topos $\Xx$, an \emph{$\aleph_1$-structure} is a countable-limit-preserving functor $\Oo\colon \Gg \to \Xx$ sending admissible covers to effective epimorphisms; local morphisms of structures are defined by the same cartesian-square condition as in [DAG~V].
+\end{definition}
+
+For a \emph{fixed} topos everything ports verbatim. Since limits commute with limits, Lurie's adjoint-juggling identification goes through unchanged:
+\[
+	\Fun^{\aleph_1\text{-}\lex}(\Gg,\Xx)
+	\;\simeq\;
+	\Fun^{\mathrm{R}}\bigl(\Xx\catop, \Fun^{\aleph_1\text{-}\lex}(\Gg,\An)\bigr)
+	\;\simeq\;
+	\Shv\bigl(\Xx;\ \Ind_{\aleph_1}(\Gg\catop)\bigr),
+\]
+which for $\Gg = \Cc_n(A)$ is exactly the desideratum: sheaves valued in $\Ring_n(A)$ itself. The locality condition on morphisms is limit-free and needs no change. The abstract reason the fixed-topos part is insensitive to the cardinal is the numerology ``$\kappa$-filtered colimits commute with $\kappa$-small limits'', which enters identically at $\omega$ and at $\aleph_1$.
+
+\section{Functoriality: replace topoi by countably toposic categories}
+
+The correct ambient $2$-category for the $\aleph_1$-theory should not be $\LTop$. The seminar notes have already isolated the replacement: \emph{countably toposic categories}, with morphisms preserving finite limits and countable colimits --- the morphism type appearing in \texttt{cor:StRing\_Functor\_Properties} (``all the properties of a morphism of topoi, except restricted to countable colimits''). The countable Giraud axioms (\texttt{prop:Countably\_Toposic\_Characterization}) are precisely $\kappa$-pretopos axioms at $\kappa = \aleph_1$; the slogan is that Lurie's theory of $\Gg$-structures is topos-theoretic, while the $\aleph_1$-theory should be pretopos-theoretic.
+
+\begin{observation}\label[observation]{obs:pretopos_preserves_effepi}
+	Let $u^*\colon \Yy_1 \to \Yy_2$ preserve finite limits and countable colimits between countably toposic categories. Then $u^*$ preserves \v{C}ech nerves (finite limits) and their geometric realizations (countable colimits), hence preserves effective epimorphisms. Consequently the two conditions defining a structure other than $\aleph_1$-lexness --- finite-lexness and the covering condition --- are stable under composition with $u^*$. Moreover $\Ind_{\aleph_1}(u^*)$ is left exact (finite limits commute with $\aleph_1$-filtered colimits) and cocontinuous, so pretopos morphisms extend to genuine geometric morphisms; the countably toposic world embeds into $\LTop$ as a \emph{non-full} subcategory ($\aleph_1$-compactly generated topoi and core-preserving morphisms).
+\end{observation}
+
+What is lost relative to [DAG~V] is the cocartesian fibration: for a pretopos morphism $u^*$ (or a fortiori a general inverse image), $u^*\Oo$ need not be $\aleph_1$-lex, so structures do not push forward. The \emph{category} of structured objects --- pairs $(\Yy,\Oo)$ with $\Oo$ an $\aleph_1$-structure, morphisms given by $u^*$ together with a local comparison $u^*\Oo_1 \to \Oo_2$ --- is perfectly well defined; it just does not fiber over the base in Lurie's fashion. See \Cref{disc:right_adjoints_only} for why this is less damaging than it looks.
+
+\section{Residual subtleties}
+
+\begin{discussion}[Two-tier structures]\label[discussion]{disc:two_tier}
+	Call a finite-lex functor $\Oo\colon \Gg \to \Xx$ satisfying the covering condition a \emph{pre-structure}; these pull back along arbitrary inverse images. Every pre-structure determines an $\Ind_{\omega}(\Gg\catop)$-valued sheaf, hence a $\Ring_n(A)$-valued sheaf by postcomposition with the realization functor
+	\[
+		L\colon \Ind_{\omega}(\Gg\catop) \longrightarrow \Ind_{\aleph_1}(\Gg\catop) = \Ring_n(A),
+	\]
+	the left adjoint identifying formal countable colimits with actual ones. The $\aleph_1$-structures are the pre-structures for which this postcomposition loses nothing. Pullbacks of $\aleph_1$-structures are canonically pre-structures with a comparison map measuring the leakage.
+\end{discussion}
+
+\begin{question}\label[question]{quest:L_lex}
+	Is the realization $L\colon \Ind_{\omega}(\Gg\catop) \to \Ind_{\aleph_1}(\Gg\catop)$ left exact (for $\Gg = \Cc_n(A)$, or for a general $\aleph_1$-geometry)? This is the pivot: if $L$ is left exact, then the entire extended framework is literally Lurie's framework composed with $L$, the two notions of structure interchange painlessly, and both questions posed at the start have formal answers. I do not currently see an argument in either direction; this is the first thing to settle. (Preservation of finite products looks plausible via commutation of filtered colimits with finite products; pullbacks are the unclear case.)
+\end{question}
+
+\begin{discussion}[Stalks and points]\label[discussion]{disc:stalks}
+	Points of a topos are $\omega$-geometric, so the stalk of an $\aleph_1$-structure is only a pre-structure; concretely, the stalk of the Zariski structure sheaf is an $\omega$-filtered colimit of countably presented algebras, realized in $\Ring_n(A)$ via $L$. This is the mathematically correct object --- local rings \emph{are} filtered colimits of localizations --- so the right reaction is not to repair stalks but to formulate locality point-freely, which Lurie's definition already does. One should moreover not expect enough points: nothing like Deligne's theorem is in sight for countably toposic categories, so stalkwise criteria should be treated as theorems under hypotheses, never as definitions.
+\end{discussion}
+
+\section{The internal Zariski geometry sidesteps the danger points}
+
+The general problems above do not go away; the point of this section is that the internal Zariski geometry $\Gg^{\mathrm{Zar}}_n(A)$ of the appendix is engineered so that every place they would appear is occupied by a statement already proved. Two special features carry all the weight.
+
+\subsection{Subcanonicality is built into the cover definition}
+
+Lurie needs left exact sheafification to know that the sheafified tautological presheaf on the pro-admissible site is still a structure; at $\aleph_1$ that argument is unavailable. For $\Gg^{\mathrm{Zar}}_n(A)$ the issue does not arise: geometric covers are effective-descent families \emph{by definition}, so the tautological presheaf is already a sheaf (\texttt{thm:Zariski\_Covers\_And\_Descent}) and
+\[
+	\Gamma\bigl(\Spec R,\ \Oo_{\Spec R}\bigr) \simeq R
+\]
+holds on the nose, with no sheafification anywhere. Moreover $\Oo_{\Spec R}$ is $\aleph_1$-lex \emph{for free}: the affine embedding $\CAlg(A_{n+1}) \hookrightarrow \StRing_{A/}$ is a left adjoint, hence sends all countable colimits of algebras to limits of Gestalten. Note that this is a property of \emph{this} geometry: an $\aleph_1$-geometry whose covers were defined support-theoretically would genuinely need an $\aleph_1$-lex sheafification, with no fix in sight.
+
+For the structure sheaf on non-representable objects, the right Kan extension is controlled by the second special feature: the tautological functor is valued in \emph{\'etale} algebras (localizations are $n$-proper, hence $(n{+}1)$-\'etale; on the rigid site, $n$-\'etale), so \texttt{thm:Sheaf\_Valued\_In\_Etale} extends it to all $\aleph_1$-compact sheaves, still \'etale-valued and finite-colimit-preserving. The spectrum therefore exists unconditionally as a structured \emph{countably toposic category}
+\[
+	\Spec R \;=\; \Bigl(\Shv_{\tau_n}\bigl(\Cc_n(A)_{/R}\bigr)^{\aleph_1},\ \Oo_{\Spec R}\Bigr),
+\]
+which is the realization functor of the appendix (\texttt{disc:Realization\_Density}) in different packaging.
+
+\subsection{$\aleph_1$-lexness is only ever consumed through right adjoints}
+\label{disc:right_adjoints_only_sec}
+
+\begin{discussion}\label[discussion]{disc:right_adjoints_only}
+	Trace where $\aleph_1$-lexness of a structure is actually \emph{used} in a prospective fundamental adjunction $\Spec \dashv \Gamma$:
+	\begin{enumerate}
+		\item \emph{Global sections.} $\Gamma$ is computed by a direct image, i.e.\ a limit-preserving functor, so $\Gamma(\Oo_\Yy)$ of an $\aleph_1$-lex structure lands in $\Ring_n(A)$ --- never in $\Ind_{\omega}$.
+		\item \emph{Defining $\Spec$ on all of $\Ring_n(A)$.} This is where the $\aleph_1$-framework genuinely improves on [DAG~V]: Lurie's absolute spectrum is defined on $\Pro(\Gg)$, i.e.\ on \emph{formal} cofiltered limits, which is exactly the complaint about $\Ind_{\omega}$. An $\aleph_1$-lex structure $\Oo_\Yy$ admits a canonical $\aleph_1$-filtered-colimit-preserving extension to all of $\Ring_n(A)$, so mapping spaces out of $\Spec R$ can be evaluated on genuine internal $n$-rings; the adjunction cannot distinguish a formal countable colimit of compact algebras from its realization precisely because structures are $\aleph_1$-continuous. The leakage into $\Ind_{\omega}$ is blocked at the definition of the objects rather than repaired afterwards.
+		\item \emph{Morphisms.} A morphism $(\Xx,\Oo_\Xx) \to (\Yy,\Oo_\Yy)$ consists of $f^*$ plus a local comparison $f^*\Oo_\Xx \to \Oo_\Yy$. The source $f^*\Oo_\Xx$ is only a pre-structure, and that suffices: finite-lexness and the covering condition are preserved by any $f^*$ (\Cref{obs:pretopos_preserves_effepi}), and the locality condition is limit-free. Nowhere does the adjunction need $f^*\Oo$ to remain $\aleph_1$-lex.
+	\end{enumerate}
+	In short: $\aleph_1$-lexness is consumed exclusively through right-adjoint operations ($\Gamma$, extension along $\aleph_1$-filtered colimits), which preserve limits, and never through inverse images. What is genuinely lost is the cocartesian fibration --- relevant for relative spectra and gluing, not for the absolute affine adjunction.
+\end{discussion}
+
+\subsection{Assessment}
+
+\begin{expectation}\label[expectation]{exp:affine_adjunction}
+	For the internal Zariski geometry there should be a fundamental adjunction
+	\[
+		\Spec\colon \Ring_n(A) \rightleftarrows
+		\bigl\{\text{locally $\Gg^{\mathrm{Zar}}_n(A)$-structured countably toposic categories}\bigr\}\catop
+		\,\colon \Gamma,
+	\]
+	with $\Spec$ defined on genuine internal $n$-rings (not on $\Pro(\Cc_n(A))$), unit an isomorphism on the nose by subcanonicality, and with the structured objects also interpretable as $\aleph_1$-compactly generated structured topoi with core-preserving morphisms (\Cref{obs:pretopos_preserves_effepi}). This is an expectation, not a theorem: it requires redoing [DAG~V, \S2.2] in the countable-Giraud doctrine. The step needing genuine care is the heart of Lurie's 2.2.12: given a structured $(\Yy,\Oo_\Yy)$ and a point $R \to \Gamma(\Oo_\Yy)$, construct for each admissible localization $R \to S$ the locus in $\Yy$ where the point factors through $S$, and assemble these into a $\Yy$-valued point of the site. The construction uses finite limits, effective epimorphisms, and universality of countable colimits --- all available under the countable Giraud axioms --- but the coherence details are real work. \texttt{thm:Sheaf\_Valued\_In\_Etale} should function as the main structural input, in the role played in [DAG~V] by left exact sheafification.
+\end{expectation}
+
+\begin{warning}
+	Beyond the affine adjunction, the missing fibration structure will be felt: full faithfulness statements on mapping spaces (the analogue of [ABCSS]'s full faithfulness on rigid $2$-rings, i.e.\ the density question \texttt{disc:Realization\_Density}), relative spectra, and any global theory of non-affine gluing will likely force the two-tier pre-structure formalism of \Cref{disc:two_tier} to become load-bearing rather than optional.
+\end{warning}
+
+\section{Checklist}
+
+\begin{enumerate}
+	\item Left exactness of the realization $L\colon \Ind_{\omega}(\Cc_n(A)\catop) \to \Ring_n(A)$ (\Cref{quest:L_lex}); everything simplifies dramatically if it holds.
+	\item The $\aleph_1$-analogue of [DAG~V, 2.1.1/2.2.12] in the countable-Giraud doctrine, per \Cref{exp:affine_adjunction}; all categories in sight are $\aleph_1$-accessible, so adjoint functor arguments should be available.
+	\item Bookkeeping of which countable limits $\Cc_n(A)$ actually has: countable \emph{colimits} of $\aleph_1$-compact algebras exist (giving countable limits in $\Cc_n(A)$), but countable limits of algebras, e.g.\ countable products, likely leave the compact core. So ``$\aleph_1$-lex'' must mean ``preserves the countable limits that exist'', which is also all the covering condition uses.
+	\item The level bookkeeping in the \'etale-valued extension: on the full site the tautological functor is $(n{+}1)$-\'etale-valued and \texttt{thm:Sheaf\_Valued\_In\_Etale} applies one level up; on the rigid site it is $n$-\'etale-valued and applies at the same level. Whether the resulting structured countably toposic categories at the two levels agree is the same height-variation question as in the appendix (\texttt{sec:Zariski\_Height\_Variation}).
+	\item Enough points fails, presumably: locality must remain point-free (\Cref{disc:stalks}).
+\end{enumerate}
+
+\end{document}

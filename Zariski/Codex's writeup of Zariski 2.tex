@@ -1,0 +1,92 @@
+	\paragraph{Indexing update.}
+	This draft predates the correction of the higher-ring numbering. Its index
+	$n$ is the affine height. In the current ring-height convention,
+	$\Ring_n(A)$, $\Gg^{\mathrm{Zar}}_n(A)$, and $\tau_n$ mean
+	$\Ring_{n+1}(A)$, $\Gg^{\mathrm{geom}}_{n+1}(A)$, and
+	$\tau_{n+1}^{\mathrm{geom}}$, respectively.
+
+	\section{Toward structured spectra at \texorpdfstring{$\aleph_1$}{aleph1}}
+	\label[section]{sec:Zariski_Aleph1_Structures}
+
+	We end by spelling out the formalism which would be needed to turn the internal Zariski geometry above into an affine spectrum theory on the nose. The point is not that this formalism has been constructed here. Rather, the preceding sections isolate enough structure to make the expected replacement for the relevant parts of \citet{Lurie_DAG_V} quite concrete.
+
+	The basic mismatch is the following. Lurie's notion of geometry is adapted to $\omega$-compact objects: if $\Gg$ is a geometry, then its algebras are
+	\[
+		\Ind_{\omega}(\Gg\catop) \simeq \Fun^{\lex}(\Gg,\An).
+	\]
+	For the internal Zariski geometry, however, the intended algebras are the genuine internal rings
+	\[
+		\Ring_n(A) \simeq \Ind_{\aleph_1}\bigl(\Cc_n(A)\catop\bigr),
+	\]
+	not the formal $\omega$-filtered colimits of countably presented ones. Applying the existing machinery of \citet{Lurie_DAG_V} to $\Gg^{\mathrm{Zar}}_n(A)$ therefore produces a spectrum theory over the wrong presentable category. The desired theory should replace finite left exactness by countable left exactness wherever the coefficient category is being recovered, while keeping the locality condition itself finite.
+
+	\begin{definition}\label[definition]{def:Aleph1_Geometry}
+		An \emph{$\aleph_1$-geometry} is a geometry $\Gg$ in the sense of \citet{Lurie_DAG_V} whose underlying category admits countable limits. If $\Xx$ is a topos, an \emph{$\aleph_1$-structure} on $\Xx$ is a functor
+		\[
+			\Oo\colon \Gg \to \Xx
+		\]
+		which preserves countable limits and carries admissible covers to effective epimorphisms. A \emph{pre-structure} is the same datum with ``countable limits'' replaced by ``finite limits''. A morphism of pre-structures is \emph{local} if it satisfies the usual cartesian-square condition for admissible morphisms.
+	\end{definition}
+
+	\begin{remark}
+		The definition is meant as extra structure on top of Lurie's notion, not as a replacement for it. The admissible morphisms and the local morphism condition remain the finite-limit part of the theory. Only the continuity demanded of the structure sheaf is strengthened. In the examples of this appendix, the category $\Cc_n(A)$ has countable limits because $\Ring_n(A)^{\aleph_1}$ is closed under countable colimits by \Cref{lem:Kappa_Compact_Algebra_Closure_Properties}(1).
+	\end{remark}
+
+	For a fixed topos, this cardinal change is formal. Indeed,
+	\[
+		\Ind_{\aleph_1}(\Gg\catop) \simeq \Fun^{\aleph_1\text{-}\lex}(\Gg,\An),
+	\]
+	and therefore, by the same adjoint-juggling as in \citet{Lurie_DAG_V},
+	\[
+		\Fun^{\aleph_1\text{-}\lex}(\Gg,\Xx)
+		\simeq
+		\Shv\bigl(\Xx;\Ind_{\aleph_1}(\Gg\catop)\bigr).
+	\]
+	Here the left-hand side denotes countable-limit-preserving functors. Thus an $\aleph_1$-structure is equivalently a sheaf of $\Ind_{\aleph_1}(\Gg\catop)$-valued algebras satisfying the same locality condition as before. For $\Gg = \Cc_n(A)$ this is precisely a sheaf valued in $\Ring_n(A)$.
+
+	\begin{discussion}[Functoriality]\label[discussion]{disc:Aleph1_Functoriality}
+		The obstruction is not the fixed-topos dictionary, but functoriality in the topos. Inverse images of geometric morphisms preserve finite limits and all colimits, hence preserve pre-structures, effective epimorphisms, and local morphisms. They need not preserve countable limits, so the pullback of an $\aleph_1$-structure is generally only a pre-structure. Equivalently, the forgetful functor from $\aleph_1$-structured topoi to topoi should not be expected to be a cocartesian fibration in the sense used in \citet{Lurie_DAG_V}.
+
+		This is exactly where countably toposic categories enter. If $\Yy$ is countably toposic, write $\widehat{\Yy} := \Ind_{\aleph_1}(\Yy)$ for the associated topos. A morphism of countably toposic categories is the compact-core form of a geometric morphism whose inverse image preserves the $\aleph_1$-compact cores; on cores it preserves finite limits and countable colimits. Such morphisms still preserve the finite data entering pre-structures and local morphisms. Thus the expected category of locally $\aleph_1$-structured countably toposic categories should have objects $(\Yy,\Oo)$, where $\Oo$ is a local $\aleph_1$-structure on $\widehat{\Yy}$, and morphisms given by core-preserving inverse images together with local comparison maps
+		\[
+			u^*\Oo_1 \longrightarrow \Oo_2,
+		\]
+		where the source is only required to be a pre-structure. Composition should be inherited from the fact that the locality condition is finite-limit-theoretic.
+	\end{discussion}
+
+	\begin{discussion}[The expected affine adjunction]\label[discussion]{disc:Aleph1_Affine_Adjunction}
+		Write temporarily
+		\[
+			\mathrm{LTop}_{\aleph_1}\bigl(\Gg^{\mathrm{Zar}}_n(A)\bigr)
+		\]
+		for the conjectural category just described. The expected affine statement is an adjunction
+		\[
+			\Spec_{\aleph_1}\colon \Ring_n(A)
+			\rightleftarrows
+			\mathrm{LTop}_{\aleph_1}\bigl(\Gg^{\mathrm{Zar}}_n(A)\bigr)\catop
+			\colon \Gamma.
+		\]
+		The left adjoint should be defined on genuine internal $n$-rings, not merely on objects of $\Ind_{\omega}(\Cc_n(A)\catop)$. For $R \in \Ring_n(A)$ the site should be the appropriate pro-admissible site of $\aleph_1$-compact localizations over $R$, i.e.\ localizations obtained by base change from the compact admissible maps of $\Cc_n(A)$, with covers defined by the same geometric surjectivity condition. When $R$ itself is $\aleph_1$-compact this reduces to the site already used in \Cref{thm:Zariski_Covers_And_Descent}.
+
+		The main positive input is that the subcanonical part has already been built into the definition of the topology. Since geometric covers are surjections of Gestalten, \Cref{thm:Zariski_Covers_And_Descent} says that the tautological presheaf is already a sheaf and that its Amitsur descent holds on every level. Thus the role played in \citet{Lurie_DAG_V} by left exact sheafification is replaced here by the geometric definition of covers, together with \Cref{thm:Sheaf_Valued_In_Etale} for extending \'etale-valued structure sheaves along $\aleph_1$-compact sheaves.
+
+		The missing step is the analogue of the heart of \cite[Theorem~2.2.12]{Lurie_DAG_V}. Given a locally $\aleph_1$-structured countably toposic category $(\Yy,\Oo_\Yy)$ and a map
+		\[
+			R \longrightarrow \Gamma(\Yy,\Oo_\Yy)
+		\]
+		in $\Ring_n(A)$, one must construct, for each admissible localization $R \to S$, the locus of $\Yy$ on which the map factors through $S$, prove that these loci define a point of the pro-admissible site, and check the expected universal property. The construction should only use finite limits, effective epimorphisms, and countable geometric realizations; these are precisely the operations controlled by the countable Giraud axioms of \Cref{prop:Countably_Toposic_Characterization}. This makes the adjunction plausible, but not proved here.
+	\end{discussion}
+
+	\begin{discussion}[Comparison with the \texorpdfstring{$\omega$}{omega}-theory]\label[discussion]{disc:Aleph1_Comparison_Omega}
+		There is a canonical realization functor
+		\[
+			L\colon \Ind_{\omega}(\Gg\catop) \longrightarrow \Ind_{\aleph_1}(\Gg\catop)
+		\]
+		induced by the identity on $\Gg\catop$. Its role is comparison with the ordinary Lurie formalism, not the construction of the intrinsic $\aleph_1$-theory. If $L$ were left exact, then many pre-structures obtained from the $\omega$-theory could be realized as $\Ind_{\aleph_1}(\Gg\catop)$-valued sheaves without losing finite-limit information. We do not know this in the present generality. The issue is exactly whether the formal finite limits computed in $\Ind_{\omega}(\Gg\catop)$ agree after realization with finite limits in $\Ind_{\aleph_1}(\Gg\catop)$; for $\Gg=\Cc_n(A)$ this asks for a non-formal exactness property of filtered colimits in $\Ring_n(A)$.
+	\end{discussion}
+
+	\begin{warning}[Points and relative spectra]\label[warning]{warn:Aleph1_Points_Relative_Spectra}
+		Points of a topos are only $\omega$-geometric. Pulling an $\aleph_1$-structure back to a point therefore produces, in general, a pre-structure together with its realized value in $\Ind_{\aleph_1}(\Gg\catop)$, not another $\aleph_1$-structure. This is not a defect of the definition: locality should remain point-free, and stalkwise tests should be theorems under additional spatial or rigidity hypotheses.
+
+		The same loss of countable left exactness is likely to be felt beyond the affine adjunction. Relative spectra and non-affine gluing in \citet{Lurie_DAG_V} use the cocartesian fibration of structures over topoi. Since the $\aleph_1$-version has only the two-tier pre-structure/$\aleph_1$-structure formalism above, those constructions should require extra bookkeeping, and perhaps extra hypotheses, beyond what is recorded in this appendix.
+	\end{warning}
