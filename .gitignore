@@ -12,7 +12,8 @@
 *.el
 *.out
 *.json
-Talks/
+/Talks/*
+!/Talks/*.md
 /Notes/*
 !/Notes/*.md
 Literature/
